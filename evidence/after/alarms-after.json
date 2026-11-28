@@ -1,0 +1,245 @@
+{
+  "MetricAlarms": [
+    {
+      "AlarmName": "TargetTracking-service/medikiosk/MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo-AlarmHigh-966b8eda-ca34-4f32-a878-e34ecc6abf37",
+      "AlarmArn": "arn:aws:cloudwatch:ap-southeast-2:368138022407:alarm:TargetTracking-service/medikiosk/MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo-AlarmHigh-966b8eda-ca34-4f32-a878-e34ecc6abf37",
+      "AlarmDescription": "DO NOT EDIT OR DELETE. For TargetTrackingScaling policy arn:aws:autoscaling:ap-southeast-2:368138022407:scalingPolicy:455062c3-abbb-4ce2-b09d-cbafe4a62df2:resource/ecs/service/medikiosk/MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo:policyName/MediKioskEcsStackMediKioskServiceTaskCountTargetCpuScaling0F2925BC:createdBy/17d7302f-6cba-4829-ad6f-f66ffc1ca72d.",
+      "AlarmConfigurationUpdatedTimestamp": "2026-11-28T15:58:36.419000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:autoscaling:ap-southeast-2:368138022407:scalingPolicy:455062c3-abbb-4ce2-b09d-cbafe4a62df2:resource/ecs/service/medikiosk/MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo:policyName/MediKioskEcsStackMediKioskServiceTaskCountTargetCpuScaling0F2925BC:createdBy/17d7302f-6cba-4829-ad6f-f66ffc1ca72d"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "OK",
+      "StateReason": "Threshold Crossed: 3 datapoints [4.930598179499309 (28/11/26 10:25:00), 4.934550245602925 (28/11/26 10:24:00), 4.883613030115764 (28/11/26 10:23:00)] were not greater than the threshold (70.0).",
+      "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-11-28T10:28:51.325+0000\",\"startDate\":\"2026-11-28T10:23:00.000+0000\",\"unit\":\"Percent\",\"statistic\":\"Average\",\"period\":60,\"recentDatapoints\":[4.883613030115764,4.934550245602925,4.930598179499309],\"threshold\":70.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-11-28T10:25:00.000+0000\",\"sampleCount\":1.0,\"value\":4.930598179499309}]}",
+      "StateUpdatedTimestamp": "2026-11-28T15:58:51.326000+05:30",
+      "MetricName": "CPUUtilization",
+      "Namespace": "AWS/ECS",
+      "Statistic": "Average",
+      "Dimensions": [
+        {
+          "Name": "ClusterName",
+          "Value": "medikiosk"
+        },
+        {
+          "Name": "ServiceName",
+          "Value": "MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo"
+        }
+      ],
+      "Period": 60,
+      "Unit": "Percent",
+      "EvaluationPeriods": 3,
+      "Threshold": 70.0,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "StateTransitionedTimestamp": "2026-11-28T15:58:51.326000+05:30"
+    },
+    {
+      "AlarmName": "TargetTracking-service/medikiosk/MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo-AlarmLow-64b5c960-53f2-4d49-8004-a737658b328c",
+      "AlarmArn": "arn:aws:cloudwatch:ap-southeast-2:368138022407:alarm:TargetTracking-service/medikiosk/MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo-AlarmLow-64b5c960-53f2-4d49-8004-a737658b328c",
+      "AlarmDescription": "DO NOT EDIT OR DELETE. For TargetTrackingScaling policy arn:aws:autoscaling:ap-southeast-2:368138022407:scalingPolicy:455062c3-abbb-4ce2-b09d-cbafe4a62df2:resource/ecs/service/medikiosk/MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo:policyName/MediKioskEcsStackMediKioskServiceTaskCountTargetCpuScaling0F2925BC:createdBy/17d7302f-6cba-4829-ad6f-f66ffc1ca72d.",
+      "AlarmConfigurationUpdatedTimestamp": "2026-11-28T15:58:36.482000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:autoscaling:ap-southeast-2:368138022407:scalingPolicy:455062c3-abbb-4ce2-b09d-cbafe4a62df2:resource/ecs/service/medikiosk/MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo:policyName/MediKioskEcsStackMediKioskServiceTaskCountTargetCpuScaling0F2925BC:createdBy/17d7302f-6cba-4829-ad6f-f66ffc1ca72d"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "ALARM",
+      "StateReason": "Threshold Crossed: 15 datapoints were less than the threshold (63.0). The most recent datapoints which crossed the threshold: [28.11581960817178 (28/11/26 10:26:00), 4.930598179499309 (28/11/26 10:25:00), 4.934550245602925 (28/11/26 10:24:00), 4.883613030115764 (28/11/26 10:23:00), 5.386683324972789 (28/11/26 10:22:00)].",
+      "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-11-28T10:29:33.473+0000\",\"startDate\":\"2026-11-28T10:12:00.000+0000\",\"unit\":\"Percent\",\"statistic\":\"Average\",\"period\":60,\"recentDatapoints\":[4.9418472448984785,4.89881416161855,4.874954620997111,4.988159437974294,4.9584333300590515,4.91800343990326,4.891720036665599,4.912232240041097,4.971801340579987,4.854975958665212,5.386683324972789,4.883613030115764,4.934550245602925,4.930598179499309,28.11581960817178],\"threshold\":63.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-11-28T10:26:00.000+0000\",\"sampleCount\":4.0,\"value\":28.11581960817178},{\"timestamp\":\"2026-11-28T10:25:00.000+0000\",\"sampleCount\":1.0,\"value\":4.930598179499309},{\"timestamp\":\"2026-11-28T10:24:00.000+0000\",\"sampleCount\":1.0,\"value\":4.934550245602925},{\"timestamp\":\"2026-11-28T10:23:00.000+0000\",\"sampleCount\":1.0,\"value\":4.883613030115764},{\"timestamp\":\"2026-11-28T10:22:00.000+0000\",\"sampleCount\":1.0,\"value\":5.386683324972789},{\"timestamp\":\"2026-11-28T10:21:00.000+0000\",\"sampleCount\":1.0,\"value\":4.854975958665212},{\"timestamp\":\"2026-11-28T10:20:00.000+0000\",\"sampleCount\":1.0,\"value\":4.971801340579987},{\"timestamp\":\"2026-11-28T10:19:00.000+0000\",\"sampleCount\":1.0,\"value\":4.912232240041097},{\"timestamp\":\"2026-11-28T10:18:00.000+0000\",\"sampleCount\":1.0,\"value\":4.891720036665599},{\"timestamp\":\"2026-11-28T10:17:00.000+0000\",\"sampleCount\":1.0,\"value\":4.91800343990326},{\"timestamp\":\"2026-11-28T10:16:00.000+0000\",\"sampleCount\":1.0,\"value\":4.9584333300590515},{\"timestamp\":\"2026-11-28T10:15:00.000+0000\",\"sampleCount\":1.0,\"value\":4.988159437974294},{\"timestamp\":\"2026-11-28T10:14:00.000+0000\",\"sampleCount\":1.0,\"value\":4.874954620997111},{\"timestamp\":\"2026-11-28T10:13:00.000+0000\",\"sampleCount\":1.0,\"value\":4.89881416161855},{\"timestamp\":\"2026-11-28T10:12:00.000+0000\",\"sampleCount\":1.0,\"value\":4.9418472448984785}]}",
+      "StateUpdatedTimestamp": "2026-11-28T15:59:33.474000+05:30",
+      "MetricName": "CPUUtilization",
+      "Namespace": "AWS/ECS",
+      "Statistic": "Average",
+      "Dimensions": [
+        {
+          "Name": "ClusterName",
+          "Value": "medikiosk"
+        },
+        {
+          "Name": "ServiceName",
+          "Value": "MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo"
+        }
+      ],
+      "Period": 60,
+      "Unit": "Percent",
+      "EvaluationPeriods": 15,
+      "Threshold": 63.0,
+      "ComparisonOperator": "LessThanThreshold",
+      "StateTransitionedTimestamp": "2026-11-28T15:59:33.474000+05:30"
+    },
+    {
+      "AlarmName": "medikiosk-apigw-5xx-errors",
+      "AlarmArn": "arn:aws:cloudwatch:ap-southeast-2:368138022407:alarm:medikiosk-apigw-5xx-errors",
+      "AlarmDescription": "Alert when MediKiosk REST API 5XX errors exceed 10 per minute",
+      "AlarmConfigurationUpdatedTimestamp": "2026-11-28T15:59:48.698000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:sns:ap-southeast-2:368138022407:medikiosk-operational-alerts"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "OK",
+      "StateReason": "Threshold Crossed: no datapoints were received for 3 periods and 3 missing datapoints were treated as [NonBreaching].",
+      "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-11-28T10:30:27.395+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[],\"threshold\":10.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-11-28T10:29:00.000+0000\"},{\"timestamp\":\"2026-11-28T10:28:00.000+0000\"}]}",
+      "StateUpdatedTimestamp": "2026-11-28T16:00:27.397000+05:30",
+      "MetricName": "5XXError",
+      "Namespace": "AWS/ApiGateway",
+      "Statistic": "Sum",
+      "Dimensions": [
+        {
+          "Name": "ApiName",
+          "Value": "MediKiosk API"
+        }
+      ],
+      "Period": 60,
+      "EvaluationPeriods": 3,
+      "DatapointsToAlarm": 2,
+      "Threshold": 10.0,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "TreatMissingData": "notBreaching",
+      "StateTransitionedTimestamp": "2026-11-28T16:00:27.397000+05:30"
+    },
+    {
+      "AlarmName": "medikiosk-ecs-low-running-tasks",
+      "AlarmArn": "arn:aws:cloudwatch:ap-southeast-2:368138022407:alarm:medikiosk-ecs-low-running-tasks",
+      "AlarmDescription": "Alert when MediKiosk ECS Fargate running task count drops below 1",
+      "AlarmConfigurationUpdatedTimestamp": "2026-11-28T15:59:47.770000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:sns:ap-southeast-2:368138022407:medikiosk-operational-alerts"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "OK",
+      "StateReason": "Threshold Crossed: 3 out of the last 3 datapoints [2.0 (28/11/26 10:30:00), 2.0 (28/11/26 10:29:00), 2.0 (28/11/26 10:28:00)] were not less than the threshold (1.0) (minimum 2 datapoints for ALARM -> OK transition).",
+      "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-11-28T10:31:40.072+0000\",\"startDate\":\"2026-11-28T10:28:00.000+0000\",\"statistic\":\"Average\",\"period\":60,\"recentDatapoints\":[2.0,2.0,2.0],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-11-28T10:30:00.000+0000\",\"sampleCount\":1.0,\"value\":2.0},{\"timestamp\":\"2026-11-28T10:29:00.000+0000\",\"sampleCount\":1.0,\"value\":2.0}]}",
+      "StateUpdatedTimestamp": "2026-11-28T16:01:40.074000+05:30",
+      "MetricName": "RunningTaskCount",
+      "Namespace": "ECS/ContainerInsights",
+      "Statistic": "Average",
+      "Dimensions": [
+        {
+          "Name": "ClusterName",
+          "Value": "medikiosk"
+        },
+        {
+          "Name": "ServiceName",
+          "Value": "MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo"
+        }
+      ],
+      "Period": 60,
+      "EvaluationPeriods": 3,
+      "DatapointsToAlarm": 2,
+      "Threshold": 1.0,
+      "ComparisonOperator": "LessThanThreshold",
+      "TreatMissingData": "breaching",
+      "StateTransitionedTimestamp": "2026-11-28T16:01:40.074000+05:30"
+    },
+    {
+      "AlarmName": "medikiosk-nlb-unhealthy-hosts",
+      "AlarmArn": "arn:aws:cloudwatch:ap-southeast-2:368138022407:alarm:medikiosk-nlb-unhealthy-hosts",
+      "AlarmDescription": "Alert when internal NLB detects unhealthy ECS Fargate targets",
+      "AlarmConfigurationUpdatedTimestamp": "2026-11-28T15:59:47.662000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:sns:ap-southeast-2:368138022407:medikiosk-operational-alerts"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "OK",
+      "StateReason": "Threshold Crossed: 3 out of the last 3 datapoints [0.0 (28/11/26 10:26:00), 0.0 (28/11/26 10:25:00), 0.0 (28/11/26 10:24:00)] were not greater than the threshold (0.0) (minimum 2 datapoints for ALARM -> OK transition).",
+      "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-11-28T10:31:38.964+0000\",\"startDate\":\"2026-11-28T10:24:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[0.0,0.0,0.0],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-11-28T10:26:00.000+0000\",\"sampleCount\":1.0,\"value\":0.0},{\"timestamp\":\"2026-11-28T10:25:00.000+0000\",\"sampleCount\":1.0,\"value\":0.0}]}",
+      "StateUpdatedTimestamp": "2026-11-28T16:01:38.966000+05:30",
+      "MetricName": "UnHealthyHostCount",
+      "Namespace": "AWS/NetworkELB",
+      "Statistic": "Maximum",
+      "Dimensions": [
+        {
+          "Name": "LoadBalancer",
+          "Value": "net/MediKi-MediK-Kq3EmdQ5EKGh/1bb9ce0335ada9ad"
+        },
+        {
+          "Name": "TargetGroup",
+          "Value": "targetgroup/MediKi-MediK-PZ8A7627XRNW/a40a7d310993b7a7"
+        }
+      ],
+      "Period": 60,
+      "EvaluationPeriods": 3,
+      "DatapointsToAlarm": 2,
+      "Threshold": 0.0,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "TreatMissingData": "notBreaching",
+      "StateTransitionedTimestamp": "2026-11-28T16:01:38.966000+05:30"
+    },
+    {
+      "AlarmName": "medikiosk-rds-high-cpu",
+      "AlarmArn": "arn:aws:cloudwatch:ap-southeast-2:368138022407:alarm:medikiosk-rds-high-cpu",
+      "AlarmDescription": "Alert when MediKiosk PostgreSQL CPU utilization exceeds 80%",
+      "AlarmConfigurationUpdatedTimestamp": "2026-11-28T15:59:47.746000+05:30",
+      "ActionsEnabled": true,
+      "OKActions": [],
+      "AlarmActions": [
+        "arn:aws:sns:ap-southeast-2:368138022407:medikiosk-operational-alerts"
+      ],
+      "InsufficientDataActions": [],
+      "StateValue": "OK",
+      "StateReason": "Threshold Crossed: 3 out of the last 3 datapoints [3.15 (28/11/26 10:29:00), 3.65 (28/11/26 10:28:00), 3.358333333333333 (28/11/26 10:27:00)] were not greater than the threshold (80.0) (minimum 2 datapoints for ALARM -> OK transition).",
+      "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-11-28T10:31:02.380+0000\",\"startDate\":\"2026-11-28T10:27:00.000+0000\",\"statistic\":\"Average\",\"period\":60,\"recentDatapoints\":[3.358333333333333,3.65,3.15],\"threshold\":80.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-11-28T10:29:00.000+0000\",\"sampleCount\":1.0,\"value\":3.15},{\"timestamp\":\"2026-11-28T10:28:00.000+0000\",\"sampleCount\":1.0,\"value\":3.65}]}",
+      "StateUpdatedTimestamp": "2026-11-28T16:01:02.381000+05:30",
+      "MetricName": "CPUUtilization",
+      "Namespace": "AWS/RDS",
+      "Statistic": "Average",
+      "Dimensions": [
+        {
+          "Name": "DBInstanceIdentifier",
+          "Value": "medikioskdatabasestack-medikioskdb98669317-hwa0bcaxtfkn"
+        }
+      ],
+      "Period": 60,
+      "EvaluationPeriods": 3,
+      "DatapointsToAlarm": 2,
+      "Threshold": 80.0,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "TreatMissingData": "notBreaching",
+      "StateTransitionedTimestamp": "2026-11-28T16:01:02.381000+05:30"
+    }
+  ],
+  "CompositeAlarms": [],
+  "LogAlarms": [],
+  "VpcFlowLogs": [
+    {
+      "CreationTime": "2026-11-28T10:05:14.348000+00:00",
+      "DeliverLogsPermissionArn": "arn:aws:iam::368138022407:role/MediKioskVpcStack-VpcFlowLogIAMRoleB4DCB624-a2WKTBvGsBGu",
+      "DeliverLogsStatus": "SUCCESS",
+      "FlowLogId": "fl-097f16c857720a087",
+      "FlowLogStatus": "ACTIVE",
+      "LogGroupName": "/vpc/medikiosk-flow-logs",
+      "ResourceId": "vpc-0f5246f538de9900a",
+      "TrafficType": "ALL",
+      "LogDestinationType": "cloud-watch-logs",
+      "LogFormat": "${version} ${account-id} ${interface-id} ${srcaddr} ${dstaddr} ${srcport} ${dstport} ${protocol} ${packets} ${bytes} ${start} ${end} ${action} ${log-status}",
+      "Tags": [
+        {
+          "Key": "aws:cloudformation:stack-name",
+          "Value": "MediKioskVpcStack"
+        },
+        {
+          "Key": "aws:cloudformation:logical-id",
+          "Value": "VpcFlowLogF72230C7"
+        },
+        {
+          "Key": "aws:cloudformation:stack-id",
+          "Value": "arn:aws:cloudformation:ap-southeast-2:368138022407:stack/MediKioskVpcStack/d16a4340-eaad-11f1-990f-06ffed9175ff"
+        },
+        {
+          "Key": "Name",
+          "Value": "MediKioskVpcStack/VpcFlowLog"
+        }
+      ],
+      "MaxAggregationInterval": 600
+    }
+  ]
+}

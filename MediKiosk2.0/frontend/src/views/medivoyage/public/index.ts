@@ -1,0 +1,15 @@
+export { HomePage } from './HomePage';
+export { TreatmentCataloguePage } from './TreatmentCataloguePage';
+export { TreatmentDetailPage } from './TreatmentDetailPage';
+export { DestinationsPage } from './DestinationsPage';
+export { DestinationDetailPage } from './DestinationDetailPage';
+export { HospitalDirectoryPage } from './HospitalDirectoryPage';
+export { HospitalProfilePage } from './HospitalProfilePage';
+export { DoctorDirectoryPage } from './DoctorDirectoryPage';
+export { DoctorProfilePage } from './DoctorProfilePage';
+export { PackageExplorerPage } from './PackageExplorerPage';
+export { ReviewsWallPage } from './ReviewsWallPage';
+export { SearchResultsPage } from './SearchResultsPage';
+export { StaticPages } from './StaticPages';
+export { BlogGuidesPage } from './BlogGuidesPage';
+export { DomesticHubExplorer } from './DomesticHubExplorer';

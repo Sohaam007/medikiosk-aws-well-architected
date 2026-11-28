@@ -1,0 +1,10 @@
+{
+  "webAclArn": "arn:aws:wafv2:ap-southeast-2:368138022407:regional/webacl/medikiosk-api-waf/8eedd4a4-e087-4697-ac4e-df3dd9e11055",
+  "wafAssociatedOutput": "false",
+  "associatedApiGatewayResources": [],
+  "rules": [
+    "AWSManagedRulesCommonRuleSet",
+    "AWSManagedRulesSQLiRuleSet",
+    "RateLimitPerIp"
+  ]
+}

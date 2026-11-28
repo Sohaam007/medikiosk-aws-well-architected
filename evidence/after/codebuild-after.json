@@ -1,0 +1,203 @@
+﻿{
+    "builds": [
+        {
+            "id": "medikiosk-build:749b5427-2e17-41d1-b3ed-2b3833d4d2a9",
+            "arn": "arn:aws:codebuild:ap-southeast-2:368138022407:build/medikiosk-build:749b5427-2e17-41d1-b3ed-2b3833d4d2a9",
+            "buildNumber": 3,
+            "startTime": "2026-11-28T15:30:51.962000+05:30",
+            "endTime": "2026-11-28T15:33:19.731000+05:30",
+            "currentPhase": "COMPLETED",
+            "buildStatus": "SUCCEEDED",
+            "projectName": "medikiosk-build",
+            "phases": [
+                {
+                    "phaseType": "SUBMITTED",
+                    "phaseStatus": "SUCCEEDED",
+                    "startTime": "2026-11-28T15:30:51.962000+05:30",
+                    "endTime": "2026-11-28T15:30:52.031000+05:30",
+                    "durationInSeconds": 0
+                },
+                {
+                    "phaseType": "QUEUED",
+                    "phaseStatus": "SUCCEEDED",
+                    "startTime": "2026-11-28T15:30:52.031000+05:30",
+                    "endTime": "2026-11-28T15:30:52.972000+05:30",
+                    "durationInSeconds": 0
+                },
+                {
+                    "phaseType": "PROVISIONING",
+                    "phaseStatus": "SUCCEEDED",
+                    "startTime": "2026-11-28T15:30:52.972000+05:30",
+                    "endTime": "2026-11-28T15:31:22.596000+05:30",
+                    "durationInSeconds": 29,
+                    "contexts": [
+                        {
+                            "statusCode": "",
+                            "message": ""
+                        }
+                    ]
+                },
+                {
+                    "phaseType": "DOWNLOAD_SOURCE",
+                    "phaseStatus": "SUCCEEDED",
+                    "startTime": "2026-11-28T15:31:22.596000+05:30",
+                    "endTime": "2026-11-28T15:31:24.498000+05:30",
+                    "durationInSeconds": 1,
+                    "contexts": [
+                        {
+                            "statusCode": "",
+                            "message": ""
+                        }
+                    ]
+                },
+                {
+                    "phaseType": "INSTALL",
+                    "phaseStatus": "SUCCEEDED",
+                    "startTime": "2026-11-28T15:31:24.498000+05:30",
+                    "endTime": "2026-11-28T15:31:24.604000+05:30",
+                    "durationInSeconds": 0,
+                    "contexts": [
+                        {
+                            "statusCode": "",
+                            "message": ""
+                        }
+                    ]
+                },
+                {
+                    "phaseType": "PRE_BUILD",
+                    "phaseStatus": "SUCCEEDED",
+                    "startTime": "2026-11-28T15:31:24.604000+05:30",
+                    "endTime": "2026-11-28T15:31:38.409000+05:30",
+                    "durationInSeconds": 13,
+                    "contexts": [
+                        {
+                            "statusCode": "",
+                            "message": ""
+                        }
+                    ]
+                },
+                {
+                    "phaseType": "BUILD",
+                    "phaseStatus": "SUCCEEDED",
+                    "startTime": "2026-11-28T15:31:38.409000+05:30",
+                    "endTime": "2026-11-28T15:32:51.666000+05:30",
+                    "durationInSeconds": 73,
+                    "contexts": [
+                        {
+                            "statusCode": "",
+                            "message": ""
+                        }
+                    ]
+                },
+                {
+                    "phaseType": "POST_BUILD",
+                    "phaseStatus": "SUCCEEDED",
+                    "startTime": "2026-11-28T15:32:51.666000+05:30",
+                    "endTime": "2026-11-28T15:33:19.330000+05:30",
+                    "durationInSeconds": 27,
+                    "contexts": [
+                        {
+                            "statusCode": "",
+                            "message": ""
+                        }
+                    ]
+                },
+                {
+                    "phaseType": "UPLOAD_ARTIFACTS",
+                    "phaseStatus": "SUCCEEDED",
+                    "startTime": "2026-11-28T15:33:19.330000+05:30",
+                    "endTime": "2026-11-28T15:33:19.381000+05:30",
+                    "durationInSeconds": 0,
+                    "contexts": [
+                        {
+                            "statusCode": "",
+                            "message": ""
+                        }
+                    ]
+                },
+                {
+                    "phaseType": "FINALIZING",
+                    "phaseStatus": "SUCCEEDED",
+                    "startTime": "2026-11-28T15:33:19.381000+05:30",
+                    "endTime": "2026-11-28T15:33:19.731000+05:30",
+                    "durationInSeconds": 0,
+                    "contexts": [
+                        {
+                            "statusCode": "",
+                            "message": ""
+                        }
+                    ]
+                },
+                {
+                    "phaseType": "COMPLETED",
+                    "startTime": "2026-11-28T15:33:19.731000+05:30"
+                }
+            ],
+            "source": {
+                "type": "S3",
+                "location": "medikiosk-build-source-368138022407/source.zip",
+                "buildspec": "{\n  \"version\": \"0.2\",\n  \"phases\": {\n    \"pre_build\": {\n      \"commands\": [\n        \"echo Logging in to Amazon ECR...\",\n        \"aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com\",\n        \"IMAGE_TAG=build-${CODEBUILD_BUILD_NUMBER:-1}\"\n      ]\n    },\n    \"build\": {\n      \"commands\": [\n        \"echo Building MediKiosk 2.0 Docker image...\",\n        \"docker build -t $REPOSITORY_URI:latest .\",\n        \"docker tag $REPOSITORY_URI:latest $REPOSITORY_URI:$IMAGE_TAG\"\n      ]\n    },\n    \"post_build\": {\n      \"commands\": [\n        \"echo Pushing Docker images to ECR...\",\n        \"docker push $REPOSITORY_URI:latest\",\n        \"docker push $REPOSITORY_URI:$IMAGE_TAG\"\n      ]\n    }\n  }\n}",
+                "insecureSsl": false
+            },
+            "secondarySources": [],
+            "secondarySourceVersions": [],
+            "artifacts": {
+                "location": ""
+            },
+            "cache": {
+                "type": "NO_CACHE"
+            },
+            "environment": {
+                "type": "LINUX_CONTAINER",
+                "image": "aws/codebuild/standard:7.0",
+                "computeType": "BUILD_GENERAL1_SMALL",
+                "environmentVariables": [
+                    {
+                        "name": "REPOSITORY_URI",
+                        "value": "368138022407.dkr.ecr.ap-southeast-2.amazonaws.com/medikiosk-app",
+                        "type": "PLAINTEXT"
+                    },
+                    {
+                        "name": "AWS_DEFAULT_REGION",
+                        "value": "ap-southeast-2",
+                        "type": "PLAINTEXT"
+                    },
+                    {
+                        "name": "AWS_ACCOUNT_ID",
+                        "value": "368138022407",
+                        "type": "PLAINTEXT"
+                    }
+                ],
+                "privilegedMode": true,
+                "imagePullCredentialsType": "CODEBUILD"
+            },
+            "serviceRole": "arn:aws:iam::368138022407:role/MediKioskEcrBuildStack-MediKioskBuildRole44F544C3-qnlC8sXUAC1C",
+            "logs": {
+                "groupName": "/aws/codebuild/medikiosk-build",
+                "streamName": "749b5427-2e17-41d1-b3ed-2b3833d4d2a9",
+                "deepLink": "https://console.aws.amazon.com/cloudwatch/home?region=ap-southeast-2#logsV2:log-groups/log-group/$252Faws$252Fcodebuild$252Fmedikiosk-build/log-events/749b5427-2e17-41d1-b3ed-2b3833d4d2a9",
+                "cloudWatchLogsArn": "arn:aws:logs:ap-southeast-2:368138022407:log-group:/aws/codebuild/medikiosk-build:log-stream:749b5427-2e17-41d1-b3ed-2b3833d4d2a9"
+            },
+            "timeoutInMinutes": 15,
+            "queuedTimeoutInMinutes": 480,
+            "buildComplete": true,
+            "initiator": "AccountFullAccessRole/e4d8e488-f0b1-70bd-0881-6ac4ec31f310",
+            "vpcConfig": {
+                "vpcId": "vpc-0f5246f538de9900a",
+                "subnets": [
+                    "subnet-0e61deb0b9bd4db95",
+                    "subnet-05a810f93d4dafb6e"
+                ],
+                "securityGroupIds": [
+                    "sg-06872f17202cdecbe"
+                ]
+            },
+            "networkInterface": {
+                "subnetId": "subnet-0e61deb0b9bd4db95",
+                "networkInterfaceId": "eni-0e85a07653ce6cfab"
+            },
+            "encryptionKey": "arn:aws:kms:ap-southeast-2:368138022407:alias/aws/s3"
+        }
+    ],
+    "buildsNotFound": []
+}

@@ -1,0 +1,10 @@
+=== SCAN ARTIFACT OCR NOISE ===
+~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*
+LAB ID ### 12984920
+Unreadable Header Line %%%%$$$
+Alkaline Phosphatase : 88 U/L
+Serum Creatinine : 0.9 mg/dL
+Noise artifact line: ----- -----
+Platelets : 210 10*3/uL
+Bladder urine test artifact %% unread
+=================================

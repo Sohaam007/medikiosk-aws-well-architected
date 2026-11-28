@@ -1,0 +1,3050 @@
+{
+  "MediKiosk2.0/.governance/docs-map.json": {
+    "mtime": 1795859150.0779896,
+    "seen": 1795867355.5565908,
+    "ast_hash": "a38fad26a2b13bc33f41983e6e86dc0e",
+    "semantic_hash": "a38fad26a2b13bc33f41983e6e86dc0e"
+  },
+  "MediKiosk2.0/buildspec.yml": {
+    "mtime": 1795814938.4678154,
+    "seen": 1795867355.5565908,
+    "ast_hash": "fef9bba3876872b21b812d67a283acb6",
+    "semantic_hash": "fef9bba3876872b21b812d67a283acb6"
+  },
+  "MediKiosk2.0/core/__init__.py": {
+    "mtime": 1795859150.5309002,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/consent/__init__.py": {
+    "mtime": 1795859150.5399017,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/consent/audit_chain.py": {
+    "mtime": 1795859150.5439005,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/consent/dpdp.py": {
+    "mtime": 1795859150.5459006,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/consent/retention.py": {
+    "mtime": 1795859150.546904,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/contracts/__init__.py": {
+    "mtime": 1795859150.549899,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/contracts/abdm_payload.py": {
+    "mtime": 1795859150.5519018,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/contracts/clinical_summary.py": {
+    "mtime": 1795859150.5578992,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/contracts/clinical_timeline.py": {
+    "mtime": 1795859150.561909,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/contracts/consent_record.py": {
+    "mtime": 1795859150.5719097,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/contracts/document_scan.py": {
+    "mtime": 1795859150.5759127,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/contracts/eval_result.py": {
+    "mtime": 1795859150.5934575,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/contracts/fhir_bundle.py": {
+    "mtime": 1795859150.5964441,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/contracts/intake_session.py": {
+    "mtime": 1795859150.5984461,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/contracts/medical_entity.py": {
+    "mtime": 1795859150.6039977,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/contracts/session_state.py": {
+    "mtime": 1795859150.605997,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/contracts/triage_alert.py": {
+    "mtime": 1795859150.6079972,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/contracts/voice_capture.py": {
+    "mtime": 1795859150.6099973,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/extraction/__init__.py": {
+    "mtime": 1795859150.6159954,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/extraction/ayurvedic.py": {
+    "mtime": 1795859150.6259904,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/extraction/diagnoses.py": {
+    "mtime": 1795859150.6299934,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/extraction/lab_values.py": {
+    "mtime": 1795859150.6309967,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/extraction/medications.py": {
+    "mtime": 1795859150.6329992,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/extraction/procedures.py": {
+    "mtime": 1795859150.635993,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/fhir/__init__.py": {
+    "mtime": 1795859150.6469934,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/fhir/bundle_builder.py": {
+    "mtime": 1795859150.648991,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/fhir/diagnostic_report.py": {
+    "mtime": 1795859150.6500003,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/fhir/encounter.py": {
+    "mtime": 1795859150.6520002,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/fhir/observation.py": {
+    "mtime": 1795859150.6580074,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/fhir/op_consultation.py": {
+    "mtime": 1795859150.6620052,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/fhir/patient.py": {
+    "mtime": 1795859150.664994,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/intake/__init__.py": {
+    "mtime": 1795859150.670002,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/intake/branching.py": {
+    "mtime": 1795859150.6789951,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/intake/dashavidha.py": {
+    "mtime": 1795859150.684999,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/intake/demographics.py": {
+    "mtime": 1795859150.6900237,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/intake/red_flags.py": {
+    "mtime": 1795859150.691022,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/intake/socrates.py": {
+    "mtime": 1795859150.6930358,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/synthesis/__init__.py": {
+    "mtime": 1795859150.6960225,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/synthesis/ayurvedic_section.py": {
+    "mtime": 1795859150.705571,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/synthesis/bilingual.py": {
+    "mtime": 1795859150.7075746,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/synthesis/snomed_coding.py": {
+    "mtime": 1795859150.7085764,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/synthesis/summary_engine.py": {
+    "mtime": 1795859150.7105758,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/timeline/__init__.py": {
+    "mtime": 1795859150.7135763,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/timeline/builder.py": {
+    "mtime": 1795859150.7155745,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/timeline/merge.py": {
+    "mtime": 1795859150.7175725,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/triage/__init__.py": {
+    "mtime": 1795859150.737573,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/triage/abcde.py": {
+    "mtime": 1795859150.7405696,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/core/triage/red_flag_rules.py": {
+    "mtime": 1795859150.7435715,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/docker-compose.yml": {
+    "mtime": 1795859150.770466,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d970d7c361286f165f482bff139bbfa7",
+    "semantic_hash": "d970d7c361286f165f482bff139bbfa7"
+  },
+  "MediKiosk2.0/frontend/.oxlintrc.json": {
+    "mtime": 1795859151.8372881,
+    "seen": 1795867355.5565908,
+    "ast_hash": "029f4905006c1fffd96bc863e2d98d3e",
+    "semantic_hash": "029f4905006c1fffd96bc863e2d98d3e"
+  },
+  "MediKiosk2.0/frontend/package.json": {
+    "mtime": 1795859151.852687,
+    "seen": 1795867355.5565908,
+    "ast_hash": "e64e798b2588a2327151cfeae7c4bb27",
+    "semantic_hash": "e64e798b2588a2327151cfeae7c4bb27"
+  },
+  "MediKiosk2.0/frontend/postcss.config.js": {
+    "mtime": 1795859151.8562973,
+    "seen": 1795867355.5565908,
+    "ast_hash": "33fad9c02cb0ec6d6030369ef6347d57",
+    "semantic_hash": "33fad9c02cb0ec6d6030369ef6347d57"
+  },
+  "MediKiosk2.0/frontend/src/App.tsx": {
+    "mtime": 1795866927.6248474,
+    "seen": 1795867355.5565908,
+    "ast_hash": "ba6d547dacd67bb2803e5d0e8f316576",
+    "semantic_hash": "ba6d547dacd67bb2803e5d0e8f316576"
+  },
+  "MediKiosk2.0/frontend/src/client/client.gen.ts": {
+    "mtime": 1795859152.7446048,
+    "seen": 1795867355.5565908,
+    "ast_hash": "70dcd766559c251db24a967a28025cb4",
+    "semantic_hash": "70dcd766559c251db24a967a28025cb4"
+  },
+  "MediKiosk2.0/frontend/src/client/client/client.gen.ts": {
+    "mtime": 1795859152.7466068,
+    "seen": 1795867355.5565908,
+    "ast_hash": "151caae44f301e6ff85fed58e90827f8",
+    "semantic_hash": "151caae44f301e6ff85fed58e90827f8"
+  },
+  "MediKiosk2.0/frontend/src/client/client/index.ts": {
+    "mtime": 1795859152.7486084,
+    "seen": 1795867355.5565908,
+    "ast_hash": "329a22cdd26db21d92cdd419e2952687",
+    "semantic_hash": "329a22cdd26db21d92cdd419e2952687"
+  },
+  "MediKiosk2.0/frontend/src/client/client/types.gen.ts": {
+    "mtime": 1795859152.7506108,
+    "seen": 1795867355.5565908,
+    "ast_hash": "944b829a0957ea2335cd40c7817bef66",
+    "semantic_hash": "944b829a0957ea2335cd40c7817bef66"
+  },
+  "MediKiosk2.0/frontend/src/client/client/utils.gen.ts": {
+    "mtime": 1795859152.7536528,
+    "seen": 1795867355.5565908,
+    "ast_hash": "5542ed4e5354e6117fbb85e30e63cfee",
+    "semantic_hash": "5542ed4e5354e6117fbb85e30e63cfee"
+  },
+  "MediKiosk2.0/frontend/src/client/core/auth.gen.ts": {
+    "mtime": 1795859152.7571547,
+    "seen": 1795867355.5565908,
+    "ast_hash": "7b1d700d325ab0def4d621b3714e0837",
+    "semantic_hash": "7b1d700d325ab0def4d621b3714e0837"
+  },
+  "MediKiosk2.0/frontend/src/client/core/bodySerializer.gen.ts": {
+    "mtime": 1795859152.7588723,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d7654b801ddd8113122f47c930d00ec3",
+    "semantic_hash": "d7654b801ddd8113122f47c930d00ec3"
+  },
+  "MediKiosk2.0/frontend/src/client/core/params.gen.ts": {
+    "mtime": 1795859152.7607527,
+    "seen": 1795867355.5565908,
+    "ast_hash": "0add18fc3e1e76073ca0e1ed1f3bec0f",
+    "semantic_hash": "0add18fc3e1e76073ca0e1ed1f3bec0f"
+  },
+  "MediKiosk2.0/frontend/src/client/core/pathSerializer.gen.ts": {
+    "mtime": 1795859152.7625368,
+    "seen": 1795867355.5565908,
+    "ast_hash": "df7cef5afe8402a509d9e146d99aef78",
+    "semantic_hash": "df7cef5afe8402a509d9e146d99aef78"
+  },
+  "MediKiosk2.0/frontend/src/client/core/queryKeySerializer.gen.ts": {
+    "mtime": 1795859152.7646844,
+    "seen": 1795867355.5565908,
+    "ast_hash": "4383c48659c16108b67ab912acba87bf",
+    "semantic_hash": "4383c48659c16108b67ab912acba87bf"
+  },
+  "MediKiosk2.0/frontend/src/client/core/serverSentEvents.gen.ts": {
+    "mtime": 1795859152.765689,
+    "seen": 1795867355.5565908,
+    "ast_hash": "fcec24e46de6397f84d7afe4eecba7c4",
+    "semantic_hash": "fcec24e46de6397f84d7afe4eecba7c4"
+  },
+  "MediKiosk2.0/frontend/src/client/core/types.gen.ts": {
+    "mtime": 1795859152.7696853,
+    "seen": 1795867355.5565908,
+    "ast_hash": "94f82dc80ba3b82e906f4bff15b649e8",
+    "semantic_hash": "94f82dc80ba3b82e906f4bff15b649e8"
+  },
+  "MediKiosk2.0/frontend/src/client/core/utils.gen.ts": {
+    "mtime": 1795859152.770682,
+    "seen": 1795867355.5565908,
+    "ast_hash": "260305a56bff8add69a1de71668ab34d",
+    "semantic_hash": "260305a56bff8add69a1de71668ab34d"
+  },
+  "MediKiosk2.0/frontend/src/client/index.ts": {
+    "mtime": 1795859152.7737434,
+    "seen": 1795867355.5565908,
+    "ast_hash": "820d7e9919aad701f626b10ebed9d2db",
+    "semantic_hash": "820d7e9919aad701f626b10ebed9d2db"
+  },
+  "MediKiosk2.0/frontend/src/client/sdk.gen.ts": {
+    "mtime": 1795859152.776066,
+    "seen": 1795867355.5565908,
+    "ast_hash": "ff2f8103a8c8e40ba862c1b8c5b9fefc",
+    "semantic_hash": "ff2f8103a8c8e40ba862c1b8c5b9fefc"
+  },
+  "MediKiosk2.0/frontend/src/client/types.gen.ts": {
+    "mtime": 1795859152.7794766,
+    "seen": 1795867355.5565908,
+    "ast_hash": "aa1065d6693f8d5aac698dcd9a466f58",
+    "semantic_hash": "aa1065d6693f8d5aac698dcd9a466f58"
+  },
+  "MediKiosk2.0/frontend/src/components/AyushSahayakAvatar.tsx": {
+    "mtime": 1795859152.7822356,
+    "seen": 1795867355.5565908,
+    "ast_hash": "aee20cf95761efc5cf08d50d25868b45",
+    "semantic_hash": "aee20cf95761efc5cf08d50d25868b45"
+  },
+  "MediKiosk2.0/frontend/src/components/BodyMapContainer.tsx": {
+    "mtime": 1795859152.7843912,
+    "seen": 1795867355.5565908,
+    "ast_hash": "ff07cce02c37097bb6a001abaae099ea",
+    "semantic_hash": "ff07cce02c37097bb6a001abaae099ea"
+  },
+  "MediKiosk2.0/frontend/src/components/CampaignDashboard.tsx": {
+    "mtime": 1795859152.7873983,
+    "seen": 1795867355.5565908,
+    "ast_hash": "ee6fad725cf0a08815c9b9b2a009125e",
+    "semantic_hash": "ee6fad725cf0a08815c9b9b2a009125e"
+  },
+  "MediKiosk2.0/frontend/src/components/CampaignSetupModal.tsx": {
+    "mtime": 1795859152.7904222,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d7d30fef0c51cd9ec8d8e5e9151ef7fc",
+    "semantic_hash": "d7d30fef0c51cd9ec8d8e5e9151ef7fc"
+  },
+  "MediKiosk2.0/frontend/src/components/CardioVisionPanel.tsx": {
+    "mtime": 1795859152.792415,
+    "seen": 1795867355.5565908,
+    "ast_hash": "677e5e6ebc3b5f3084720f449f4bc116",
+    "semantic_hash": "677e5e6ebc3b5f3084720f449f4bc116"
+  },
+  "MediKiosk2.0/frontend/src/components/CareNavigatorWorkspace.tsx": {
+    "mtime": 1795859152.7944243,
+    "seen": 1795867355.5565908,
+    "ast_hash": "6f5b6c5a7b898e9bd859b676e48697fd",
+    "semantic_hash": "6f5b6c5a7b898e9bd859b676e48697fd"
+  },
+  "MediKiosk2.0/frontend/src/components/DocumentScanner.tsx": {
+    "mtime": 1795859152.7966962,
+    "seen": 1795867355.5565908,
+    "ast_hash": "14d2990fd8074965fb6a6abc67e847df",
+    "semantic_hash": "14d2990fd8074965fb6a6abc67e847df"
+  },
+  "MediKiosk2.0/frontend/src/components/EmergencyAlertModal.tsx": {
+    "mtime": 1795859152.7978618,
+    "seen": 1795867355.5565908,
+    "ast_hash": "f291ad5270af010359265889c697b03f",
+    "semantic_hash": "f291ad5270af010359265889c697b03f"
+  },
+  "MediKiosk2.0/frontend/src/components/ErrorBoundary.tsx": {
+    "mtime": 1795859152.7995903,
+    "seen": 1795867355.5565908,
+    "ast_hash": "40527daa1cd5c82489cb16e8cf561d41",
+    "semantic_hash": "40527daa1cd5c82489cb16e8cf561d41"
+  },
+  "MediKiosk2.0/frontend/src/components/HospitalWayfinderMap.tsx": {
+    "mtime": 1795859152.8012934,
+    "seen": 1795867355.5565908,
+    "ast_hash": "c5990b7af1f4eb9b27cbc66509b3715c",
+    "semantic_hash": "c5990b7af1f4eb9b27cbc66509b3715c"
+  },
+  "MediKiosk2.0/frontend/src/components/KioskHowToUseModal.tsx": {
+    "mtime": 1795859152.80301,
+    "seen": 1795867355.5565908,
+    "ast_hash": "dbc1b3e91d52604178fd36a133c25964",
+    "semantic_hash": "dbc1b3e91d52604178fd36a133c25964"
+  },
+  "MediKiosk2.0/frontend/src/components/KioskStepperHeader.tsx": {
+    "mtime": 1795859152.8047678,
+    "seen": 1795867355.5565908,
+    "ast_hash": "b998dbe488057b60cf50d0f4a74b7971",
+    "semantic_hash": "b998dbe488057b60cf50d0f4a74b7971"
+  },
+  "MediKiosk2.0/frontend/src/components/LandingPage.tsx": {
+    "mtime": 1795859152.8071663,
+    "seen": 1795867355.5565908,
+    "ast_hash": "7515457cabc0a287efdf60c06619cd34",
+    "semantic_hash": "7515457cabc0a287efdf60c06619cd34"
+  },
+  "MediKiosk2.0/frontend/src/components/LanguageSelector.tsx": {
+    "mtime": 1795859152.8101895,
+    "seen": 1795867355.5565908,
+    "ast_hash": "bdfa665e9dd2a39933e74907804f1225",
+    "semantic_hash": "bdfa665e9dd2a39933e74907804f1225"
+  },
+  "MediKiosk2.0/frontend/src/components/MedicalBackgroundCanvas.tsx": {
+    "mtime": 1795859152.812189,
+    "seen": 1795867355.5565908,
+    "ast_hash": "e50a7b64b81473a64382a5969df1cf58",
+    "semantic_hash": "e50a7b64b81473a64382a5969df1cf58"
+  },
+  "MediKiosk2.0/frontend/src/components/MultiDiseaseScreeningPanel.tsx": {
+    "mtime": 1795859152.816186,
+    "seen": 1795867355.5565908,
+    "ast_hash": "a034fbb2909a045cd177080941a3e6d3",
+    "semantic_hash": "a034fbb2909a045cd177080941a3e6d3"
+  },
+  "MediKiosk2.0/frontend/src/components/NanoBanner.tsx": {
+    "mtime": 1795859152.8182328,
+    "seen": 1795867355.5565908,
+    "ast_hash": "07357f563005418b400873df7607c199",
+    "semantic_hash": "07357f563005418b400873df7607c199"
+  },
+  "MediKiosk2.0/frontend/src/components/OrganDetailDrawer.tsx": {
+    "mtime": 1795859152.8194036,
+    "seen": 1795867355.5565908,
+    "ast_hash": "f94282e5e3ad40750ce2cbdc52f4e78c",
+    "semantic_hash": "f94282e5e3ad40750ce2cbdc52f4e78c"
+  },
+  "MediKiosk2.0/frontend/src/components/StandingOrdersCard.tsx": {
+    "mtime": 1795859152.8230796,
+    "seen": 1795867355.5565908,
+    "ast_hash": "a30c7ab999043a281a8821c874dc1aac",
+    "semantic_hash": "a30c7ab999043a281a8821c874dc1aac"
+  },
+  "MediKiosk2.0/frontend/src/components/SurgeRadarModal.tsx": {
+    "mtime": 1795859152.8254335,
+    "seen": 1795867355.5565908,
+    "ast_hash": "12ed16f245ac83024077963cb706c33b",
+    "semantic_hash": "12ed16f245ac83024077963cb706c33b"
+  },
+  "MediKiosk2.0/frontend/src/components/ThermalReceiptSlip.tsx": {
+    "mtime": 1795859152.8271315,
+    "seen": 1795867355.5565908,
+    "ast_hash": "885ff073e8e8e1041edeae8d3463899c",
+    "semantic_hash": "885ff073e8e8e1041edeae8d3463899c"
+  },
+  "MediKiosk2.0/frontend/src/components/VitalsCapturePanel.tsx": {
+    "mtime": 1795859152.829318,
+    "seen": 1795867355.5565908,
+    "ast_hash": "a9944b7328f027e3de3f1eb7da4e5b4f",
+    "semantic_hash": "a9944b7328f027e3de3f1eb7da4e5b4f"
+  },
+  "MediKiosk2.0/frontend/src/components/anatomy-3d/AnatomicalBodyViewer3D.tsx": {
+    "mtime": 1795859152.832306,
+    "seen": 1795867355.5565908,
+    "ast_hash": "caa1f9ffd0d7c6b314fa4482010da0e1",
+    "semantic_hash": "caa1f9ffd0d7c6b314fa4482010da0e1"
+  },
+  "MediKiosk2.0/frontend/src/components/anatomy-overlays/BrainLobesDiagram.tsx": {
+    "mtime": 1795859152.8353043,
+    "seen": 1795867355.5565908,
+    "ast_hash": "63e6b3853bc977af5d4101f9b61a43e2",
+    "semantic_hash": "63e6b3853bc977af5d4101f9b61a43e2"
+  },
+  "MediKiosk2.0/frontend/src/components/anatomy-overlays/CardiovascularHeartDiagram.tsx": {
+    "mtime": 1795859152.839319,
+    "seen": 1795867355.5565908,
+    "ast_hash": "acb8f85c695d0cfe2643a2556c94d559",
+    "semantic_hash": "acb8f85c695d0cfe2643a2556c94d559"
+  },
+  "MediKiosk2.0/frontend/src/components/anatomy-overlays/CerebrovascularPerfusionDiagram.tsx": {
+    "mtime": 1795859152.8438258,
+    "seen": 1795867355.5565908,
+    "ast_hash": "ffae82e93807733b64721833b8e47cac",
+    "semantic_hash": "ffae82e93807733b64721833b8e47cac"
+  },
+  "MediKiosk2.0/frontend/src/components/anatomy-overlays/ErythropoiesisAnemiaDiagram.tsx": {
+    "mtime": 1795859152.8472414,
+    "seen": 1795867355.5565908,
+    "ast_hash": "9aa04a4c19ba2ebc31b25c06697adb52",
+    "semantic_hash": "9aa04a4c19ba2ebc31b25c06697adb52"
+  },
+  "MediKiosk2.0/frontend/src/components/anatomy-overlays/InteractiveBodyMap2D.tsx": {
+    "mtime": 1795859152.8494956,
+    "seen": 1795867355.5565908,
+    "ast_hash": "f98b04f7c1e77e534c0577219629ccd1",
+    "semantic_hash": "f98b04f7c1e77e534c0577219629ccd1"
+  },
+  "MediKiosk2.0/frontend/src/components/anatomy-overlays/LungsAirwaysDiagram.tsx": {
+    "mtime": 1795859152.8511958,
+    "seen": 1795867355.5565908,
+    "ast_hash": "902a4618bd121654a3f1805886d4081e",
+    "semantic_hash": "902a4618bd121654a3f1805886d4081e"
+  },
+  "MediKiosk2.0/frontend/src/components/anatomy-overlays/NephronGlomerularDiagram.tsx": {
+    "mtime": 1795859152.8537757,
+    "seen": 1795867355.5565908,
+    "ast_hash": "ecf7fd3a3c76f2be14f35d129725800f",
+    "semantic_hash": "ecf7fd3a3c76f2be14f35d129725800f"
+  },
+  "MediKiosk2.0/frontend/src/components/anatomy-overlays/PancreasLiverDiagram.tsx": {
+    "mtime": 1795859152.8567822,
+    "seen": 1795867355.5565908,
+    "ast_hash": "572999ec955b1b841cab54637e32774d",
+    "semantic_hash": "572999ec955b1b841cab54637e32774d"
+  },
+  "MediKiosk2.0/frontend/src/components/anatomy-overlays/RetinalFundusDiagram.tsx": {
+    "mtime": 1795859152.8597858,
+    "seen": 1795867355.5565908,
+    "ast_hash": "676c5e06b27adcec7f758bbb4f4b5d71",
+    "semantic_hash": "676c5e06b27adcec7f758bbb4f4b5d71"
+  },
+  "MediKiosk2.0/frontend/src/components/anatomy-overlays/bodyMap2DData.ts": {
+    "mtime": 1795859152.8627844,
+    "seen": 1795867355.5565908,
+    "ast_hash": "92de5025338aa7857c68830504931d2a",
+    "semantic_hash": "92de5025338aa7857c68830504931d2a"
+  },
+  "MediKiosk2.0/frontend/src/components/anatomy-overlays/index.ts": {
+    "mtime": 1795859152.86378,
+    "seen": 1795867355.5565908,
+    "ast_hash": "17f4b231dd20902bda557fb0278a5e6a",
+    "semantic_hash": "17f4b231dd20902bda557fb0278a5e6a"
+  },
+  "MediKiosk2.0/frontend/src/components/anatomy-overlays/usePrefersReducedMotion.ts": {
+    "mtime": 1795859152.866405,
+    "seen": 1795867355.5565908,
+    "ast_hash": "a515170213877076875ac7a1979c9f69",
+    "semantic_hash": "a515170213877076875ac7a1979c9f69"
+  },
+  "MediKiosk2.0/frontend/src/components/assistant/AssistantDrawer.tsx": {
+    "mtime": 1795859152.8694258,
+    "seen": 1795867355.5565908,
+    "ast_hash": "ca4872b0aa333611a9a71ad459e37c02",
+    "semantic_hash": "ca4872b0aa333611a9a71ad459e37c02"
+  },
+  "MediKiosk2.0/frontend/src/components/assistant/CloudPrivacyConsentModal.tsx": {
+    "mtime": 1795859152.8717165,
+    "seen": 1795867355.5565908,
+    "ast_hash": "c17ea958bd0df6586105e9374950f05e",
+    "semantic_hash": "c17ea958bd0df6586105e9374950f05e"
+  },
+  "MediKiosk2.0/frontend/src/components/assistant/LanguageSelector.tsx": {
+    "mtime": 1795859152.8755963,
+    "seen": 1795867355.5565908,
+    "ast_hash": "bcddf0c0644e4e769e7ba250709aa794",
+    "semantic_hash": "bcddf0c0644e4e769e7ba250709aa794"
+  },
+  "MediKiosk2.0/frontend/src/components/assistant/QuickChips.tsx": {
+    "mtime": 1795859152.8767583,
+    "seen": 1795867355.5565908,
+    "ast_hash": "35eecec14260c1cc05fe038363feb76b",
+    "semantic_hash": "35eecec14260c1cc05fe038363feb76b"
+  },
+  "MediKiosk2.0/frontend/src/components/assistant/index.ts": {
+    "mtime": 1795859152.8799407,
+    "seen": 1795867355.5565908,
+    "ast_hash": "2fe08a86d5bd199b301cd04781fd5027",
+    "semantic_hash": "2fe08a86d5bd199b301cd04781fd5027"
+  },
+  "MediKiosk2.0/frontend/src/components/clinician/ClinicianDocumentsTab.tsx": {
+    "mtime": 1795859152.8831053,
+    "seen": 1795867355.5565908,
+    "ast_hash": "906bbd3f79114f7e17d3d0b146911db5",
+    "semantic_hash": "906bbd3f79114f7e17d3d0b146911db5"
+  },
+  "MediKiosk2.0/frontend/src/components/clinician/ClinicianEcgMonitor.tsx": {
+    "mtime": 1795859152.8851066,
+    "seen": 1795867355.5565908,
+    "ast_hash": "ab20bbfa76f6d3e29e418fdc6336d995",
+    "semantic_hash": "ab20bbfa76f6d3e29e418fdc6336d995"
+  },
+  "MediKiosk2.0/frontend/src/components/clinician/ClinicianHeaderBar.tsx": {
+    "mtime": 1795859152.8871047,
+    "seen": 1795867355.5565908,
+    "ast_hash": "ac66a869a42d5b94e2b7b778f8e16055",
+    "semantic_hash": "ac66a869a42d5b94e2b7b778f8e16055"
+  },
+  "MediKiosk2.0/frontend/src/components/clinician/ClinicianIntegrationsTab.tsx": {
+    "mtime": 1795859152.891466,
+    "seen": 1795867355.5565908,
+    "ast_hash": "96dc9368d992e60c29a6c1fe9a31d813",
+    "semantic_hash": "96dc9368d992e60c29a6c1fe9a31d813"
+  },
+  "MediKiosk2.0/frontend/src/components/clinician/ClinicianOverviewTab.tsx": {
+    "mtime": 1795859152.893728,
+    "seen": 1795867355.5565908,
+    "ast_hash": "e06b3d348cdd891f37f7a3d1a7763b29",
+    "semantic_hash": "e06b3d348cdd891f37f7a3d1a7763b29"
+  },
+  "MediKiosk2.0/frontend/src/components/clinician/ClinicianProfilesTab.tsx": {
+    "mtime": 1795859152.8960285,
+    "seen": 1795867355.5565908,
+    "ast_hash": "059f3288c098929926fdf58450328317",
+    "semantic_hash": "059f3288c098929926fdf58450328317"
+  },
+  "MediKiosk2.0/frontend/src/components/clinician/ClinicianQueueTableTab.tsx": {
+    "mtime": 1795859152.8977232,
+    "seen": 1795867355.5565908,
+    "ast_hash": "58ba01a8d922c4a247e37051e7d02310",
+    "semantic_hash": "58ba01a8d922c4a247e37051e7d02310"
+  },
+  "MediKiosk2.0/frontend/src/components/clinician/clinicianEcgEngine.ts": {
+    "mtime": 1795859152.8994274,
+    "seen": 1795867355.5565908,
+    "ast_hash": "58cda1b2a156e6facfd6f9215884573e",
+    "semantic_hash": "58cda1b2a156e6facfd6f9215884573e"
+  },
+  "MediKiosk2.0/frontend/src/components/clinician/clinicianTypes.ts": {
+    "mtime": 1795859152.900681,
+    "seen": 1795867355.5565908,
+    "ast_hash": "b170783c7713963fde67113f7f3cde75",
+    "semantic_hash": "b170783c7713963fde67113f7f3cde75"
+  },
+  "MediKiosk2.0/frontend/src/components/clinician/index.ts": {
+    "mtime": 1795859152.9016995,
+    "seen": 1795867355.5565908,
+    "ast_hash": "5410318921a7b8e103c83fb10c5e016a",
+    "semantic_hash": "5410318921a7b8e103c83fb10c5e016a"
+  },
+  "MediKiosk2.0/frontend/src/components/common/GlobalTooltipProvider.tsx": {
+    "mtime": 1795859152.9052365,
+    "seen": 1795867355.5565908,
+    "ast_hash": "72056d666e7f7271c10ee34da0725977",
+    "semantic_hash": "72056d666e7f7271c10ee34da0725977"
+  },
+  "MediKiosk2.0/frontend/src/components/common/ModernModal.tsx": {
+    "mtime": 1795859152.907232,
+    "seen": 1795867355.5565908,
+    "ast_hash": "34b4113003cdd811ec79c7fe0b034362",
+    "semantic_hash": "34b4113003cdd811ec79c7fe0b034362"
+  },
+  "MediKiosk2.0/frontend/src/components/common/ModernTooltip.tsx": {
+    "mtime": 1795859152.9098206,
+    "seen": 1795867355.5565908,
+    "ast_hash": "80ea4d14eff6140c034af7ef44b0895d",
+    "semantic_hash": "80ea4d14eff6140c034af7ef44b0895d"
+  },
+  "MediKiosk2.0/frontend/src/components/common/TopNavigation.tsx": {
+    "mtime": 1795859152.912685,
+    "seen": 1795867355.5565908,
+    "ast_hash": "5cc13094eb404bd31423f4dbf434d9c0",
+    "semantic_hash": "5cc13094eb404bd31423f4dbf434d9c0"
+  },
+  "MediKiosk2.0/frontend/src/components/common/index.ts": {
+    "mtime": 1795859152.9143994,
+    "seen": 1795867355.5565908,
+    "ast_hash": "8c2f8d1f3fb6efccdddcda0d63ca18dc",
+    "semantic_hash": "8c2f8d1f3fb6efccdddcda0d63ca18dc"
+  },
+  "MediKiosk2.0/frontend/src/components/demo/GuidedDemoTheater.tsx": {
+    "mtime": 1795867024.4317193,
+    "seen": 1795867355.5565908,
+    "ast_hash": "190116926811563422dfaaf02156aa1f",
+    "semantic_hash": "190116926811563422dfaaf02156aa1f"
+  },
+  "MediKiosk2.0/frontend/src/components/heart-viewer/AnatomicalHeartViewer.tsx": {
+    "mtime": 1795866932.3635175,
+    "seen": 1795867355.5565908,
+    "ast_hash": "00f6c5d4f9a9264a947b1b6798a53cdc",
+    "semantic_hash": "00f6c5d4f9a9264a947b1b6798a53cdc"
+  },
+  "MediKiosk2.0/frontend/src/components/heart-viewer/BloodFlowParticles.ts": {
+    "mtime": 1795859152.9241183,
+    "seen": 1795867355.5565908,
+    "ast_hash": "07d05731398f7f934b8b39d0db904f26",
+    "semantic_hash": "07d05731398f7f934b8b39d0db904f26"
+  },
+  "MediKiosk2.0/frontend/src/components/heart-viewer/HeartFallback2D.tsx": {
+    "mtime": 1795859152.9261203,
+    "seen": 1795867355.5565908,
+    "ast_hash": "93d54a72f16bc7bcf73089d2649a9f32",
+    "semantic_hash": "93d54a72f16bc7bcf73089d2649a9f32"
+  },
+  "MediKiosk2.0/frontend/src/components/heart-viewer/HeartTelemetryHUD.tsx": {
+    "mtime": 1795859152.9291315,
+    "seen": 1795867355.5565908,
+    "ast_hash": "a792f83c9b8b3c6df8b6fa14b1478adb",
+    "semantic_hash": "a792f83c9b8b3c6df8b6fa14b1478adb"
+  },
+  "MediKiosk2.0/frontend/src/components/heart-viewer/ProceduralHeartMesh.ts": {
+    "mtime": 1795859152.9311316,
+    "seen": 1795867355.5565908,
+    "ast_hash": "f0809b3053480e6fd7ba5872689f2f90",
+    "semantic_hash": "f0809b3053480e6fd7ba5872689f2f90"
+  },
+  "MediKiosk2.0/frontend/src/components/heart-viewer/heartAnatomyData.ts": {
+    "mtime": 1795859152.933131,
+    "seen": 1795867355.5565908,
+    "ast_hash": "dcc31ad8df5d5e3626e62f542685f4cd",
+    "semantic_hash": "dcc31ad8df5d5e3626e62f542685f4cd"
+  },
+  "MediKiosk2.0/frontend/src/components/heart-viewer/index.ts": {
+    "mtime": 1795859152.9357138,
+    "seen": 1795867355.5565908,
+    "ast_hash": "13bbdd89a812a79ee1817e7cf043ff60",
+    "semantic_hash": "13bbdd89a812a79ee1817e7cf043ff60"
+  },
+  "MediKiosk2.0/frontend/src/components/heart-viewer/rendererFactory.ts": {
+    "mtime": 1795859152.9380157,
+    "seen": 1795867355.5565908,
+    "ast_hash": "144387e541367fdff4dfa534fb959a77",
+    "semantic_hash": "144387e541367fdff4dfa534fb959a77"
+  },
+  "MediKiosk2.0/frontend/src/components/heart-viewer/visualArtsConsultation.ts": {
+    "mtime": 1795859152.9398508,
+    "seen": 1795867355.5565908,
+    "ast_hash": "9d7c9edf7ff1b3750d4063b44e9b6d17",
+    "semantic_hash": "9d7c9edf7ff1b3750d4063b44e9b6d17"
+  },
+  "MediKiosk2.0/frontend/src/components/index.ts": {
+    "mtime": 1795859152.9422002,
+    "seen": 1795867355.5565908,
+    "ast_hash": "750623734a201959a6812e64327592de",
+    "semantic_hash": "750623734a201959a6812e64327592de"
+  },
+  "MediKiosk2.0/frontend/src/components/medivoyage/DomesticHubExplorer.tsx": {
+    "mtime": 1795859152.9451997,
+    "seen": 1795867355.5565908,
+    "ast_hash": "a45a9fef720c33e12823eaf49c5428c9",
+    "semantic_hash": "a45a9fef720c33e12823eaf49c5428c9"
+  },
+  "MediKiosk2.0/frontend/src/components/medivoyage/InboundMedicalTourism.tsx": {
+    "mtime": 1795859152.9477992,
+    "seen": 1795867355.5565908,
+    "ast_hash": "e239d279967a6c0e35a91e07c0b79e94",
+    "semantic_hash": "e239d279967a6c0e35a91e07c0b79e94"
+  },
+  "MediKiosk2.0/frontend/src/components/medivoyage/IndiaMapSVG.tsx": {
+    "mtime": 1795859152.949798,
+    "seen": 1795867355.5565908,
+    "ast_hash": "8a1b6c4150e852a981ae21f1a501591c",
+    "semantic_hash": "8a1b6c4150e852a981ae21f1a501591c"
+  },
+  "MediKiosk2.0/frontend/src/components/medivoyage/MediVoyageLanding.tsx": {
+    "mtime": 1795859152.950802,
+    "seen": 1795867355.5565908,
+    "ast_hash": "40b3bb8165ff55958bf0d927b304170f",
+    "semantic_hash": "40b3bb8165ff55958bf0d927b304170f"
+  },
+  "MediKiosk2.0/frontend/src/components/medivoyage/OutboundTherapyView.tsx": {
+    "mtime": 1795859152.9527993,
+    "seen": 1795867355.5565908,
+    "ast_hash": "b2192c7320633e9bd97c88f766652900",
+    "semantic_hash": "b2192c7320633e9bd97c88f766652900"
+  },
+  "MediKiosk2.0/frontend/src/components/medivoyage/indiaMapData.ts": {
+    "mtime": 1795859152.9578562,
+    "seen": 1795867355.5565908,
+    "ast_hash": "f521fcae16ba8e50bd8a8fdb07c5985f",
+    "semantic_hash": "f521fcae16ba8e50bd8a8fdb07c5985f"
+  },
+  "MediKiosk2.0/frontend/src/components/medivoyage/public/CostComparisonTable.tsx": {
+    "mtime": 1795859152.9612627,
+    "seen": 1795867355.5565908,
+    "ast_hash": "76238d5e619fb60e9acabd1a27e289d5",
+    "semantic_hash": "76238d5e619fb60e9acabd1a27e289d5"
+  },
+  "MediKiosk2.0/frontend/src/components/medivoyage/public/DestinationCard.tsx": {
+    "mtime": 1795859152.963112,
+    "seen": 1795867355.5565908,
+    "ast_hash": "69b86e3a299f80a6b70da54d52038f19",
+    "semantic_hash": "69b86e3a299f80a6b70da54d52038f19"
+  },
+  "MediKiosk2.0/frontend/src/components/medivoyage/public/DoctorCard.tsx": {
+    "mtime": 1795859152.964811,
+    "seen": 1795867355.5565908,
+    "ast_hash": "8950db0f5787cb855f0963187c319573",
+    "semantic_hash": "8950db0f5787cb855f0963187c319573"
+  },
+  "MediKiosk2.0/frontend/src/components/medivoyage/public/GlobalFooter.tsx": {
+    "mtime": 1795859152.9669507,
+    "seen": 1795867355.5565908,
+    "ast_hash": "74d0385839a910a43e58357f6c1ecf8b",
+    "semantic_hash": "74d0385839a910a43e58357f6c1ecf8b"
+  },
+  "MediKiosk2.0/frontend/src/components/medivoyage/public/GlobalHeader.tsx": {
+    "mtime": 1795859152.96895,
+    "seen": 1795867355.5565908,
+    "ast_hash": "45795a28e3a100bec0aeeb77b8946290",
+    "semantic_hash": "45795a28e3a100bec0aeeb77b8946290"
+  },
+  "MediKiosk2.0/frontend/src/components/medivoyage/public/HospitalAccreditationModal.tsx": {
+    "mtime": 1795859152.9709451,
+    "seen": 1795867355.5565908,
+    "ast_hash": "2eec1ffc67eb63b757ab493731030fc1",
+    "semantic_hash": "2eec1ffc67eb63b757ab493731030fc1"
+  },
+  "MediKiosk2.0/frontend/src/components/medivoyage/public/HospitalCard.tsx": {
+    "mtime": 1795859152.972948,
+    "seen": 1795867355.5565908,
+    "ast_hash": "e45a0b2ce566458ffd68ef9f847fefac",
+    "semantic_hash": "e45a0b2ce566458ffd68ef9f847fefac"
+  },
+  "MediKiosk2.0/frontend/src/components/medivoyage/public/HowItWorksSteps.tsx": {
+    "mtime": 1795859152.9749517,
+    "seen": 1795867355.5565908,
+    "ast_hash": "de592e769b17ae0a8c1bd9446999eea6",
+    "semantic_hash": "de592e769b17ae0a8c1bd9446999eea6"
+  },
+  "MediKiosk2.0/frontend/src/components/medivoyage/public/PackageCard.tsx": {
+    "mtime": 1795859152.9775574,
+    "seen": 1795867355.5565908,
+    "ast_hash": "0009f5a46e03eb0d6d09329d1b4abed0",
+    "semantic_hash": "0009f5a46e03eb0d6d09329d1b4abed0"
+  },
+  "MediKiosk2.0/frontend/src/components/medivoyage/public/QuickQuoteModal.tsx": {
+    "mtime": 1795859152.9798656,
+    "seen": 1795867355.5565908,
+    "ast_hash": "2a7133ab4220631b67c308c131820ddc",
+    "semantic_hash": "2a7133ab4220631b67c308c131820ddc"
+  },
+  "MediKiosk2.0/frontend/src/components/medivoyage/public/ReviewCard.tsx": {
+    "mtime": 1795859152.981596,
+    "seen": 1795867355.5565908,
+    "ast_hash": "cdcaea37a79109bba64c54587e5e442c",
+    "semantic_hash": "cdcaea37a79109bba64c54587e5e442c"
+  },
+  "MediKiosk2.0/frontend/src/components/medivoyage/public/TreatmentCard.tsx": {
+    "mtime": 1795859152.9827623,
+    "seen": 1795867355.5565908,
+    "ast_hash": "5ccfcb1310aae5355dc040df4ccb9a84",
+    "semantic_hash": "5ccfcb1310aae5355dc040df4ccb9a84"
+  },
+  "MediKiosk2.0/frontend/src/components/medivoyage/public/TrustBadges.tsx": {
+    "mtime": 1795859152.9853845,
+    "seen": 1795867355.5565908,
+    "ast_hash": "240d5cb42e3d51dc7b0a0f793d6b713b",
+    "semantic_hash": "240d5cb42e3d51dc7b0a0f793d6b713b"
+  },
+  "MediKiosk2.0/frontend/src/components/medivoyage/public/index.ts": {
+    "mtime": 1795859152.9875755,
+    "seen": 1795867355.5565908,
+    "ast_hash": "2bf2d9b4b8a04e4412077ee7fa0fafaa",
+    "semantic_hash": "2bf2d9b4b8a04e4412077ee7fa0fafaa"
+  },
+  "MediKiosk2.0/frontend/src/context/AssistantContext.tsx": {
+    "mtime": 1795859152.9906003,
+    "seen": 1795867355.5565908,
+    "ast_hash": "b714db1e4fba77dca9e817acace620d0",
+    "semantic_hash": "b714db1e4fba77dca9e817acace620d0"
+  },
+  "MediKiosk2.0/frontend/src/context/CurrencyContext.tsx": {
+    "mtime": 1795859152.993595,
+    "seen": 1795867355.5565908,
+    "ast_hash": "c4b7c4c28add4d1aea2da60c3b732702",
+    "semantic_hash": "c4b7c4c28add4d1aea2da60c3b732702"
+  },
+  "MediKiosk2.0/frontend/src/context/index.ts": {
+    "mtime": 1795859152.994597,
+    "seen": 1795867355.5565908,
+    "ast_hash": "08899bfdb52be7a8ae055e69081b4030",
+    "semantic_hash": "08899bfdb52be7a8ae055e69081b4030"
+  },
+  "MediKiosk2.0/frontend/src/data/medivoyage/seedData.ts": {
+    "mtime": 1795859153.0004325,
+    "seen": 1795867355.5565908,
+    "ast_hash": "fde95d4a575ab94942ca3ef290cd4fd5",
+    "semantic_hash": "fde95d4a575ab94942ca3ef290cd4fd5"
+  },
+  "MediKiosk2.0/frontend/src/hooks/useOfflineSync.ts": {
+    "mtime": 1795859153.0039296,
+    "seen": 1795867355.5565908,
+    "ast_hash": "cf26864a336502f3f65c83a280d44104",
+    "semantic_hash": "cf26864a336502f3f65c83a280d44104"
+  },
+  "MediKiosk2.0/frontend/src/hooks/useQueueLive.ts": {
+    "mtime": 1795859153.006455,
+    "seen": 1795867355.5565908,
+    "ast_hash": "689257216bb75d6d738440d9a0d0405a",
+    "semantic_hash": "689257216bb75d6d738440d9a0d0405a"
+  },
+  "MediKiosk2.0/frontend/src/hooks/useTTS.ts": {
+    "mtime": 1795859153.009093,
+    "seen": 1795867355.5565908,
+    "ast_hash": "f8ae93f2c50bde91209b9e55d556d62e",
+    "semantic_hash": "f8ae93f2c50bde91209b9e55d556d62e"
+  },
+  "MediKiosk2.0/frontend/src/hooks/useTimer.ts": {
+    "mtime": 1795859153.0120907,
+    "seen": 1795867355.5565908,
+    "ast_hash": "f1655d0dd71c026a346529c38c21a95e",
+    "semantic_hash": "f1655d0dd71c026a346529c38c21a95e"
+  },
+  "MediKiosk2.0/frontend/src/hooks/useVoiceInput.ts": {
+    "mtime": 1795859153.0140905,
+    "seen": 1795867355.5565908,
+    "ast_hash": "3d4b375a639bfba6c0df0672cfb85847",
+    "semantic_hash": "3d4b375a639bfba6c0df0672cfb85847"
+  },
+  "MediKiosk2.0/frontend/src/layouts/PublicLayout.tsx": {
+    "mtime": 1795859153.018105,
+    "seen": 1795867355.5565908,
+    "ast_hash": "a7b20862ea48b57272a5c02bffc05117",
+    "semantic_hash": "a7b20862ea48b57272a5c02bffc05117"
+  },
+  "MediKiosk2.0/frontend/src/main.tsx": {
+    "mtime": 1795866929.1462023,
+    "seen": 1795867355.5565908,
+    "ast_hash": "903f47fcffc3e546d667d86a5e822a40",
+    "semantic_hash": "903f47fcffc3e546d667d86a5e822a40"
+  },
+  "MediKiosk2.0/frontend/src/services/bhashini.ts": {
+    "mtime": 1795859153.0248342,
+    "seen": 1795867355.5565908,
+    "ast_hash": "2793fe81b1afc99bbd6f81501d97e511",
+    "semantic_hash": "2793fe81b1afc99bbd6f81501d97e511"
+  },
+  "MediKiosk2.0/frontend/src/utils/clinicalQuestions.ts": {
+    "mtime": 1795859153.0288029,
+    "seen": 1795867355.5565908,
+    "ast_hash": "57dac7cee9ffca7a628e5f3e6195c8a6",
+    "semantic_hash": "57dac7cee9ffca7a628e5f3e6195c8a6"
+  },
+  "MediKiosk2.0/frontend/src/utils/ecgWaveform.ts": {
+    "mtime": 1795859153.03104,
+    "seen": 1795867355.5565908,
+    "ast_hash": "0016bff3f0b1ad746fc3d66e61410a2b",
+    "semantic_hash": "0016bff3f0b1ad746fc3d66e61410a2b"
+  },
+  "MediKiosk2.0/frontend/src/utils/greetings.ts": {
+    "mtime": 1795859153.033337,
+    "seen": 1795867355.5565908,
+    "ast_hash": "a6fc0fc494b66ccff4d1cc77c9eb71c9",
+    "semantic_hash": "a6fc0fc494b66ccff4d1cc77c9eb71c9"
+  },
+  "MediKiosk2.0/frontend/src/utils/uuid.ts": {
+    "mtime": 1795859153.035358,
+    "seen": 1795867355.5565908,
+    "ast_hash": "bc096c38d84736a1030b92dc846c09cd",
+    "semantic_hash": "bc096c38d84736a1030b92dc846c09cd"
+  },
+  "MediKiosk2.0/frontend/src/views/ClinicianQueueView.tsx": {
+    "mtime": 1795859153.0403621,
+    "seen": 1795867355.5565908,
+    "ast_hash": "66e1db6f7b178a10b12a9dd79fbadbcb",
+    "semantic_hash": "66e1db6f7b178a10b12a9dd79fbadbcb"
+  },
+  "MediKiosk2.0/frontend/src/views/DemoWalkthroughView.tsx": {
+    "mtime": 1795859153.044367,
+    "seen": 1795867355.5565908,
+    "ast_hash": "2ed43a4aad83fa8ba9fa05baa4c6c8ca",
+    "semantic_hash": "2ed43a4aad83fa8ba9fa05baa4c6c8ca"
+  },
+  "MediKiosk2.0/frontend/src/views/KioskIntakeView.tsx": {
+    "mtime": 1795859153.0473564,
+    "seen": 1795867355.5565908,
+    "ast_hash": "f0c22bf6b1601e83c2c10113394a58be",
+    "semantic_hash": "f0c22bf6b1601e83c2c10113394a58be"
+  },
+  "MediKiosk2.0/frontend/src/views/index.ts": {
+    "mtime": 1795859153.048874,
+    "seen": 1795867355.5565908,
+    "ast_hash": "8b509c83108d1bedcce1a673c23631a3",
+    "semantic_hash": "8b509c83108d1bedcce1a673c23631a3"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/patient/AftercarePage.tsx": {
+    "mtime": 1795859153.0535138,
+    "seen": 1795867355.5565908,
+    "ast_hash": "25e2c4145353fdbb1b944dfab0f1aa08",
+    "semantic_hash": "25e2c4145353fdbb1b944dfab0f1aa08"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/patient/BookingPage.tsx": {
+    "mtime": 1795859153.056039,
+    "seen": 1795867355.5565908,
+    "ast_hash": "07f75248d1601f16951aa9f1467c6836",
+    "semantic_hash": "07f75248d1601f16951aa9f1467c6836"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/patient/CreateCasePage.tsx": {
+    "mtime": 1795859153.0577445,
+    "seen": 1795867355.5565908,
+    "ast_hash": "33f541cebfdf0240bbab4c9f227f211e",
+    "semantic_hash": "33f541cebfdf0240bbab4c9f227f211e"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/patient/KioskIntakeBridge.tsx": {
+    "mtime": 1795859153.0601094,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d937f5ce35fa40a8ad44318d4e37d572",
+    "semantic_hash": "d937f5ce35fa40a8ad44318d4e37d572"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/patient/PatientContext.tsx": {
+    "mtime": 1795859153.0624168,
+    "seen": 1795867355.5565908,
+    "ast_hash": "10cb9fd2e5649e2a692dddafa5c1b4e5",
+    "semantic_hash": "10cb9fd2e5649e2a692dddafa5c1b4e5"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/patient/PatientDashboard.tsx": {
+    "mtime": 1795859153.0651965,
+    "seen": 1795867355.5565908,
+    "ast_hash": "08cd93828dc9cd2f6f38988496359419",
+    "semantic_hash": "08cd93828dc9cd2f6f38988496359419"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/patient/PatientLayout.tsx": {
+    "mtime": 1795859153.0673218,
+    "seen": 1795867355.5565908,
+    "ast_hash": "823537b12c345b31a4a2e22f8aebc20d",
+    "semantic_hash": "823537b12c345b31a4a2e22f8aebc20d"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/patient/PatientMessagesPage.tsx": {
+    "mtime": 1795859153.0683281,
+    "seen": 1795867355.5565908,
+    "ast_hash": "083eaed51075c34f9c13b3da0e351368",
+    "semantic_hash": "083eaed51075c34f9c13b3da0e351368"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/patient/PatientProfilePage.tsx": {
+    "mtime": 1795859153.0704408,
+    "seen": 1795867355.5565908,
+    "ast_hash": "e5b65efda21b1b7699bb9947d35b80d5",
+    "semantic_hash": "e5b65efda21b1b7699bb9947d35b80d5"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/patient/QuoteComparisonPage.tsx": {
+    "mtime": 1795859153.0724492,
+    "seen": 1795867355.5565908,
+    "ast_hash": "c53fc2f167ca69a9e95e97e554b87caf",
+    "semantic_hash": "c53fc2f167ca69a9e95e97e554b87caf"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/patient/RecordsVaultPage.tsx": {
+    "mtime": 1795859153.0749056,
+    "seen": 1795867355.5565908,
+    "ast_hash": "dacd2847ecb79a08aec478183c869faf",
+    "semantic_hash": "dacd2847ecb79a08aec478183c869faf"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/patient/VirtualConsultationPage.tsx": {
+    "mtime": 1795859153.0772095,
+    "seen": 1795867355.5565908,
+    "ast_hash": "6d5e145c5620cbf99841697ea66c30c2",
+    "semantic_hash": "6d5e145c5620cbf99841697ea66c30c2"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/patient/index.ts": {
+    "mtime": 1795859153.079448,
+    "seen": 1795867355.5565908,
+    "ast_hash": "99840bf6efd63d332754e9290228e5f1",
+    "semantic_hash": "99840bf6efd63d332754e9290228e5f1"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/patient/patientMockData.ts": {
+    "mtime": 1795859153.0817552,
+    "seen": 1795867355.5565908,
+    "ast_hash": "2510d6d4b6e280f032226bff8c7bf00a",
+    "semantic_hash": "2510d6d4b6e280f032226bff8c7bf00a"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/provider/AppointmentPage.tsx": {
+    "mtime": 1795859153.0854135,
+    "seen": 1795867355.5565908,
+    "ast_hash": "d551b68d82dd038c0bc775644cf75514",
+    "semantic_hash": "d551b68d82dd038c0bc775644cf75514"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/provider/HospitalPortalPage.tsx": {
+    "mtime": 1795859153.0871248,
+    "seen": 1795867355.5565908,
+    "ast_hash": "4f6af11b5a2ffe507e857c3833572d50",
+    "semantic_hash": "4f6af11b5a2ffe507e857c3833572d50"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/provider/LeadInboxPage.tsx": {
+    "mtime": 1795859153.089431,
+    "seen": 1795867355.5565908,
+    "ast_hash": "21d08b571bd7d6d924eb1a3f464f1331",
+    "semantic_hash": "21d08b571bd7d6d924eb1a3f464f1331"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/provider/ProviderContext.tsx": {
+    "mtime": 1795859153.091156,
+    "seen": 1795867355.5565908,
+    "ast_hash": "5032d4c0d9b3ea830a89f49d6db71cf8",
+    "semantic_hash": "5032d4c0d9b3ea830a89f49d6db71cf8"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/provider/ProviderDashboard.tsx": {
+    "mtime": 1795859153.0923102,
+    "seen": 1795867355.5565908,
+    "ast_hash": "7e9ed9d412603e9695fdcbd39efe619c",
+    "semantic_hash": "7e9ed9d412603e9695fdcbd39efe619c"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/provider/ProviderLayout.tsx": {
+    "mtime": 1795859153.0945795,
+    "seen": 1795867355.5565908,
+    "ast_hash": "9ca01c50eeb92de025682d5380d5afc7",
+    "semantic_hash": "9ca01c50eeb92de025682d5380d5afc7"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/provider/QuoteBuilderPage.tsx": {
+    "mtime": 1795859153.0970268,
+    "seen": 1795867355.5565908,
+    "ast_hash": "a2f4287340a89465b0e00d6acd55a972",
+    "semantic_hash": "a2f4287340a89465b0e00d6acd55a972"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/provider/index.ts": {
+    "mtime": 1795859153.0988927,
+    "seen": 1795867355.5565908,
+    "ast_hash": "5aaa16247e5c1c231531eeb1fa4d36f4",
+    "semantic_hash": "5aaa16247e5c1c231531eeb1fa4d36f4"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/provider/providerMockData.ts": {
+    "mtime": 1795859153.1039162,
+    "seen": 1795867355.5565908,
+    "ast_hash": "c6c0bb0d5bc350f06c6b5bd7f6923ff4",
+    "semantic_hash": "c6c0bb0d5bc350f06c6b5bd7f6923ff4"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/public/BlogGuidesPage.tsx": {
+    "mtime": 1795859153.1094491,
+    "seen": 1795867355.5565908,
+    "ast_hash": "0049ecc27cf250a5efb71b8c77e5ce18",
+    "semantic_hash": "0049ecc27cf250a5efb71b8c77e5ce18"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/public/DestinationDetailPage.tsx": {
+    "mtime": 1795859153.1137545,
+    "seen": 1795867355.557587,
+    "ast_hash": "7c38f23cfd4a0c0447adfca2da243e53",
+    "semantic_hash": "7c38f23cfd4a0c0447adfca2da243e53"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/public/DestinationsPage.tsx": {
+    "mtime": 1795859153.121746,
+    "seen": 1795867355.557587,
+    "ast_hash": "e466ff8b039101b0c93a66644bb80099",
+    "semantic_hash": "e466ff8b039101b0c93a66644bb80099"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/public/DoctorDirectoryPage.tsx": {
+    "mtime": 1795859153.1237552,
+    "seen": 1795867355.557587,
+    "ast_hash": "db5801c4663266e9142120c23cdefc59",
+    "semantic_hash": "db5801c4663266e9142120c23cdefc59"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/public/DoctorProfilePage.tsx": {
+    "mtime": 1795859153.1249895,
+    "seen": 1795867355.557587,
+    "ast_hash": "3997aa57113c70fe26a5ec62de76e95f",
+    "semantic_hash": "3997aa57113c70fe26a5ec62de76e95f"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/public/DomesticHubExplorer.tsx": {
+    "mtime": 1795859153.1268873,
+    "seen": 1795867355.557587,
+    "ast_hash": "2437823b8898b6e5042f385b23bb74f8",
+    "semantic_hash": "2437823b8898b6e5042f385b23bb74f8"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/public/HomePage.tsx": {
+    "mtime": 1795859153.1296556,
+    "seen": 1795867355.557587,
+    "ast_hash": "4dd5a13f9838c1c8712a552217b64e75",
+    "semantic_hash": "4dd5a13f9838c1c8712a552217b64e75"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/public/HospitalDirectoryPage.tsx": {
+    "mtime": 1795859153.132361,
+    "seen": 1795867355.557587,
+    "ast_hash": "2cc9775b534f12c3628824578e256cb3",
+    "semantic_hash": "2cc9775b534f12c3628824578e256cb3"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/public/HospitalProfilePage.tsx": {
+    "mtime": 1795859153.1353195,
+    "seen": 1795867355.557587,
+    "ast_hash": "77af01079fa32d1ac20a8cdfa3a3b68e",
+    "semantic_hash": "77af01079fa32d1ac20a8cdfa3a3b68e"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/public/PackageExplorerPage.tsx": {
+    "mtime": 1795859153.137604,
+    "seen": 1795867355.557587,
+    "ast_hash": "7855e45b343ffa3f32740f57c09791d7",
+    "semantic_hash": "7855e45b343ffa3f32740f57c09791d7"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/public/ReviewsWallPage.tsx": {
+    "mtime": 1795859153.1396267,
+    "seen": 1795867355.557587,
+    "ast_hash": "9676c86a7b38e59d29d5676bcbffe38f",
+    "semantic_hash": "9676c86a7b38e59d29d5676bcbffe38f"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/public/SearchResultsPage.tsx": {
+    "mtime": 1795859153.1416261,
+    "seen": 1795867355.557587,
+    "ast_hash": "e8882ff2bd256b6bab787daebd7f1d3d",
+    "semantic_hash": "e8882ff2bd256b6bab787daebd7f1d3d"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/public/StaticPages.tsx": {
+    "mtime": 1795859153.1436203,
+    "seen": 1795867355.557587,
+    "ast_hash": "ddf4bf3e2ce949121975921a85e91f01",
+    "semantic_hash": "ddf4bf3e2ce949121975921a85e91f01"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/public/TreatmentCataloguePage.tsx": {
+    "mtime": 1795859153.145625,
+    "seen": 1795867355.557587,
+    "ast_hash": "220316b28b64bea0701902e3471d2ce8",
+    "semantic_hash": "220316b28b64bea0701902e3471d2ce8"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/public/TreatmentDetailPage.tsx": {
+    "mtime": 1795859153.1476252,
+    "seen": 1795867355.557587,
+    "ast_hash": "48131c23971b52ff1a6e68a6e138f690",
+    "semantic_hash": "48131c23971b52ff1a6e68a6e138f690"
+  },
+  "MediKiosk2.0/frontend/src/views/medivoyage/public/index.ts": {
+    "mtime": 1795859153.1510947,
+    "seen": 1795867355.557587,
+    "ast_hash": "3444bac512e95f73f76c8275c06e0d25",
+    "semantic_hash": "3444bac512e95f73f76c8275c06e0d25"
+  },
+  "MediKiosk2.0/frontend/tailwind.config.js": {
+    "mtime": 1795859153.1528192,
+    "seen": 1795867355.557587,
+    "ast_hash": "52107c75be9c6657fd1ba5618651138e",
+    "semantic_hash": "52107c75be9c6657fd1ba5618651138e"
+  },
+  "MediKiosk2.0/frontend/tsconfig.app.json": {
+    "mtime": 1795859153.1539614,
+    "seen": 1795867355.557587,
+    "ast_hash": "7a5ab16d4b63b74776f82f49f6055fe7",
+    "semantic_hash": "7a5ab16d4b63b74776f82f49f6055fe7"
+  },
+  "MediKiosk2.0/frontend/tsconfig.json": {
+    "mtime": 1795859153.1569262,
+    "seen": 1795867355.557587,
+    "ast_hash": "cebcd0aef9a53b9c724ac53266f03437",
+    "semantic_hash": "cebcd0aef9a53b9c724ac53266f03437"
+  },
+  "MediKiosk2.0/frontend/tsconfig.node.json": {
+    "mtime": 1795859153.158708,
+    "seen": 1795867355.557587,
+    "ast_hash": "3939fd821cccf2ed6acdb54321e31739",
+    "semantic_hash": "3939fd821cccf2ed6acdb54321e31739"
+  },
+  "MediKiosk2.0/frontend/vercel.json": {
+    "mtime": 1795859153.1598752,
+    "seen": 1795867355.557587,
+    "ast_hash": "df0b6f70cb174b8f76d732d89f0411ce",
+    "semantic_hash": "df0b6f70cb174b8f76d732d89f0411ce"
+  },
+  "MediKiosk2.0/frontend/vite.config.ts": {
+    "mtime": 1795866926.4255166,
+    "seen": 1795867355.557587,
+    "ast_hash": "34b6c438f23818e87c31396119e1de55",
+    "semantic_hash": "34b6c438f23818e87c31396119e1de55"
+  },
+  "MediKiosk2.0/kiosk/__init__.py": {
+    "mtime": 1795859153.165675,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/camera/__init__.py": {
+    "mtime": 1795859153.168676,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/camera/autofocus.py": {
+    "mtime": 1795859153.17141,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/camera/capture.py": {
+    "mtime": 1795859153.173899,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/ocr/__init__.py": {
+    "mtime": 1795859153.1758823,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/ocr/doc_classifier.py": {
+    "mtime": 1795859153.1770282,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/ocr/handwriting.py": {
+    "mtime": 1795859153.1781683,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/ocr/multilingual.py": {
+    "mtime": 1795859153.1808825,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/ocr/pipeline.py": {
+    "mtime": 1795859153.182919,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/session/__init__.py": {
+    "mtime": 1795859153.186943,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/session/auto_terminate.py": {
+    "mtime": 1795859153.1889606,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/session/lifecycle.py": {
+    "mtime": 1795859153.1899576,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/session/local_storage.py": {
+    "mtime": 1795859153.191959,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/speech/__init__.py": {
+    "mtime": 1795859153.1976123,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/speech/asr_worker.py": {
+    "mtime": 1795859153.2021027,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/speech/language_detect.py": {
+    "mtime": 1795859153.2066762,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/speech/noise_filter.py": {
+    "mtime": 1795859153.2086701,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/speech/streaming.py": {
+    "mtime": 1795859153.214674,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/speech/tts_worker.py": {
+    "mtime": 1795859153.215674,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/ui/__init__.py": {
+    "mtime": 1795859153.2196689,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/ui/accessibility.py": {
+    "mtime": 1795859153.2233336,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/ui/document_upload.py": {
+    "mtime": 1795859153.2255433,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/ui/idle_screen.py": {
+    "mtime": 1795859153.2267663,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/ui/intake_screen.py": {
+    "mtime": 1795859153.228537,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/ui/language_select.py": {
+    "mtime": 1795859153.2302587,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/ui/progress.py": {
+    "mtime": 1795859153.231977,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/ui/shell.py": {
+    "mtime": 1795859153.2331815,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/kiosk/ui/summary_review.py": {
+    "mtime": 1795859153.2353554,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/models/cardiovision/booster_cad.json": {
+    "mtime": 1795859153.246483,
+    "seen": 1795867355.557587,
+    "ast_hash": "20292023c7dfd3df40c15bc880697f2a",
+    "semantic_hash": "20292023c7dfd3df40c15bc880697f2a"
+  },
+  "MediKiosk2.0/models/cardiovision/booster_lad.json": {
+    "mtime": 1795859153.2482345,
+    "seen": 1795867355.557587,
+    "ast_hash": "a046162e6ac583554e154a9dc557e3f3",
+    "semantic_hash": "a046162e6ac583554e154a9dc557e3f3"
+  },
+  "MediKiosk2.0/models/cardiovision/booster_lcx.json": {
+    "mtime": 1795859153.2499454,
+    "seen": 1795867355.557587,
+    "ast_hash": "a4482aa10df06245be9dd7af7d384328",
+    "semantic_hash": "a4482aa10df06245be9dd7af7d384328"
+  },
+  "MediKiosk2.0/models/cardiovision/booster_rca.json": {
+    "mtime": 1795859153.2671397,
+    "seen": 1795867355.557587,
+    "ast_hash": "fd08358c6ffbb31cdfb741e7d2fb615e",
+    "semantic_hash": "fd08358c6ffbb31cdfb741e7d2fb615e"
+  },
+  "MediKiosk2.0/models/cardiovision/calibration.json": {
+    "mtime": 1795859153.2691417,
+    "seen": 1795867355.557587,
+    "ast_hash": "5cd5dbb639afaf70a6f674baa021133d",
+    "semantic_hash": "5cd5dbb639afaf70a6f674baa021133d"
+  },
+  "MediKiosk2.0/models/cardiovision/cv_cache.json": {
+    "mtime": 1795859153.2711377,
+    "seen": 1795867355.557587,
+    "ast_hash": "6492d91fd623efac17f0f47220c899f2",
+    "semantic_hash": "6492d91fd623efac17f0f47220c899f2"
+  },
+  "MediKiosk2.0/models/cardiovision/demo_holdout_raw.json": {
+    "mtime": 1795859153.2741454,
+    "seen": 1795867355.557587,
+    "ast_hash": "49fc6dff88f77b35256a972193fcad51",
+    "semantic_hash": "49fc6dff88f77b35256a972193fcad51"
+  },
+  "MediKiosk2.0/models/cardiovision/feature_names.json": {
+    "mtime": 1795859153.2761478,
+    "seen": 1795867355.557587,
+    "ast_hash": "ff4e791c08c3e876d9956fedf835b71a",
+    "semantic_hash": "ff4e791c08c3e876d9956fedf835b71a"
+  },
+  "MediKiosk2.0/models/cardiovision/feature_schema.json": {
+    "mtime": 1795859153.2801483,
+    "seen": 1795867355.557587,
+    "ast_hash": "4290b6233c22b98baf3715ca22fcdc6c",
+    "semantic_hash": "4290b6233c22b98baf3715ca22fcdc6c"
+  },
+  "MediKiosk2.0/models/cardiovision/manifest.json": {
+    "mtime": 1795859153.2831478,
+    "seen": 1795867355.557587,
+    "ast_hash": "803f97017a9859cca650eb10629e44f6",
+    "semantic_hash": "803f97017a9859cca650eb10629e44f6"
+  },
+  "MediKiosk2.0/models/cardiovision/metrics.json": {
+    "mtime": 1795859153.2857466,
+    "seen": 1795867355.557587,
+    "ast_hash": "b3d53f0201f576f889262c6ef4f321be",
+    "semantic_hash": "b3d53f0201f576f889262c6ef4f321be"
+  },
+  "MediKiosk2.0/models/cardiovision/reference_ranges.json": {
+    "mtime": 1795859153.2899065,
+    "seen": 1795867355.557587,
+    "ast_hash": "2ee2febd4136c28d51a2b6620eb05cc6",
+    "semantic_hash": "2ee2febd4136c28d51a2b6620eb05cc6"
+  },
+  "MediKiosk2.0/models/cardiovision/shap_global.json": {
+    "mtime": 1795859153.291854,
+    "seen": 1795867355.557587,
+    "ast_hash": "733f86b8a355716c152ca24618de1336",
+    "semantic_hash": "733f86b8a355716c152ca24618de1336"
+  },
+  "MediKiosk2.0/models/cognitive/manifest.json": {
+    "mtime": 1795859153.2951522,
+    "seen": 1795867355.557587,
+    "ast_hash": "fe12911ad19b532baad85919e6f2c61e",
+    "semantic_hash": "fe12911ad19b532baad85919e6f2c61e"
+  },
+  "MediKiosk2.0/models/metabolic/manifest.json": {
+    "mtime": 1795859153.3011434,
+    "seen": 1795867355.557587,
+    "ast_hash": "11cad4c2f40051e45b7286482c8a6648",
+    "semantic_hash": "11cad4c2f40051e45b7286482c8a6648"
+  },
+  "MediKiosk2.0/models/respiratory/manifest.json": {
+    "mtime": 1795859153.3086867,
+    "seen": 1795867355.557587,
+    "ast_hash": "a0603e99e194e323426bc47fcdac1150",
+    "semantic_hash": "a0603e99e194e323426bc47fcdac1150"
+  },
+  "MediKiosk2.0/pyproject.toml": {
+    "mtime": 1795815118.1985157,
+    "seen": 1795867355.557587,
+    "ast_hash": "ae71bd964f731b55fca368a864fd5047",
+    "semantic_hash": "ae71bd964f731b55fca368a864fd5047"
+  },
+  "MediKiosk2.0/server/__init__.py": {
+    "mtime": 1795859153.3933794,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/server/abdm/__init__.py": {
+    "mtime": 1795859153.395902,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/server/abdm/abha_auth.py": {
+    "mtime": 1795859153.3976443,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/server/abdm/fhir_push.py": {
+    "mtime": 1795859153.398772,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/server/abdm/health_info_exchange.py": {
+    "mtime": 1795859153.400393,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/server/abdm/patient_lookup.py": {
+    "mtime": 1795859153.402186,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/server/api/__init__.py": {
+    "mtime": 1795859153.4047208,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/server/api/middleware.py": {
+    "mtime": 1795859153.4067173,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/server/api/routes.py": {
+    "mtime": 1795859153.4089386,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/server/api/validators.py": {
+    "mtime": 1795859153.4100761,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/server/deploy/compose.yaml": {
+    "mtime": 1795859153.413035,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/server/inference/__init__.py": {
+    "mtime": 1795859153.4147737,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/server/inference/entity_llm.py": {
+    "mtime": 1795859153.4159138,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/server/inference/model_registry.py": {
+    "mtime": 1795859153.417162,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/server/inference/summary_llm.py": {
+    "mtime": 1795859153.4185023,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/src/medikiosk/__init__.py": {
+    "mtime": 1795859153.4237456,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/__init__.py": {
+    "mtime": 1795859153.4268558,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/abdm/__init__.py": {
+    "mtime": 1795859153.4297469,
+    "seen": 1795867355.557587,
+    "ast_hash": "38dd9f963e35617c52bf44e530b123f1",
+    "semantic_hash": "38dd9f963e35617c52bf44e530b123f1"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/abdm/mock_gateway.py": {
+    "mtime": 1795859153.4309013,
+    "seen": 1795867355.557587,
+    "ast_hash": "32695cb83e8853b6992a327e16b32f25",
+    "semantic_hash": "32695cb83e8853b6992a327e16b32f25"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/cache/__init__.py": {
+    "mtime": 1795859153.4351583,
+    "seen": 1795867355.557587,
+    "ast_hash": "b844a0711df883a9dc386e5fa3a590bd",
+    "semantic_hash": "b844a0711df883a9dc386e5fa3a590bd"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/cache/memory.py": {
+    "mtime": 1795859153.4372966,
+    "seen": 1795867355.557587,
+    "ast_hash": "a2fd440c1569ebd7ea483cf41390d0c0",
+    "semantic_hash": "a2fd440c1569ebd7ea483cf41390d0c0"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/cardiovision/__init__.py": {
+    "mtime": 1795859153.441302,
+    "seen": 1795867355.557587,
+    "ast_hash": "15a97c1c3f9d8e8bd6117ae53c32e90b",
+    "semantic_hash": "15a97c1c3f9d8e8bd6117ae53c32e90b"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/cardiovision/service.py": {
+    "mtime": 1795859153.4423006,
+    "seen": 1795867355.557587,
+    "ast_hash": "8c06992f98b1b5dd0fe8351ce0688cfb",
+    "semantic_hash": "8c06992f98b1b5dd0fe8351ce0688cfb"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/comms/__init__.py": {
+    "mtime": 1795859153.4452994,
+    "seen": 1795867355.557587,
+    "ast_hash": "e57ca2685055c4aad4176b3272fc93a3",
+    "semantic_hash": "e57ca2685055c4aad4176b3272fc93a3"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/comms/mock_whatsapp.py": {
+    "mtime": 1795859153.446831,
+    "seen": 1795867355.557587,
+    "ast_hash": "b9ba8aa0a2e67711a4112ded1673b99c",
+    "semantic_hash": "b9ba8aa0a2e67711a4112ded1673b99c"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/config.py": {
+    "mtime": 1795859593.1914263,
+    "seen": 1795867355.557587,
+    "ast_hash": "2beeb9ce8433625e9b6b69839c153a02",
+    "semantic_hash": "2beeb9ce8433625e9b6b69839c153a02"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/database/__init__.py": {
+    "mtime": 1795859153.4546611,
+    "seen": 1795867355.557587,
+    "ast_hash": "73566dd87f517101273218b727379c06",
+    "semantic_hash": "73566dd87f517101273218b727379c06"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/database/audit_repo.py": {
+    "mtime": 1795859153.4577272,
+    "seen": 1795867355.557587,
+    "ast_hash": "3ff3f43a50f77f652283e8a406807a9b",
+    "semantic_hash": "3ff3f43a50f77f652283e8a406807a9b"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/database/campaign_repo.py": {
+    "mtime": 1795859153.4588864,
+    "seen": 1795867355.557587,
+    "ast_hash": "3676d7b80765e4b28a9d8c55dc2bce51",
+    "semantic_hash": "3676d7b80765e4b28a9d8c55dc2bce51"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/database/document_repo.py": {
+    "mtime": 1795859153.4608998,
+    "seen": 1795867355.557587,
+    "ast_hash": "0f8ae6efd36cec7d7bbd3a6e0ed61f9e",
+    "semantic_hash": "0f8ae6efd36cec7d7bbd3a6e0ed61f9e"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/database/engine.py": {
+    "mtime": 1795814977.6830845,
+    "seen": 1795867355.557587,
+    "ast_hash": "c5a92e586a14faefc9b5f1e1368a9485",
+    "semantic_hash": "c5a92e586a14faefc9b5f1e1368a9485"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/database/fhir_repo.py": {
+    "mtime": 1795859153.4639096,
+    "seen": 1795867355.557587,
+    "ast_hash": "9979d872c77706500895a09eec4dbd7f",
+    "semantic_hash": "9979d872c77706500895a09eec4dbd7f"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/database/medivoyage_models.py": {
+    "mtime": 1795859153.4659188,
+    "seen": 1795867355.557587,
+    "ast_hash": "1b59351b1f5429da52543f8030d68b46",
+    "semantic_hash": "1b59351b1f5429da52543f8030d68b46"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/database/medivoyage_repos.py": {
+    "mtime": 1795859153.467918,
+    "seen": 1795867355.557587,
+    "ast_hash": "4fdcd203e01a151a3e8d13be695ed738",
+    "semantic_hash": "4fdcd203e01a151a3e8d13be695ed738"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/database/models.py": {
+    "mtime": 1795859153.4706666,
+    "seen": 1795867355.557587,
+    "ast_hash": "f5c929d2405d314f34a1ab075d7f7c25",
+    "semantic_hash": "f5c929d2405d314f34a1ab075d7f7c25"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/database/referral_outcome_repo.py": {
+    "mtime": 1795859153.473526,
+    "seen": 1795867355.557587,
+    "ast_hash": "37baff5c376199576e152652b3a180e1",
+    "semantic_hash": "37baff5c376199576e152652b3a180e1"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/database/session_repo.py": {
+    "mtime": 1795859153.474703,
+    "seen": 1795867355.557587,
+    "ast_hash": "b9c51fe8627e2ffbf97c0f7c82cf442e",
+    "semantic_hash": "b9c51fe8627e2ffbf97c0f7c82cf442e"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/database/summary_repo.py": {
+    "mtime": 1795859153.4770205,
+    "seen": 1795867355.557587,
+    "ast_hash": "e9ba01596468b16e46ff2209cf8e14fe",
+    "semantic_hash": "e9ba01596468b16e46ff2209cf8e14fe"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/doctor/postgres_repo.py": {
+    "mtime": 1795859153.4798965,
+    "seen": 1795867355.557587,
+    "ast_hash": "f1f81da21bf151fa2a85d79ce2a9d7a3",
+    "semantic_hash": "f1f81da21bf151fa2a85d79ce2a9d7a3"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/doctor/seed_data.py": {
+    "mtime": 1795859153.481532,
+    "seen": 1795867355.557587,
+    "ast_hash": "f4bf2eebcd66d5bd1fabc91505be8d92",
+    "semantic_hash": "f4bf2eebcd66d5bd1fabc91505be8d92"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/insurance/__init__.py": {
+    "mtime": 1795859153.4841082,
+    "seen": 1795867355.557587,
+    "ast_hash": "123e5d489f5445541624bdda89cb059e",
+    "semantic_hash": "123e5d489f5445541624bdda89cb059e"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/insurance/mock_pmjay.py": {
+    "mtime": 1795859153.48611,
+    "seen": 1795867355.557587,
+    "ast_hash": "2d1606e612018f9ef59a915916b0bdbb",
+    "semantic_hash": "2d1606e612018f9ef59a915916b0bdbb"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/llm/__init__.py": {
+    "mtime": 1795859153.4891326,
+    "seen": 1795867355.557587,
+    "ast_hash": "e66b1c1bbf01ad7a5245c3178d59b5c6",
+    "semantic_hash": "e66b1c1bbf01ad7a5245c3178d59b5c6"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/llm/gemini.py": {
+    "mtime": 1795859153.4921315,
+    "seen": 1795867355.557587,
+    "ast_hash": "b697fc914b9c9e7d1efda5b6573b258a",
+    "semantic_hash": "b697fc914b9c9e7d1efda5b6573b258a"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/llm/openai_adapter.py": {
+    "mtime": 1795859153.4948814,
+    "seen": 1795867355.557587,
+    "ast_hash": "0635b99055af1fd32f7c49554ded149a",
+    "semantic_hash": "0635b99055af1fd32f7c49554ded149a"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/logging.py": {
+    "mtime": 1795859153.4971726,
+    "seen": 1795867355.557587,
+    "ast_hash": "2b9bb116bb4a86a756c7e3f7d342a28e",
+    "semantic_hash": "2b9bb116bb4a86a756c7e3f7d342a28e"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/medivoyage/__init__.py": {
+    "mtime": 1795859153.5006447,
+    "seen": 1795867355.557587,
+    "ast_hash": "4aee90ae13f0b8b19c471d679d3215e0",
+    "semantic_hash": "4aee90ae13f0b8b19c471d679d3215e0"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/medivoyage/mock_adapters.py": {
+    "mtime": 1795859153.5025008,
+    "seen": 1795867355.557587,
+    "ast_hash": "06efc9f5b84f1cbb7b115897284a70ad",
+    "semantic_hash": "06efc9f5b84f1cbb7b115897284a70ad"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/organ_registry.py": {
+    "mtime": 1795859153.5045526,
+    "seen": 1795867355.557587,
+    "ast_hash": "676abf5da2a05eff4e18c9b4739bba52",
+    "semantic_hash": "676abf5da2a05eff4e18c9b4739bba52"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/package/mock_repo.py": {
+    "mtime": 1795859153.5081553,
+    "seen": 1795867355.557587,
+    "ast_hash": "876539c50c548c0251df660b2ddd26a5",
+    "semantic_hash": "876539c50c548c0251df660b2ddd26a5"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/package/seed_data.py": {
+    "mtime": 1795859153.511169,
+    "seen": 1795867355.557587,
+    "ast_hash": "4bf056ee81ad9a96ce3f5f32dcca806e",
+    "semantic_hash": "4bf056ee81ad9a96ce3f5f32dcca806e"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/screening/__init__.py": {
+    "mtime": 1795859153.5141761,
+    "seen": 1795867355.557587,
+    "ast_hash": "b5c94e1f7ed263a316fae028e5968b67",
+    "semantic_hash": "b5c94e1f7ed263a316fae028e5968b67"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/screening/cardiovision_adapter.py": {
+    "mtime": 1795859153.516167,
+    "seen": 1795867355.557587,
+    "ast_hash": "31016f245797c6b34c430f6b1697c3be",
+    "semantic_hash": "31016f245797c6b34c430f6b1697c3be"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/screening/cognitive_adapter.py": {
+    "mtime": 1795859153.5179982,
+    "seen": 1795867355.557587,
+    "ast_hash": "001551a10cf764f9532dbc7ac6425274",
+    "semantic_hash": "001551a10cf764f9532dbc7ac6425274"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/screening/metabolic_adapter.py": {
+    "mtime": 1795859153.5206647,
+    "seen": 1795867355.557587,
+    "ast_hash": "02f70756d100939168ae0756d3c7862d",
+    "semantic_hash": "02f70756d100939168ae0756d3c7862d"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/screening/registry.py": {
+    "mtime": 1795859153.5224192,
+    "seen": 1795867355.557587,
+    "ast_hash": "e78e2510f724a6f1a43452d3e94092db",
+    "semantic_hash": "e78e2510f724a6f1a43452d3e94092db"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/screening/respiratory_adapter.py": {
+    "mtime": 1795859153.5241067,
+    "seen": 1795867355.557587,
+    "ast_hash": "a9c11e345408139b20b98a2255ec3487",
+    "semantic_hash": "a9c11e345408139b20b98a2255ec3487"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/storage/__init__.py": {
+    "mtime": 1791924242.2250607,
+    "seen": 1795867355.557587,
+    "ast_hash": "ca6bc2114d86ac3bce0fd680da9d2992",
+    "semantic_hash": "ca6bc2114d86ac3bce0fd680da9d2992"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/storage/local.py": {
+    "mtime": 1791924242.2263267,
+    "seen": 1795867355.557587,
+    "ast_hash": "1aeb775d1e3bc10467f5c6c04037e447",
+    "semantic_hash": "1aeb775d1e3bc10467f5c6c04037e447"
+  },
+  "MediKiosk2.0/src/medikiosk/adapters/storage/s3.py": {
+    "mtime": 1795815116.1241992,
+    "seen": 1795867355.557587,
+    "ast_hash": "6c92e7a59e60fc44ae23d6a1f5578667",
+    "semantic_hash": "6c92e7a59e60fc44ae23d6a1f5578667"
+  },
+  "MediKiosk2.0/src/medikiosk/api/__init__.py": {
+    "mtime": 1795859153.5332472,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/src/medikiosk/api/app.py": {
+    "mtime": 1795814928.2253006,
+    "seen": 1795867355.557587,
+    "ast_hash": "7deb0e13728cc51b8824d902bfff006b",
+    "semantic_hash": "7deb0e13728cc51b8824d902bfff006b"
+  },
+  "MediKiosk2.0/src/medikiosk/api/dependencies/__init__.py": {
+    "mtime": 1795859153.5388038,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/src/medikiosk/api/dependencies/auth.py": {
+    "mtime": 1795859153.541962,
+    "seen": 1795867355.557587,
+    "ast_hash": "57b87be739aa5896eba330a81ce3802b",
+    "semantic_hash": "57b87be739aa5896eba330a81ce3802b"
+  },
+  "MediKiosk2.0/src/medikiosk/api/dependencies/container.py": {
+    "mtime": 1795859600.6946318,
+    "seen": 1795867355.557587,
+    "ast_hash": "ffde68901054e47504428e305ed1b50f",
+    "semantic_hash": "ffde68901054e47504428e305ed1b50f"
+  },
+  "MediKiosk2.0/src/medikiosk/api/middleware/__init__.py": {
+    "mtime": 1795859153.5498734,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/__init__.py": {
+    "mtime": 1795859153.5552,
+    "seen": 1795867355.557587,
+    "ast_hash": "93dc3ea288d653396a50c5519a78a37f",
+    "semantic_hash": "93dc3ea288d653396a50c5519a78a37f"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/abdm.py": {
+    "mtime": 1795859153.5581958,
+    "seen": 1795867355.557587,
+    "ast_hash": "d74048d13837a3ebb5230854cc3e7797",
+    "semantic_hash": "d74048d13837a3ebb5230854cc3e7797"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/analytics.py": {
+    "mtime": 1795859153.560197,
+    "seen": 1795867355.557587,
+    "ast_hash": "3ead81ae5bdfc1a213f8bcb31efd87ba",
+    "semantic_hash": "3ead81ae5bdfc1a213f8bcb31efd87ba"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/assistant.py": {
+    "mtime": 1795859153.5621922,
+    "seen": 1795867355.557587,
+    "ast_hash": "fc504dd9015e5ce4bce9d596adf87163",
+    "semantic_hash": "fc504dd9015e5ce4bce9d596adf87163"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/audit.py": {
+    "mtime": 1795859153.5661993,
+    "seen": 1795867355.557587,
+    "ast_hash": "cb71b9029d5251eb0e7c289fc7f3102a",
+    "semantic_hash": "cb71b9029d5251eb0e7c289fc7f3102a"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/auth.py": {
+    "mtime": 1795859603.3267553,
+    "seen": 1795867355.557587,
+    "ast_hash": "c89beb1be1d03f695a43a6e70a024f53",
+    "semantic_hash": "c89beb1be1d03f695a43a6e70a024f53"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/campaigns.py": {
+    "mtime": 1795859153.5761952,
+    "seen": 1795867355.557587,
+    "ast_hash": "44a56a05a7733e8995daaddbb844f925",
+    "semantic_hash": "44a56a05a7733e8995daaddbb844f925"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/clinician.py": {
+    "mtime": 1795859153.5799196,
+    "seen": 1795867355.557587,
+    "ast_hash": "f06e6d6b21162d5d93071d1e45f93098",
+    "semantic_hash": "f06e6d6b21162d5d93071d1e45f93098"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/doctor.py": {
+    "mtime": 1795859153.582082,
+    "seen": 1795867355.557587,
+    "ast_hash": "e201c5a85069e831eba5216966e783a5",
+    "semantic_hash": "e201c5a85069e831eba5216966e783a5"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/document.py": {
+    "mtime": 1795859153.584247,
+    "seen": 1795867355.557587,
+    "ast_hash": "93924dfd6204dfa59e1c0bd7905629f1",
+    "semantic_hash": "93924dfd6204dfa59e1c0bd7905629f1"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/health.py": {
+    "mtime": 1795859604.875744,
+    "seen": 1795867355.557587,
+    "ast_hash": "1d3a8ba9a5c71c7fe947b8b90af9d221",
+    "semantic_hash": "1d3a8ba9a5c71c7fe947b8b90af9d221"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/intake.py": {
+    "mtime": 1795859153.5958087,
+    "seen": 1795867355.557587,
+    "ast_hash": "1518eaaad7982ad74e348e3761c4a8b2",
+    "semantic_hash": "1518eaaad7982ad74e348e3761c4a8b2"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/medivoyage/__init__.py": {
+    "mtime": 1795859153.6004903,
+    "seen": 1795867355.557587,
+    "ast_hash": "11f5d4b7e0d40a2acec579a15eaa2f79",
+    "semantic_hash": "11f5d4b7e0d40a2acec579a15eaa2f79"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/medivoyage/public_domestic.py": {
+    "mtime": 1795859153.6040108,
+    "seen": 1795867355.557587,
+    "ast_hash": "307a3313f4f5c1714cad9d1dc6c41fe1",
+    "semantic_hash": "307a3313f4f5c1714cad9d1dc6c41fe1"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/multidisease.py": {
+    "mtime": 1795859153.6090398,
+    "seen": 1795867355.557587,
+    "ast_hash": "920c7b2df2462591f39aff4d07a5b351",
+    "semantic_hash": "920c7b2df2462591f39aff4d07a5b351"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/package.py": {
+    "mtime": 1795859153.6130376,
+    "seen": 1795867355.557587,
+    "ast_hash": "9b8d8a7dd435f2c47194e5ed1b9a1a31",
+    "semantic_hash": "9b8d8a7dd435f2c47194e5ed1b9a1a31"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/patient_auth.py": {
+    "mtime": 1795859153.616028,
+    "seen": 1795867355.557587,
+    "ast_hash": "ce87e5f271577d944b598dfcf6ca3132",
+    "semantic_hash": "ce87e5f271577d944b598dfcf6ca3132"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/pharma.py": {
+    "mtime": 1795859153.6177506,
+    "seen": 1795867355.557587,
+    "ast_hash": "04ca4786ee16e7d9199ea3465b72bee2",
+    "semantic_hash": "04ca4786ee16e7d9199ea3465b72bee2"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/provider_auth.py": {
+    "mtime": 1795859153.6200564,
+    "seen": 1795867355.557587,
+    "ast_hash": "56c5034d14638f0212ac2cd27be0b314",
+    "semantic_hash": "56c5034d14638f0212ac2cd27be0b314"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/referral_outcomes.py": {
+    "mtime": 1795859153.6223505,
+    "seen": 1795867355.557587,
+    "ast_hash": "8d894b9c73fe25e0d17d5e3f1b5d7177",
+    "semantic_hash": "8d894b9c73fe25e0d17d5e3f1b5d7177"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/report_organ.py": {
+    "mtime": 1795859153.6241028,
+    "seen": 1795867355.557587,
+    "ast_hash": "f38a28d011f15fa40eb4b628f14b89b3",
+    "semantic_hash": "f38a28d011f15fa40eb4b628f14b89b3"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/resources.py": {
+    "mtime": 1795859153.6288476,
+    "seen": 1795867355.557587,
+    "ast_hash": "c6aa914129fae44bd6128f1183e36237",
+    "semantic_hash": "c6aa914129fae44bd6128f1183e36237"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/screening.py": {
+    "mtime": 1795859153.6313581,
+    "seen": 1795867355.557587,
+    "ast_hash": "90acd91b85343f0ed7ad0ddc3e32f5cb",
+    "semantic_hash": "90acd91b85343f0ed7ad0ddc3e32f5cb"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/speech.py": {
+    "mtime": 1795859153.6340857,
+    "seen": 1795867355.557587,
+    "ast_hash": "5a5c6ced3704790cb318eaa37b8a5687",
+    "semantic_hash": "5a5c6ced3704790cb318eaa37b8a5687"
+  },
+  "MediKiosk2.0/src/medikiosk/api/routes/summary.py": {
+    "mtime": 1795859153.6371138,
+    "seen": 1795867355.557587,
+    "ast_hash": "72325937e02fa3d0697595ff674c8099",
+    "semantic_hash": "72325937e02fa3d0697595ff674c8099"
+  },
+  "MediKiosk2.0/src/medikiosk/api/schemas/__init__.py": {
+    "mtime": 1795859153.641109,
+    "seen": 1795867355.557587,
+    "ast_hash": "ec888bce80b7a7fdde60924d1761ef6e",
+    "semantic_hash": "ec888bce80b7a7fdde60924d1761ef6e"
+  },
+  "MediKiosk2.0/src/medikiosk/api/schemas/assistant.py": {
+    "mtime": 1795859153.643109,
+    "seen": 1795867355.557587,
+    "ast_hash": "f8ec3537486a5166deae27598b47e89a",
+    "semantic_hash": "f8ec3537486a5166deae27598b47e89a"
+  },
+  "MediKiosk2.0/src/medikiosk/api/schemas/audit.py": {
+    "mtime": 1795859153.645293,
+    "seen": 1795867355.557587,
+    "ast_hash": "36c3cf71446776006189d1b9acdb25ed",
+    "semantic_hash": "36c3cf71446776006189d1b9acdb25ed"
+  },
+  "MediKiosk2.0/src/medikiosk/api/schemas/campaign.py": {
+    "mtime": 1795859153.646612,
+    "seen": 1795867355.557587,
+    "ast_hash": "85a0c026952c69d1d330c22c2ce1c505",
+    "semantic_hash": "85a0c026952c69d1d330c22c2ce1c505"
+  },
+  "MediKiosk2.0/src/medikiosk/api/schemas/clinician.py": {
+    "mtime": 1795859153.6504705,
+    "seen": 1795867355.557587,
+    "ast_hash": "e5c6a3405ba94ce5f3e5816a37458d5d",
+    "semantic_hash": "e5c6a3405ba94ce5f3e5816a37458d5d"
+  },
+  "MediKiosk2.0/src/medikiosk/api/schemas/doctor.py": {
+    "mtime": 1795859153.6526933,
+    "seen": 1795867355.557587,
+    "ast_hash": "7ed5d41b27431e17d2540c51b2ce304d",
+    "semantic_hash": "7ed5d41b27431e17d2540c51b2ce304d"
+  },
+  "MediKiosk2.0/src/medikiosk/api/schemas/intake.py": {
+    "mtime": 1795859153.6544764,
+    "seen": 1795867355.557587,
+    "ast_hash": "25efae4f0fc2142afab0cc2b39cb1c12",
+    "semantic_hash": "25efae4f0fc2142afab0cc2b39cb1c12"
+  },
+  "MediKiosk2.0/src/medikiosk/api/schemas/multidisease.py": {
+    "mtime": 1795859153.6578588,
+    "seen": 1795867355.557587,
+    "ast_hash": "e65f7367fea24ef580bd1444c29350db",
+    "semantic_hash": "e65f7367fea24ef580bd1444c29350db"
+  },
+  "MediKiosk2.0/src/medikiosk/api/schemas/package.py": {
+    "mtime": 1795859153.6628585,
+    "seen": 1795867355.557587,
+    "ast_hash": "54b7b00fda2b317a6298503719e45ab0",
+    "semantic_hash": "54b7b00fda2b317a6298503719e45ab0"
+  },
+  "MediKiosk2.0/src/medikiosk/api/schemas/pharma.py": {
+    "mtime": 1795859153.6658568,
+    "seen": 1795867355.557587,
+    "ast_hash": "52d504ee7d12c5ca6fd8b1ddfe0d7cd3",
+    "semantic_hash": "52d504ee7d12c5ca6fd8b1ddfe0d7cd3"
+  },
+  "MediKiosk2.0/src/medikiosk/api/schemas/referral_outcomes.py": {
+    "mtime": 1795859153.6668677,
+    "seen": 1795867355.557587,
+    "ast_hash": "32fba3b7196b7c0cc4ddfa08376fefe9",
+    "semantic_hash": "32fba3b7196b7c0cc4ddfa08376fefe9"
+  },
+  "MediKiosk2.0/src/medikiosk/api/schemas/resources.py": {
+    "mtime": 1795859153.669888,
+    "seen": 1795867355.557587,
+    "ast_hash": "bf8123e8eefd6083e8e3e79a63297a29",
+    "semantic_hash": "bf8123e8eefd6083e8e3e79a63297a29"
+  },
+  "MediKiosk2.0/src/medikiosk/api/schemas/screening.py": {
+    "mtime": 1795859153.6731043,
+    "seen": 1795867355.557587,
+    "ast_hash": "dc38c75b227cbaacb004e4daaf68a83a",
+    "semantic_hash": "dc38c75b227cbaacb004e4daaf68a83a"
+  },
+  "MediKiosk2.0/src/medikiosk/api/schemas/summary.py": {
+    "mtime": 1795859153.6753006,
+    "seen": 1795867355.557587,
+    "ast_hash": "47b45e04ab84126a55fde7d2d30abdf0",
+    "semantic_hash": "47b45e04ab84126a55fde7d2d30abdf0"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/__init__.py": {
+    "mtime": 1795859153.6785467,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/audit_chain.py": {
+    "mtime": 1795859153.681708,
+    "seen": 1795867355.557587,
+    "ast_hash": "b7aeae95b680a6fc7a2cacf790d60b36",
+    "semantic_hash": "b7aeae95b680a6fc7a2cacf790d60b36"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/campaign.py": {
+    "mtime": 1795859153.6832283,
+    "seen": 1795867355.557587,
+    "ast_hash": "2e720fa1df8fc390ac745ce133af7950",
+    "semantic_hash": "2e720fa1df8fc390ac745ce133af7950"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/consent/__init__.py": {
+    "mtime": 1795859153.690184,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/__init__.py": {
+    "mtime": 1795859153.6958117,
+    "seen": 1795867355.557587,
+    "ast_hash": "fa62842cd6fbb09dd5c55a6a1b84626c",
+    "semantic_hash": "fa62842cd6fbb09dd5c55a6a1b84626c"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/abdm.py": {
+    "mtime": 1795859153.6989968,
+    "seen": 1795867355.557587,
+    "ast_hash": "795cb46ee2b7f24c6d302858c1bfca68",
+    "semantic_hash": "795cb46ee2b7f24c6d302858c1bfca68"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/assistant.py": {
+    "mtime": 1795859153.7023642,
+    "seen": 1795867355.557587,
+    "ast_hash": "73380c03b6bd7699bec86823997fdc80",
+    "semantic_hash": "73380c03b6bd7699bec86823997fdc80"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/audit.py": {
+    "mtime": 1795859153.7061915,
+    "seen": 1795867355.557587,
+    "ast_hash": "cda0ac839327c305b79bfae95d7df577",
+    "semantic_hash": "cda0ac839327c305b79bfae95d7df577"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/campaign.py": {
+    "mtime": 1795859153.7101915,
+    "seen": 1795867355.557587,
+    "ast_hash": "7a164a6d43e6b57c21065d7232f437bc",
+    "semantic_hash": "7a164a6d43e6b57c21065d7232f437bc"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/cardiovascular.py": {
+    "mtime": 1795859153.7121844,
+    "seen": 1795867355.557587,
+    "ast_hash": "3f992d3153bb0b5f8b744a722626cc02",
+    "semantic_hash": "3f992d3153bb0b5f8b744a722626cc02"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/consent.py": {
+    "mtime": 1795859153.7152145,
+    "seen": 1795867355.557587,
+    "ast_hash": "2d8385fd5157c9523cce9b601ed91208",
+    "semantic_hash": "2d8385fd5157c9523cce9b601ed91208"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/doctor.py": {
+    "mtime": 1795859153.7172127,
+    "seen": 1795867355.557587,
+    "ast_hash": "150b3f139d4de7583f4d98ff89964f37",
+    "semantic_hash": "150b3f139d4de7583f4d98ff89964f37"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/document.py": {
+    "mtime": 1795859153.7192125,
+    "seen": 1795867355.557587,
+    "ast_hash": "37c417331805c8e2a95635592bb7dc1a",
+    "semantic_hash": "37c417331805c8e2a95635592bb7dc1a"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/entity.py": {
+    "mtime": 1795859153.7203689,
+    "seen": 1795867355.557587,
+    "ast_hash": "184d9eea0ff9ebdfdd91eaa0934f02f2",
+    "semantic_hash": "184d9eea0ff9ebdfdd91eaa0934f02f2"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/eval.py": {
+    "mtime": 1795859153.7217343,
+    "seen": 1795867355.557587,
+    "ast_hash": "eb897cfbb88bea74f7672eeddfdd056f",
+    "semantic_hash": "eb897cfbb88bea74f7672eeddfdd056f"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/fhir.py": {
+    "mtime": 1795859153.7234435,
+    "seen": 1795867355.557587,
+    "ast_hash": "30b9f4bc702f2e5d7d41dbf7ee30ee3e",
+    "semantic_hash": "30b9f4bc702f2e5d7d41dbf7ee30ee3e"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/insurance.py": {
+    "mtime": 1795859153.725727,
+    "seen": 1795867355.557587,
+    "ast_hash": "587ce92d9a70cea98f555a46f3138dda",
+    "semantic_hash": "587ce92d9a70cea98f555a46f3138dda"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/intake.py": {
+    "mtime": 1795859153.7268775,
+    "seen": 1795867355.557587,
+    "ast_hash": "7d79aa4315c519b33ada31a654015ab7",
+    "semantic_hash": "7d79aa4315c519b33ada31a654015ab7"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/__init__.py": {
+    "mtime": 1795859153.7306972,
+    "seen": 1795867355.557587,
+    "ast_hash": "6e270c486218ae95366658dc743d592e",
+    "semantic_hash": "6e270c486218ae95366658dc743d592e"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/aftercare.py": {
+    "mtime": 1795859153.7322352,
+    "seen": 1795867355.557587,
+    "ast_hash": "668cfcb7c91362680e743ed3a3947430",
+    "semantic_hash": "668cfcb7c91362680e743ed3a3947430"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/booking.py": {
+    "mtime": 1795859153.7342565,
+    "seen": 1795867355.557587,
+    "ast_hash": "528de5b17ee5b18204cfa583e679d612",
+    "semantic_hash": "528de5b17ee5b18204cfa583e679d612"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/catalogue.py": {
+    "mtime": 1795859153.7367938,
+    "seen": 1795867355.557587,
+    "ast_hash": "0f8231b1fd3b9746f240ed54e91bdc20",
+    "semantic_hash": "0f8231b1fd3b9746f240ed54e91bdc20"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/consultation.py": {
+    "mtime": 1795859153.738789,
+    "seen": 1795867355.557587,
+    "ast_hash": "09cc88c1c14f9ead8d4eb9c1f0de3928",
+    "semantic_hash": "09cc88c1c14f9ead8d4eb9c1f0de3928"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/currency.py": {
+    "mtime": 1795859153.7412992,
+    "seen": 1795867355.557587,
+    "ast_hash": "eca63e8383323f778db5a2c3f60b2dbe",
+    "semantic_hash": "eca63e8383323f778db5a2c3f60b2dbe"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/destination.py": {
+    "mtime": 1795859153.7430606,
+    "seen": 1795867355.557587,
+    "ast_hash": "4975f921d04dc9a9f3f6d48faab51296",
+    "semantic_hash": "4975f921d04dc9a9f3f6d48faab51296"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/domestic_hub.py": {
+    "mtime": 1795859153.7442036,
+    "seen": 1795867355.557587,
+    "ast_hash": "d99874d1ba8787466d7abf90d699e440",
+    "semantic_hash": "d99874d1ba8787466d7abf90d699e440"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/inbound_care.py": {
+    "mtime": 1795859153.7459345,
+    "seen": 1795867355.557587,
+    "ast_hash": "f2cc887c8833ae662b2f5d667e99b1fb",
+    "semantic_hash": "f2cc887c8833ae662b2f5d667e99b1fb"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/matching.py": {
+    "mtime": 1795859153.748838,
+    "seen": 1795867355.557587,
+    "ast_hash": "984d5fb57e681838ece6c3d36b18d04d",
+    "semantic_hash": "984d5fb57e681838ece6c3d36b18d04d"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/medical_case.py": {
+    "mtime": 1795859153.7519624,
+    "seen": 1795867355.557587,
+    "ast_hash": "ed9df55d5ca4a9ae86efa0029d89f421",
+    "semantic_hash": "ed9df55d5ca4a9ae86efa0029d89f421"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/medical_record_vault.py": {
+    "mtime": 1795859153.754682,
+    "seen": 1795867355.557587,
+    "ast_hash": "107355fa55e15ee5ab8076d36eb7828e",
+    "semantic_hash": "107355fa55e15ee5ab8076d36eb7828e"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/messaging.py": {
+    "mtime": 1795859153.7577019,
+    "seen": 1795867355.557587,
+    "ast_hash": "c884546f2a8cc90b543a0296abcc764c",
+    "semantic_hash": "c884546f2a8cc90b543a0296abcc764c"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/notification.py": {
+    "mtime": 1795859153.7597017,
+    "seen": 1795867355.557587,
+    "ast_hash": "e9fd069786840136f8ae9b1533694669",
+    "semantic_hash": "e9fd069786840136f8ae9b1533694669"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/outbound_care.py": {
+    "mtime": 1795859153.7623205,
+    "seen": 1795867355.557587,
+    "ast_hash": "89d02d2138f48c5f3baa157fc2142925",
+    "semantic_hash": "89d02d2138f48c5f3baa157fc2142925"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/patient_account.py": {
+    "mtime": 1795859153.764094,
+    "seen": 1795867355.557587,
+    "ast_hash": "581cc54e7af7b8358d5f4dfe34fe6605",
+    "semantic_hash": "581cc54e7af7b8358d5f4dfe34fe6605"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/payment.py": {
+    "mtime": 1795859153.7658052,
+    "seen": 1795867355.557587,
+    "ast_hash": "c6e1329b9733edb306c421f3d2dd2c93",
+    "semantic_hash": "c6e1329b9733edb306c421f3d2dd2c93"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/provider.py": {
+    "mtime": 1795859153.76718,
+    "seen": 1795867355.557587,
+    "ast_hash": "9a03bed2808418bb7866a18b012be6cb",
+    "semantic_hash": "9a03bed2808418bb7866a18b012be6cb"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/qualification.py": {
+    "mtime": 1795859153.7710483,
+    "seen": 1795867355.557587,
+    "ast_hash": "4bfe23c8b2e866cdcc91f4037a2d3585",
+    "semantic_hash": "4bfe23c8b2e866cdcc91f4037a2d3585"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/quote.py": {
+    "mtime": 1795859153.7729287,
+    "seen": 1795867355.557587,
+    "ast_hash": "149b4de0b0cb049472ea873df6fdd149",
+    "semantic_hash": "149b4de0b0cb049472ea873df6fdd149"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/quote_comparison.py": {
+    "mtime": 1795859153.7749527,
+    "seen": 1795867355.557587,
+    "ast_hash": "bb76b679739fc4aec75a964063a6e89f",
+    "semantic_hash": "bb76b679739fc4aec75a964063a6e89f"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/review.py": {
+    "mtime": 1795859153.7764628,
+    "seen": 1795867355.557587,
+    "ast_hash": "b4e43db0f5e7db75b16d0d90a74a1b4f",
+    "semantic_hash": "b4e43db0f5e7db75b16d0d90a74a1b4f"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/search.py": {
+    "mtime": 1795859153.779478,
+    "seen": 1795867355.557587,
+    "ast_hash": "326baad524090cb0be43cc05f39f0f12",
+    "semantic_hash": "326baad524090cb0be43cc05f39f0f12"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/medivoyage/treatment_catalogue.py": {
+    "mtime": 1795859153.7819228,
+    "seen": 1795867355.557587,
+    "ast_hash": "d8c47c6e3ba0c73d08eeb9ecdb06eb47",
+    "semantic_hash": "d8c47c6e3ba0c73d08eeb9ecdb06eb47"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/multidisease.py": {
+    "mtime": 1795859153.7839456,
+    "seen": 1795867355.557587,
+    "ast_hash": "7c4e9230f7e93ec03a9a22b08b1c527b",
+    "semantic_hash": "7c4e9230f7e93ec03a9a22b08b1c527b"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/organ_registry.py": {
+    "mtime": 1795859153.785786,
+    "seen": 1795867355.557587,
+    "ast_hash": "5b92f0649b1618cedbbf9f42195047c9",
+    "semantic_hash": "5b92f0649b1618cedbbf9f42195047c9"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/package.py": {
+    "mtime": 1795859153.7888086,
+    "seen": 1795867355.557587,
+    "ast_hash": "8b9b013924a34f66d308a553c010836a",
+    "semantic_hash": "8b9b013924a34f66d308a553c010836a"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/referral.py": {
+    "mtime": 1795859153.7990522,
+    "seen": 1795867355.557587,
+    "ast_hash": "59e8bc6e8f15e36835b69350d899d453",
+    "semantic_hash": "59e8bc6e8f15e36835b69350d899d453"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/referral_outcome.py": {
+    "mtime": 1795859153.802078,
+    "seen": 1795867355.557587,
+    "ast_hash": "94b36c62f2c34d6ffff502b4f8789b8c",
+    "semantic_hash": "94b36c62f2c34d6ffff502b4f8789b8c"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/report_organ.py": {
+    "mtime": 1795859153.8046212,
+    "seen": 1795867355.557587,
+    "ast_hash": "e0d6abc7337c1e60a11370d3cf211aae",
+    "semantic_hash": "e0d6abc7337c1e60a11370d3cf211aae"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/session.py": {
+    "mtime": 1795859153.8056152,
+    "seen": 1795867355.557587,
+    "ast_hash": "ea330949a26266bc81dce49b04935a1f",
+    "semantic_hash": "ea330949a26266bc81dce49b04935a1f"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/summary.py": {
+    "mtime": 1795859153.8076153,
+    "seen": 1795867355.557587,
+    "ast_hash": "6b1a7a5e94624a54a04c8cdf3da1eea8",
+    "semantic_hash": "6b1a7a5e94624a54a04c8cdf3da1eea8"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/timeline.py": {
+    "mtime": 1795859153.8099318,
+    "seen": 1795867355.557587,
+    "ast_hash": "ac076934a8b548b8f75afc8da50b5b91",
+    "semantic_hash": "ac076934a8b548b8f75afc8da50b5b91"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/triage.py": {
+    "mtime": 1795859153.8110852,
+    "seen": 1795867355.557587,
+    "ast_hash": "a1665e0093f241f11cdfc8b225cccfcd",
+    "semantic_hash": "a1665e0093f241f11cdfc8b225cccfcd"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/contracts/voice.py": {
+    "mtime": 1795859153.812858,
+    "seen": 1795867355.557587,
+    "ast_hash": "eb3aac76af4d541878f752e9dd7ea66f",
+    "semantic_hash": "eb3aac76af4d541878f752e9dd7ea66f"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/errors.py": {
+    "mtime": 1795859153.8170218,
+    "seen": 1795867355.557587,
+    "ast_hash": "57559166e557bad5713cc54b70007ce8",
+    "semantic_hash": "57559166e557bad5713cc54b70007ce8"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/fhir/__init__.py": {
+    "mtime": 1795859153.8196795,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/fhir/organ_observation.py": {
+    "mtime": 1795859153.8222516,
+    "seen": 1795867355.557587,
+    "ast_hash": "e49a7ea2c5f7857b183bce6899eac149",
+    "semantic_hash": "e49a7ea2c5f7857b183bce6899eac149"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/intake/__init__.py": {
+    "mtime": 1795859153.8242495,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/intake/ayush_mapper.py": {
+    "mtime": 1795859153.8252478,
+    "seen": 1795867355.557587,
+    "ast_hash": "1047d05d9128820665eedac3941ec370",
+    "semantic_hash": "1047d05d9128820665eedac3941ec370"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/intake/clinical_questions.py": {
+    "mtime": 1795859153.828248,
+    "seen": 1795867355.557587,
+    "ast_hash": "f437aafa317f988c6e88aff6e6da726b",
+    "semantic_hash": "f437aafa317f988c6e88aff6e6da726b"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/multidisease_safety.py": {
+    "mtime": 1795859153.8292603,
+    "seen": 1795867355.557587,
+    "ast_hash": "c67792927cd2ed30465bbee879f9460b",
+    "semantic_hash": "c67792927cd2ed30465bbee879f9460b"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/ocr/__init__.py": {
+    "mtime": 1795859153.8323455,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/pharma_education.py": {
+    "mtime": 1795859153.8340936,
+    "seen": 1795867355.557587,
+    "ast_hash": "ac1d2dbfbb5c9f6b8dc4484dfa7b9176",
+    "semantic_hash": "ac1d2dbfbb5c9f6b8dc4484dfa7b9176"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/pharma_safety.py": {
+    "mtime": 1795859153.8358145,
+    "seen": 1795867355.557587,
+    "ast_hash": "052a135a50076c62e3a3ad92148617b3",
+    "semantic_hash": "052a135a50076c62e3a3ad92148617b3"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/referral_matcher.py": {
+    "mtime": 1795859153.8389006,
+    "seen": 1795867355.557587,
+    "ast_hash": "1af23e33bb6d174b3f58099256294c46",
+    "semantic_hash": "1af23e33bb6d174b3f58099256294c46"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/referral_outcomes.py": {
+    "mtime": 1795859153.8406742,
+    "seen": 1795867355.557587,
+    "ast_hash": "765eded15e1be035e76826163f5e4065",
+    "semantic_hash": "765eded15e1be035e76826163f5e4065"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/report_analyzer.py": {
+    "mtime": 1795859153.8428152,
+    "seen": 1795867355.557587,
+    "ast_hash": "357ca94e40e50fdb10f3a9488fdf3fb9",
+    "semantic_hash": "357ca94e40e50fdb10f3a9488fdf3fb9"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/resource_allocator.py": {
+    "mtime": 1795859153.8448205,
+    "seen": 1795867355.557587,
+    "ast_hash": "2d9c3eea08abf83924e43be262e503fb",
+    "semantic_hash": "2d9c3eea08abf83924e43be262e503fb"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/standing_orders.py": {
+    "mtime": 1795859153.8468282,
+    "seen": 1795867355.557587,
+    "ast_hash": "5cd92d12246fcc1e869f0b159510e52e",
+    "semantic_hash": "5cd92d12246fcc1e869f0b159510e52e"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/synthesis/__init__.py": {
+    "mtime": 1795859153.849815,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/timeline/__init__.py": {
+    "mtime": 1795859153.8525589,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/triage/__init__.py": {
+    "mtime": 1795859153.8548386,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/triage/veto_engine.py": {
+    "mtime": 1795859153.8565507,
+    "seen": 1795867355.557587,
+    "ast_hash": "515b06321e7c8e3fcaa2f40012e708b7",
+    "semantic_hash": "515b06321e7c8e3fcaa2f40012e708b7"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/veto.py": {
+    "mtime": 1795859153.8582423,
+    "seen": 1795867355.557587,
+    "ast_hash": "5c8f966ef02bb7d8c101d310a4229b09",
+    "semantic_hash": "5c8f966ef02bb7d8c101d310a4229b09"
+  },
+  "MediKiosk2.0/src/medikiosk/domain/vitals.py": {
+    "mtime": 1795859153.8600683,
+    "seen": 1795867355.557587,
+    "ast_hash": "0bc203e2d9fe2355e69e909949e73c7c",
+    "semantic_hash": "0bc203e2d9fe2355e69e909949e73c7c"
+  },
+  "MediKiosk2.0/src/medikiosk/ports/__init__.py": {
+    "mtime": 1795859153.86435,
+    "seen": 1795867355.557587,
+    "ast_hash": "f6b23ea6724afaf593d827ccb9f9bd9c",
+    "semantic_hash": "f6b23ea6724afaf593d827ccb9f9bd9c"
+  },
+  "MediKiosk2.0/src/medikiosk/ports/abdm.py": {
+    "mtime": 1795859153.8653612,
+    "seen": 1795867355.557587,
+    "ast_hash": "a9eb37d3ba47042a06410d8abaf7d24d",
+    "semantic_hash": "a9eb37d3ba47042a06410d8abaf7d24d"
+  },
+  "MediKiosk2.0/src/medikiosk/ports/assistant.py": {
+    "mtime": 1795859153.8673506,
+    "seen": 1795867355.557587,
+    "ast_hash": "bca6acb8ec7474dd1925c5ac634ab492",
+    "semantic_hash": "bca6acb8ec7474dd1925c5ac634ab492"
+  },
+  "MediKiosk2.0/src/medikiosk/ports/audit.py": {
+    "mtime": 1795859153.8693552,
+    "seen": 1795867355.557587,
+    "ast_hash": "fa0807fe84f088c91d6e51758b9b0b02",
+    "semantic_hash": "fa0807fe84f088c91d6e51758b9b0b02"
+  },
+  "MediKiosk2.0/src/medikiosk/ports/cache.py": {
+    "mtime": 1795859153.8713918,
+    "seen": 1795867355.557587,
+    "ast_hash": "ca9b2ea9d21ddac3290485fe940adfa3",
+    "semantic_hash": "ca9b2ea9d21ddac3290485fe940adfa3"
+  },
+  "MediKiosk2.0/src/medikiosk/ports/campaign.py": {
+    "mtime": 1795859153.8731127,
+    "seen": 1795867355.557587,
+    "ast_hash": "edd4306283fee770d1b2f654269704f0",
+    "semantic_hash": "edd4306283fee770d1b2f654269704f0"
+  },
+  "MediKiosk2.0/src/medikiosk/ports/comms.py": {
+    "mtime": 1795859153.8749259,
+    "seen": 1795867355.557587,
+    "ast_hash": "8da7f31543e7d2961833cd12f0dd9c99",
+    "semantic_hash": "8da7f31543e7d2961833cd12f0dd9c99"
+  },
+  "MediKiosk2.0/src/medikiosk/ports/database.py": {
+    "mtime": 1795859153.8766584,
+    "seen": 1795867355.557587,
+    "ast_hash": "dd2cec19218cf278b9fe2bcf1e853814",
+    "semantic_hash": "dd2cec19218cf278b9fe2bcf1e853814"
+  },
+  "MediKiosk2.0/src/medikiosk/ports/doctor.py": {
+    "mtime": 1795859153.8790011,
+    "seen": 1795867355.557587,
+    "ast_hash": "72e88b2bb93c3973af095cea2ce9cd82",
+    "semantic_hash": "72e88b2bb93c3973af095cea2ce9cd82"
+  },
+  "MediKiosk2.0/src/medikiosk/ports/insurance.py": {
+    "mtime": 1795859153.881158,
+    "seen": 1795867355.557587,
+    "ast_hash": "e37ce124e794a79b3f755f84d6369c7e",
+    "semantic_hash": "e37ce124e794a79b3f755f84d6369c7e"
+  },
+  "MediKiosk2.0/src/medikiosk/ports/llm.py": {
+    "mtime": 1795859153.8829567,
+    "seen": 1795867355.557587,
+    "ast_hash": "878a4faf2ab233f4bf387c9360bf92f5",
+    "semantic_hash": "878a4faf2ab233f4bf387c9360bf92f5"
+  },
+  "MediKiosk2.0/src/medikiosk/ports/medivoyage/__init__.py": {
+    "mtime": 1795859153.8859646,
+    "seen": 1795867355.557587,
+    "ast_hash": "058be0227d45c247dd4b7095bc31c91c",
+    "semantic_hash": "058be0227d45c247dd4b7095bc31c91c"
+  },
+  "MediKiosk2.0/src/medikiosk/ports/medivoyage/repositories.py": {
+    "mtime": 1795859153.887959,
+    "seen": 1795867355.557587,
+    "ast_hash": "5bf4bbf4d74e5c5f1e6589d6ff7da39c",
+    "semantic_hash": "5bf4bbf4d74e5c5f1e6589d6ff7da39c"
+  },
+  "MediKiosk2.0/src/medikiosk/ports/package.py": {
+    "mtime": 1795859153.8907897,
+    "seen": 1795867355.557587,
+    "ast_hash": "4700c3d2d1ea36c536f80019a8d3c311",
+    "semantic_hash": "4700c3d2d1ea36c536f80019a8d3c311"
+  },
+  "MediKiosk2.0/src/medikiosk/ports/screening.py": {
+    "mtime": 1795859153.8925142,
+    "seen": 1795867355.557587,
+    "ast_hash": "89236345ed519b939e78731cf96e4842",
+    "semantic_hash": "89236345ed519b939e78731cf96e4842"
+  },
+  "MediKiosk2.0/src/medikiosk/ports/screening_registry.py": {
+    "mtime": 1795859153.8941913,
+    "seen": 1795867355.557587,
+    "ast_hash": "bd6f43ce010701812a9daa7d00e41004",
+    "semantic_hash": "bd6f43ce010701812a9daa7d00e41004"
+  },
+  "MediKiosk2.0/src/medikiosk/ports/storage.py": {
+    "mtime": 1795859153.896048,
+    "seen": 1795867355.557587,
+    "ast_hash": "9c09a334a728efcdd20a3c8da0c8c47c",
+    "semantic_hash": "9c09a334a728efcdd20a3c8da0c8c47c"
+  },
+  "MediKiosk2.0/src/medikiosk/services/__init__.py": {
+    "mtime": 1795859153.8993335,
+    "seen": 1795867355.557587,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "MediKiosk2.0/src/medikiosk/services/assistant_service.py": {
+    "mtime": 1795859153.9021225,
+    "seen": 1795867355.557587,
+    "ast_hash": "4cc668b50cee801ccdd94dfe25404643",
+    "semantic_hash": "4cc668b50cee801ccdd94dfe25404643"
+  },
+  "MediKiosk2.0/src/medikiosk/services/campaign_service.py": {
+    "mtime": 1795859153.9046516,
+    "seen": 1795867355.557587,
+    "ast_hash": "7145f8a85783e7af409b18b55ef6ec8a",
+    "semantic_hash": "7145f8a85783e7af409b18b55ef6ec8a"
+  },
+  "MediKiosk2.0/src/medikiosk/services/intake_service.py": {
+    "mtime": 1795859153.9076557,
+    "seen": 1795867355.557587,
+    "ast_hash": "4760dec726b19cf651f9b448d2f2c984",
+    "semantic_hash": "4760dec726b19cf651f9b448d2f2c984"
+  },
+  "MediKiosk2.0/src/medikiosk/services/journey_body_service.py": {
+    "mtime": 1795859153.909654,
+    "seen": 1795867355.557587,
+    "ast_hash": "cc6b44730c85c6c91ad575b20019a739",
+    "semantic_hash": "cc6b44730c85c6c91ad575b20019a739"
+  },
+  "MediKiosk2.0/src/medikiosk/services/medivoyage/__init__.py": {
+    "mtime": 1795859153.912496,
+    "seen": 1795867355.557587,
+    "ast_hash": "69bc3af5b252fcab86ccb4feea14beef",
+    "semantic_hash": "69bc3af5b252fcab86ccb4feea14beef"
+  },
+  "MediKiosk2.0/src/medikiosk/services/medivoyage/aftercare_service.py": {
+    "mtime": 1795859153.914176,
+    "seen": 1795867355.557587,
+    "ast_hash": "a99b8067422041f954bcbcf9409a376a",
+    "semantic_hash": "a99b8067422041f954bcbcf9409a376a"
+  },
+  "MediKiosk2.0/src/medikiosk/services/medivoyage/booking_service.py": {
+    "mtime": 1795859153.9171362,
+    "seen": 1795867355.557587,
+    "ast_hash": "bd936fd86a28fe3fe709f0b511a40ded",
+    "semantic_hash": "bd936fd86a28fe3fe709f0b511a40ded"
+  },
+  "MediKiosk2.0/src/medikiosk/services/medivoyage/case_service.py": {
+    "mtime": 1795859153.9195209,
+    "seen": 1795867355.557587,
+    "ast_hash": "a3e0cceadab168e91d4bf8575227ef9b",
+    "semantic_hash": "a3e0cceadab168e91d4bf8575227ef9b"
+  },
+  "MediKiosk2.0/src/medikiosk/services/medivoyage/consultation_service.py": {
+    "mtime": 1795859153.9215033,
+    "seen": 1795867355.557587,
+    "ast_hash": "99dfeba5eba547ba3c30e6fc51e3b8b3",
+    "semantic_hash": "99dfeba5eba547ba3c30e6fc51e3b8b3"
+  },
+  "MediKiosk2.0/src/medikiosk/services/medivoyage/matching_service.py": {
+    "mtime": 1795859153.9235215,
+    "seen": 1795867355.557587,
+    "ast_hash": "78209da6b850eb07dcc7cb6bf19194f7",
+    "semantic_hash": "78209da6b850eb07dcc7cb6bf19194f7"
+  },
+  "MediKiosk2.0/src/medikiosk/services/medivoyage/messaging_service.py": {
+    "mtime": 1795859153.9255226,
+    "seen": 1795867355.557587,
+    "ast_hash": "f32cfe048ad7b88cc1ff3aaed6cf4ddb",
+    "semantic_hash": "f32cfe048ad7b88cc1ff3aaed6cf4ddb"
+  },
+  "MediKiosk2.0/src/medikiosk/services/medivoyage/notification_service.py": {
+    "mtime": 1795859153.9275248,
+    "seen": 1795867355.557587,
+    "ast_hash": "6bdf4ac989b3bc9451a964c1da9b1cc5",
+    "semantic_hash": "6bdf4ac989b3bc9451a964c1da9b1cc5"
+  },
+  "MediKiosk2.0/src/medikiosk/services/medivoyage/patient_account_service.py": {
+    "mtime": 1795859153.9295232,
+    "seen": 1795867355.557587,
+    "ast_hash": "f9a9d85333da92036e67e368537143c4",
+    "semantic_hash": "f9a9d85333da92036e67e368537143c4"
+  },
+  "MediKiosk2.0/src/medikiosk/services/medivoyage/qualification_service.py": {
+    "mtime": 1795859153.931522,
+    "seen": 1795867355.557587,
+    "ast_hash": "f075d1bbd74fc5c300c288bc6b701bd8",
+    "semantic_hash": "f075d1bbd74fc5c300c288bc6b701bd8"
+  },
+  "MediKiosk2.0/src/medikiosk/services/medivoyage/quote_service.py": {
+    "mtime": 1795859153.933397,
+    "seen": 1795867355.557587,
+    "ast_hash": "bbca447866cc6c6910d986ef98748aed",
+    "semantic_hash": "bbca447866cc6c6910d986ef98748aed"
+  },
+  "MediKiosk2.0/src/medikiosk/services/medivoyage/review_service.py": {
+    "mtime": 1795859153.935243,
+    "seen": 1795867355.557587,
+    "ast_hash": "8ff8189474bf95f9d4741834e455b7b9",
+    "semantic_hash": "8ff8189474bf95f9d4741834e455b7b9"
+  },
+  "MediKiosk2.0/src/medikiosk/services/medivoyage/search_service.py": {
+    "mtime": 1795859153.9378715,
+    "seen": 1795867355.557587,
+    "ast_hash": "1fea8d33aa96cfb50902541057c949b6",
+    "semantic_hash": "1fea8d33aa96cfb50902541057c949b6"
+  },
+  "MediKiosk2.0/src/medikiosk/services/multidisease_service.py": {
+    "mtime": 1795859153.9400234,
+    "seen": 1795867355.557587,
+    "ast_hash": "10ef1e1d0353db989820d63f97c96d07",
+    "semantic_hash": "10ef1e1d0353db989820d63f97c96d07"
+  },
+  "MediKiosk2.0/src/medikiosk/services/ocr_service.py": {
+    "mtime": 1795859153.944394,
+    "seen": 1795867355.557587,
+    "ast_hash": "d0dfd8bcc7bbb96bd36250bf72b2e71d",
+    "semantic_hash": "d0dfd8bcc7bbb96bd36250bf72b2e71d"
+  },
+  "MediKiosk2.0/src/medikiosk/services/pharma_safety_service.py": {
+    "mtime": 1795859153.946462,
+    "seen": 1795867355.557587,
+    "ast_hash": "ab878218aa44df49e88c7b5ff50d17ba",
+    "semantic_hash": "ab878218aa44df49e88c7b5ff50d17ba"
+  },
+  "MediKiosk2.0/src/medikiosk/services/referral_outcome_service.py": {
+    "mtime": 1795859153.948465,
+    "seen": 1795867355.557587,
+    "ast_hash": "de85a1d508b78d61e1c8b817e62c7fdc",
+    "semantic_hash": "de85a1d508b78d61e1c8b817e62c7fdc"
+  },
+  "MediKiosk2.0/src/medikiosk/services/session_service.py": {
+    "mtime": 1795859153.9504652,
+    "seen": 1795867355.557587,
+    "ast_hash": "7b05d6653dd0a47f444755ec92893354",
+    "semantic_hash": "7b05d6653dd0a47f444755ec92893354"
+  },
+  "MediKiosk2.0/src/medikiosk/services/summary_service.py": {
+    "mtime": 1795859153.9524603,
+    "seen": 1795867355.557587,
+    "ast_hash": "8f8d0167ca26636a48fd3bac047c3190",
+    "semantic_hash": "8f8d0167ca26636a48fd3bac047c3190"
+  },
+  "MediKiosk2.0/start_dev.ps1": {
+    "mtime": 1795859153.9575396,
+    "seen": 1795867355.557587,
+    "ast_hash": "2a679ef111e7e6f7fff3cb97d367a161",
+    "semantic_hash": "2a679ef111e7e6f7fff3cb97d367a161"
+  },
+  "infra/bin/medikiosk-infra.ts": {
+    "mtime": 1795815489.3707075,
+    "seen": 1795867355.557587,
+    "ast_hash": "c2c286105e51a98ed3e04da193b556bc",
+    "semantic_hash": "c2c286105e51a98ed3e04da193b556bc"
+  },
+  "infra/cdk.context.json": {
+    "mtime": 1795815673.207277,
+    "seen": 1795867355.557587,
+    "ast_hash": "e1dbb648d1b3a4b18dfb265fa0df757a",
+    "semantic_hash": "e1dbb648d1b3a4b18dfb265fa0df757a"
+  },
+  "infra/cdk.json": {
+    "mtime": 1795859569.7588902,
+    "seen": 1795867355.557587,
+    "ast_hash": "f5b7ea575a30ef761d4580155ad4a765",
+    "semantic_hash": "f5b7ea575a30ef761d4580155ad4a765"
+  },
+  "infra/eslint.config.mjs": {
+    "mtime": 1795814908.1748855,
+    "seen": 1795867355.557587,
+    "ast_hash": "14268dc74753146b4e59a3d8bd69ad60",
+    "semantic_hash": "14268dc74753146b4e59a3d8bd69ad60"
+  },
+  "infra/lib/api-gateway-stack.ts": {
+    "mtime": 1795815336.4211683,
+    "seen": 1795867355.557587,
+    "ast_hash": "62fb534c3b78786e3b1df3b6524cffb7",
+    "semantic_hash": "62fb534c3b78786e3b1df3b6524cffb7"
+  },
+  "infra/lib/cdn-stack.ts": {
+    "mtime": 1795815715.9465773,
+    "seen": 1795867355.557587,
+    "ast_hash": "1e79842a8cbea00f7aff6f01abe06db3",
+    "semantic_hash": "1e79842a8cbea00f7aff6f01abe06db3"
+  },
+  "infra/lib/database-stack.ts": {
+    "mtime": 1795860538.2995386,
+    "seen": 1795867355.557587,
+    "ast_hash": "d74ea143d5edf55a60131b5d7bab724a",
+    "semantic_hash": "d74ea143d5edf55a60131b5d7bab724a"
+  },
+  "infra/lib/ecr-build-stack.ts": {
+    "mtime": 1795815281.22019,
+    "seen": 1795867355.557587,
+    "ast_hash": "abaebe04731eff68bd60ceff4c76498a",
+    "semantic_hash": "abaebe04731eff68bd60ceff4c76498a"
+  },
+  "infra/lib/ecs-stack.ts": {
+    "mtime": 1795859561.5201657,
+    "seen": 1795867355.557587,
+    "ast_hash": "8c3bcaf60e55da2aa73cc03a6f94e1f7",
+    "semantic_hash": "8c3bcaf60e55da2aa73cc03a6f94e1f7"
+  },
+  "infra/lib/monitoring-stack.ts": {
+    "mtime": 1795815572.6480925,
+    "seen": 1795867355.557587,
+    "ast_hash": "298b1ea70bf74708cff285bec2f1cf57",
+    "semantic_hash": "298b1ea70bf74708cff285bec2f1cf57"
+  },
+  "infra/lib/secrets-stack.ts": {
+    "mtime": 1795814838.7178087,
+    "seen": 1795867355.557587,
+    "ast_hash": "5b244beb7c163a016c9ccf13c2d6a72c",
+    "semantic_hash": "5b244beb7c163a016c9ccf13c2d6a72c"
+  },
+  "infra/lib/storage-stack.ts": {
+    "mtime": 1795859548.1973157,
+    "seen": 1795867355.557587,
+    "ast_hash": "36ee3a287c219aeceedafc83afe0673d",
+    "semantic_hash": "36ee3a287c219aeceedafc83afe0673d"
+  },
+  "infra/lib/types.ts": {
+    "mtime": 1795815055.588169,
+    "seen": 1795867355.557587,
+    "ast_hash": "7c5097e764a2c903b57417331cddb7bb",
+    "semantic_hash": "7c5097e764a2c903b57417331cddb7bb"
+  },
+  "infra/lib/vpc-stack.ts": {
+    "mtime": 1795859537.2676835,
+    "seen": 1795867355.557587,
+    "ast_hash": "2b1e49a334e80c65befb06c51dbde7c0",
+    "semantic_hash": "2b1e49a334e80c65befb06c51dbde7c0"
+  },
+  "infra/lib/waf-stack.ts": {
+    "mtime": 1795815337.7058482,
+    "seen": 1795867355.557587,
+    "ast_hash": "e3477d0a5d004204c101bdcbebe30104",
+    "semantic_hash": "e3477d0a5d004204c101bdcbebe30104"
+  },
+  "infra/package.json": {
+    "mtime": 1795814514.3191495,
+    "seen": 1795867355.557587,
+    "ast_hash": "472d8376a3a039d2b0a77612fb1fb873",
+    "semantic_hash": "472d8376a3a039d2b0a77612fb1fb873"
+  },
+  "infra/tsconfig.json": {
+    "mtime": 1795814516.3955054,
+    "seen": 1795867355.557587,
+    "ast_hash": "465dc4d04d9bb46e69b58ab726f5d218",
+    "semantic_hash": "465dc4d04d9bb46e69b58ab726f5d218"
+  },
+  "evidence/after/wa-review/aws-well-architected-review-report.md": {
+    "mtime": 1795863322.7273428,
+    "seen": 1795867355.557587,
+    "ast_hash": "78b081b2be051ff1540aabfd61f14edb",
+    "semantic_hash": "78b081b2be051ff1540aabfd61f14edb"
+  },
+  "evidence/before/wa-review/aws-well-architected-review-report.md": {
+    "mtime": 1795855844.1664407,
+    "seen": 1795867355.557587,
+    "ast_hash": "56fd4074a9f00b33661028d2b3d95bb1",
+    "semantic_hash": "56fd4074a9f00b33661028d2b3d95bb1"
+  },
+  "infra/ARCHITECTURE.md": {
+    "mtime": 1795815626.69401,
+    "seen": 1795867355.557587,
+    "ast_hash": "c38bbdc1932339a7d485282dcce43565",
+    "semantic_hash": "c38bbdc1932339a7d485282dcce43565"
+  }
+}

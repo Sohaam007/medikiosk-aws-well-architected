@@ -1,0 +1,134 @@
+{
+  "dbInstance": {
+    "DBInstanceIdentifier": "medikioskdatabasestack-medikioskdb98669317-hwa0bcaxtfkn",
+    "DBInstanceClass": "db.t4g.micro",
+    "Engine": "postgres",
+    "DBInstanceStatus": "available",
+    "MasterUsername": "medikiosk",
+    "DBName": "medikiosk",
+    "Endpoint": {
+      "Address": "medikioskdatabasestack-medikioskdb98669317-hwa0bcaxtfkn.cxm0o88229gd.ap-southeast-2.rds.amazonaws.com",
+      "Port": 5432,
+      "HostedZoneId": "Z32T0VRHXEXS0V"
+    },
+    "AllocatedStorage": 20,
+    "InstanceCreateTime": "2026-11-27T22:08:49.883000+00:00",
+    "PreferredBackupWindow": "14:45-15:15",
+    "BackupRetentionPeriod": 1,
+    "DBSecurityGroups": [],
+    "VpcSecurityGroups": [
+      {
+        "VpcSecurityGroupId": "sg-0fe00a1bd12067466",
+        "Status": "active"
+      }
+    ],
+    "DBParameterGroups": [
+      {
+        "DBParameterGroupName": "medikioskdatabasestack-medikioskdbparametergroup1b1016ef-bnmpex49rtrw",
+        "ParameterApplyStatus": "in-sync"
+      }
+    ],
+    "AvailabilityZone": "ap-southeast-2a",
+    "DBSubnetGroup": {
+      "DBSubnetGroupName": "medikioskdatabasestack-medikioskdbsubnetgroup69053a6a-gark6oizjffh",
+      "DBSubnetGroupDescription": "Subnet group for MediKioskDb database",
+      "VpcId": "vpc-0f5246f538de9900a",
+      "SubnetGroupStatus": "Complete",
+      "Subnets": [
+        {
+          "SubnetIdentifier": "subnet-0c47fb190fc978bf4",
+          "SubnetAvailabilityZone": {
+            "Name": "ap-southeast-2a"
+          },
+          "SubnetOutpost": {},
+          "SubnetStatus": "Active"
+        },
+        {
+          "SubnetIdentifier": "subnet-0329b775877b93766",
+          "SubnetAvailabilityZone": {
+            "Name": "ap-southeast-2b"
+          },
+          "SubnetOutpost": {},
+          "SubnetStatus": "Active"
+        }
+      ]
+    },
+    "PreferredMaintenanceWindow": "tue:15:40-tue:16:10",
+    "UpgradeRolloutOrder": "second",
+    "PendingModifiedValues": {},
+    "LatestRestorableTime": "2026-11-28T17:53:59+00:00",
+    "MultiAZ": true,
+    "EngineVersion": "16.13",
+    "AutoMinorVersionUpgrade": true,
+    "ReadReplicaDBInstanceIdentifiers": [],
+    "LicenseModel": "postgresql-license",
+    "Iops": 3000,
+    "StorageThroughput": 125,
+    "OptionGroupMemberships": [
+      {
+        "OptionGroupName": "default:postgres-16",
+        "Status": "in-sync"
+      }
+    ],
+    "SecondaryAvailabilityZone": "ap-southeast-2b",
+    "PubliclyAccessible": false,
+    "StorageType": "gp3",
+    "DbInstancePort": 0,
+    "StorageEncrypted": true,
+    "KmsKeyId": "arn:aws:kms:ap-southeast-2:368138022407:key/bd758be8-08d1-45d9-b030-f13102d493fc",
+    "DbiResourceId": "db-KSUMPK4AHUQRASL3727E5WBWNI",
+    "CACertificateIdentifier": "rds-ca-rsa2048-g1",
+    "DomainMemberships": [],
+    "CopyTagsToSnapshot": true,
+    "MonitoringInterval": 0,
+    "DBInstanceArn": "arn:aws:rds:ap-southeast-2:368138022407:db:medikioskdatabasestack-medikioskdb98669317-hwa0bcaxtfkn",
+    "IAMDatabaseAuthenticationEnabled": false,
+    "DatabaseInsightsMode": "standard",
+    "PerformanceInsightsEnabled": true,
+    "PerformanceInsightsKMSKeyId": "arn:aws:kms:ap-southeast-2:368138022407:key/bd758be8-08d1-45d9-b030-f13102d493fc",
+    "PerformanceInsightsRetentionPeriod": 7,
+    "EnabledCloudwatchLogsExports": [
+      "postgresql",
+      "upgrade"
+    ],
+    "DeletionProtection": true,
+    "AssociatedRoles": [],
+    "TagList": [
+      {
+        "Key": "aws:cloudformation:stack-id",
+        "Value": "arn:aws:cloudformation:ap-southeast-2:368138022407:stack/MediKioskDatabaseStack/8b613a10-eaae-11f1-a099-0affe3b8b3b7"
+      },
+      {
+        "Key": "aws:cloudformation:stack-name",
+        "Value": "MediKioskDatabaseStack"
+      },
+      {
+        "Key": "aws:cloudformation:logical-id",
+        "Value": "MediKioskDb98669317"
+      }
+    ],
+    "CustomerOwnedIpEnabled": false,
+    "NetworkType": "IPV4",
+    "ActivityStreamStatus": "stopped",
+    "BackupTarget": "region",
+    "CertificateDetails": {
+      "CAIdentifier": "rds-ca-rsa2048-g1",
+      "ValidTill": "2027-11-27T22:07:33+00:00"
+    },
+    "DedicatedLogVolume": false,
+    "IsStorageConfigUpgradeAvailable": false,
+    "EngineLifecycleSupport": "open-source-rds-extended-support",
+    "VPCNetworkingEnabled": true
+  },
+  "dbSecretMetadata": {
+    "Name": "medikiosk/database",
+    "ARN": "arn:aws:secretsmanager:ap-southeast-2:368138022407:secret:medikiosk/database-XkKZZN",
+    "KmsKeyId": "arn:aws:kms:ap-southeast-2:368138022407:key/1ee116e9-1bcf-4390-88b3-c8b83a783cae",
+    "RotationEnabled": true,
+    "RotationRules": {
+      "AutomaticallyAfterDays": 30,
+      "ScheduleExpression": "rate(30 days)"
+    },
+    "LastRotatedDate": null
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "taskRoleArn": "arn:aws:iam::368138022407:role/MediKioskEcsStack-MediKioskTaskTaskRole056B5A79-z1SFmcKKc3Ly",
+  "roleName": "MediKioskEcsStack-MediKioskTaskTaskRole056B5A79-z1SFmcKKc3Ly",
+  "attachedPolicies": [
+    {
+      "PolicyName": "AmazonRDSFullAccess",
+      "PolicyArn": "arn:aws:iam::aws:policy/AmazonRDSFullAccess"
+    },
+    {
+      "PolicyName": "SecretsManagerReadWrite",
+      "PolicyArn": "arn:aws:iam::aws:policy/SecretsManagerReadWrite"
+    },
+    {
+      "PolicyName": "AmazonS3FullAccess",
+      "PolicyArn": "arn:aws:iam::aws:policy/AmazonS3FullAccess"
+    }
+  ],
+  "inlinePolicies": []
+}

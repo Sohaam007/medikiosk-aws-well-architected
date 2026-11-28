@@ -1,0 +1,13 @@
+{
+  "case_id": "invalid_input_v1",
+  "case_type": "invalid_feature_name",
+  "fixture_source": "hand-authored synthetic boundary probe; no patient record",
+  "seed": 42,
+  "features": {
+    "unknown_feature": 1
+  },
+  "expected": {
+    "error_type": "ValidationError",
+    "error_code": "VALIDATION_ERROR"
+  }
+}

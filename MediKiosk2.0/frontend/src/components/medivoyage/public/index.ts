@@ -1,0 +1,13 @@
+export { GlobalHeader } from './GlobalHeader';
+export { GlobalFooter } from './GlobalFooter';
+export { QuickQuoteModal } from './QuickQuoteModal';
+export { TrustBadges } from './TrustBadges';
+export { HowItWorksSteps } from './HowItWorksSteps';
+export { CostComparisonTable } from './CostComparisonTable';
+export { TreatmentCard } from './TreatmentCard';
+export { DestinationCard } from './DestinationCard';
+export { HospitalCard } from './HospitalCard';
+export { DoctorCard } from './DoctorCard';
+export { PackageCard } from './PackageCard';
+export { ReviewCard } from './ReviewCard';
+export { HospitalAccreditationModal } from './HospitalAccreditationModal';

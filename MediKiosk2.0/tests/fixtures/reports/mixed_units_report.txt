@@ -1,0 +1,10 @@
+METROPOLIS HEALTH LAB
+PATIENT: SYNTH-4412
+SPECIMEN: SERUM
+
+BIOCHEMISTRY (INTERNATIONAL UNITS)
+----------------------------------------
+Fasting Blood Glucose : 11.2 mmol/L (Ref: 3.9 - 5.5)
+Serum Creatinine : 354 umol/L (Ref: 62 - 106)
+Cardiac Troponin I : 0.082 ng/mL (Ref: < 0.014)
+Hemoglobin : 6.4 g/dL (Ref: 12.0 - 16.0)

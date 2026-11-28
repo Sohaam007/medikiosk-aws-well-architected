@@ -1,0 +1,28 @@
+{
+  "app": "npx tsx bin/medikiosk-infra.ts",
+  "watch": {
+    "include": ["**"],
+    "exclude": [
+      "README.md",
+      "cdk*.json",
+      "**/*.d.ts",
+      "**/*.js",
+      "tsconfig.json",
+      "package*.json",
+      "node_modules",
+      "cdk.out"
+    ]
+  },
+  "context": {
+    "@aws-cdk/core:defaultCrossStackReferences": "strong",
+    "environment": "prod",
+    "wafEnabled": true,
+    "multiAzEnabled": true,
+    "secretsManagerEnabled": true,
+    "monitoringAlarmsEnabled": true,
+    "enforceSslEnabled": true,
+    "haNatEnabled": true,
+    "imageTag": "build-4",
+    "alertEmail": "dhrubo2575@gmail.com"
+  }
+}

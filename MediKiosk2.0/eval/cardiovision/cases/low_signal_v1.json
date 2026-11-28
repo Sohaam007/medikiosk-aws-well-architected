@@ -1,0 +1,22 @@
+{
+  "case_id": "low_signal_v1",
+  "case_type": "no_automatic_referral",
+  "fixture_source": "hand-authored synthetic feature map; no patient record",
+  "seed": 42,
+  "features": {
+    "Age": 30,
+    "HTN": 0,
+    "DM": 0,
+    "Typical Chest Pain": 0,
+    "BP": 120,
+    "EF-TTE": 60
+  },
+  "expected": {
+    "mode": "mock",
+    "requires_clinician_review": true,
+    "referral_reason_code": "NO_AUTOMATIC_REFERRAL",
+    "referral_is_non_binding": true,
+    "doctor_count": 0,
+    "package_count": 0
+  }
+}

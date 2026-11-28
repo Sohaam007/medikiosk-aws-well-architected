@@ -1,0 +1,21 @@
+APOLLO DIAGNOSTICS & CLINICAL LABORATORY
+PATIENT ID: SYNTH-9821
+REPORT DATE: 2026-10-14
+
+LIVER FUNCTION TEST (LFT)
+----------------------------------------
+Total Bilirubin : 3.8 mg/dL (Ref: 0.2 - 1.2)
+SGOT / AST : 142 U/L (Ref: 10 - 40)
+SGPT / ALT : 540 U/L (Ref: 7 - 56)
+Alkaline Phosphatase : 210 U/L (Ref: 44 - 147)
+
+KIDNEY FUNCTION TEST (KFT)
+----------------------------------------
+Serum Creatinine : 4.6 mg/dL (Ref: 0.7 - 1.3)
+Blood Urea Nitrogen : 84 mg/dL (Ref: 7 - 20)
+Estimated GFR : 12 mL/min/1.73m2 (Ref: > 90)
+
+CARDIAC MARKERS
+----------------------------------------
+hs-Troponin I : 68.4 ng/L (Ref: 0.0 - 14.0)
+BNP : 450 pg/mL (Ref: 0 - 100)

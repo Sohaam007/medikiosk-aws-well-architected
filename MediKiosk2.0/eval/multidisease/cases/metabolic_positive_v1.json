@@ -1,0 +1,19 @@
+{
+  "case_id": "metabolic_positive_v1",
+  "description": "High-risk metabolic / type-2 diabetes case with elevated fasting glucose and family history.",
+  "modality": "METABOLIC_DIABETES",
+  "features": {
+    "Age": 58.0,
+    "BMI": 31.5,
+    "Waist_Circumference_cm": 102.0,
+    "Fasting_Glucose_mg_dL": 142.0,
+    "Physical_Activity": 2,
+    "Family_History_DM": 2
+  },
+  "expected": {
+    "risk_band": "CRITICAL",
+    "min_probability": 0.80,
+    "critical_veto": false,
+    "top_factor": "Fasting_Glucose_mg_dL"
+  }
+}

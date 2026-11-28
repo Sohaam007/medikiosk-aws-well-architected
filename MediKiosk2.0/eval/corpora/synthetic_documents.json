@@ -1,0 +1,302 @@
+[
+  {
+    "scan_id": "00000000-0000-0000-0005-000000000001",
+    "session_id": "00000000-0000-0000-0004-000000000001",
+    "document_type": "prescription",
+    "image_ref": "documents/00000000-0000-0000-0004-000000000001/synthetic_doc_0001.png",
+    "extracted_text": "SYNTHETIC_PRESCRIPTION: Rx #SYNTH-RX-0001 | Prescriber: Dr. Synthetic Practitioner (Reg #SYNTH-MC-01) | Date: 2026-11-05 | Rx: 1. Tab Atorvastatin 10mg - 1 tab OD at bedtime x 30 days. 2. Tab Vildagliptin 50mg - 1 tab BD x 30 days. | Advice: Low salt diet, regular walking. Follow up in 4 weeks.",
+    "confidence": 0.93,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-000000000002",
+    "session_id": "00000000-0000-0000-0004-000000000002",
+    "document_type": "lab_report",
+    "image_ref": "documents/00000000-0000-0000-0004-000000000002/synthetic_doc_0002.png",
+    "extracted_text": "SYNTHETIC_LAB_REPORT: Panel #SYNTH-LAB-0002 | Date: 2026-11-05 | Fasting Plasma Glucose: 91 mg/dL (Ref: 70-100) | HbA1c: 7.4% (Ref: <5.7) | Lipid Profile: Total Cholesterol 209 mg/dL, Triglycerides 112 mg/dL, HDL 53 mg/dL, LDL 134 mg/dL | Serum Creatinine: 1.0 mg/dL (Ref: 0.6-1.2) | Specimen: Venous blood. Verified synthetic quality control.",
+    "confidence": 0.87,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-000000000003",
+    "session_id": "00000000-0000-0000-0004-000000000003",
+    "document_type": "discharge_summary",
+    "image_ref": "documents/00000000-0000-0000-0004-000000000003/synthetic_doc_0003.png",
+    "extracted_text": "SYNTHETIC_DISCHARGE_SUMMARY: Summary #SYNTH-DIS-0003 | Date: 2026-11-05 | Admission: Elective observational assessment | Length of stay: 1 day(s) | Course: Patient admitted for cardiovascular risk screening and vitals monitoring. Hemodynamically stable. Serial troponin-T normal. ECG sinus rhythm. | Discharge Condition: Stable. Ambulatory. | Medication: Maintenance oral therapy. | Follow-up: OPD review after 14 days.",
+    "confidence": 0.85,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-000000000004",
+    "session_id": "00000000-0000-0000-0004-000000000004",
+    "document_type": "referral",
+    "image_ref": "documents/00000000-0000-0000-0004-000000000004/synthetic_doc_0004.png",
+    "extracted_text": "SYNTHETIC_REFERRAL_LETTER: Referral #SYNTH-REF-0004 | Date: 2026-11-05 | To: Department of Cardiology | From: Community Health Intake Kiosk | Reason: Elevated cardiovascular screening risk score with history of hypertension. | Requested Action: Specialist outpatient evaluation, ECG, and risk plan. | Note: Non-binding referral candidate recommendation for clinician consideration.",
+    "confidence": 0.88,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-000000000005",
+    "session_id": "00000000-0000-0000-0004-000000000005",
+    "document_type": "prescription",
+    "image_ref": "documents/00000000-0000-0000-0004-000000000005/synthetic_doc_0005.png",
+    "extracted_text": "SYNTHETIC_PRESCRIPTION: Rx #SYNTH-RX-0005 | Prescriber: Dr. Synthetic Practitioner (Reg #SYNTH-MC-01) | Date: 2026-11-05 | Rx: 1. Tab Aspirin 150mg - 1 tab OD post-lunch x 30 days. 2. Tab Glimepiride 1mg - 1 tab OD before breakfast x 30 days. | Advice: Low salt diet, regular walking. Follow up in 4 weeks.",
+    "confidence": 0.93,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-000000000006",
+    "session_id": "00000000-0000-0000-0004-000000000006",
+    "document_type": "lab_report",
+    "image_ref": "documents/00000000-0000-0000-0004-000000000006/synthetic_doc_0006.png",
+    "extracted_text": "SYNTHETIC_LAB_REPORT: Panel #SYNTH-LAB-0006 | Date: 2026-11-05 | Fasting Plasma Glucose: 113 mg/dL (Ref: 70-100) | HbA1c: 7.8% (Ref: <5.7) | Lipid Profile: Total Cholesterol 140 mg/dL, Triglycerides 130 mg/dL, HDL 57 mg/dL, LDL 57 mg/dL | Serum Creatinine: 1.0 mg/dL (Ref: 0.6-1.2) | Specimen: Venous blood. Verified synthetic quality control.",
+    "confidence": 0.91,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-000000000007",
+    "session_id": "00000000-0000-0000-0004-000000000007",
+    "document_type": "discharge_summary",
+    "image_ref": "documents/00000000-0000-0000-0004-000000000007/synthetic_doc_0007.png",
+    "extracted_text": "SYNTHETIC_DISCHARGE_SUMMARY: Summary #SYNTH-DIS-0007 | Date: 2026-11-05 | Admission: Elective observational assessment | Length of stay: 1 day(s) | Course: Patient admitted for cardiovascular risk screening and vitals monitoring. Hemodynamically stable. Serial troponin-T normal. ECG sinus rhythm. | Discharge Condition: Stable. Ambulatory. | Medication: Maintenance oral therapy. | Follow-up: OPD review after 14 days.",
+    "confidence": 0.89,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-000000000008",
+    "session_id": "00000000-0000-0000-0004-000000000008",
+    "document_type": "referral",
+    "image_ref": "documents/00000000-0000-0000-0004-000000000008/synthetic_doc_0008.png",
+    "extracted_text": "SYNTHETIC_REFERRAL_LETTER: Referral #SYNTH-REF-0008 | Date: 2026-11-05 | To: Department of Cardiology | From: Community Health Intake Kiosk | Reason: Elevated cardiovascular screening risk score with history of hypertension. | Requested Action: Specialist outpatient evaluation, ECG, and risk plan. | Note: Non-binding referral candidate recommendation for clinician consideration.",
+    "confidence": 0.97,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-000000000009",
+    "session_id": "00000000-0000-0000-0004-000000000009",
+    "document_type": "prescription",
+    "image_ref": "documents/00000000-0000-0000-0004-000000000009/synthetic_doc_0009.png",
+    "extracted_text": "SYNTHETIC_PRESCRIPTION: Rx #SYNTH-RX-0009 | Prescriber: Dr. Synthetic Practitioner (Reg #SYNTH-MC-01) | Date: 2026-11-05 | Rx: 1. Tab Atorvastatin 10mg - 1 tab OD at bedtime x 30 days. 2. Tab Pantoprazole 40mg - 1 tab OD empty stomach x 30 days. | Advice: Low salt diet, regular walking. Follow up in 4 weeks.",
+    "confidence": 0.89,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-00000000000a",
+    "session_id": "00000000-0000-0000-0004-00000000000a",
+    "document_type": "lab_report",
+    "image_ref": "documents/00000000-0000-0000-0004-00000000000a/synthetic_doc_0010.png",
+    "extracted_text": "SYNTHETIC_LAB_REPORT: Panel #SYNTH-LAB-0010 | Date: 2026-11-05 | Fasting Plasma Glucose: 155 mg/dL (Ref: 70-100) | HbA1c: 6.0% (Ref: <5.7) | Lipid Profile: Total Cholesterol 145 mg/dL, Triglycerides 207 mg/dL, HDL 52 mg/dL, LDL 52 mg/dL | Serum Creatinine: 0.79 mg/dL (Ref: 0.6-1.2) | Specimen: Venous blood. Verified synthetic quality control.",
+    "confidence": 0.96,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-00000000000b",
+    "session_id": "00000000-0000-0000-0004-00000000000b",
+    "document_type": "discharge_summary",
+    "image_ref": "documents/00000000-0000-0000-0004-00000000000b/synthetic_doc_0011.png",
+    "extracted_text": "SYNTHETIC_DISCHARGE_SUMMARY: Summary #SYNTH-DIS-0011 | Date: 2026-11-05 | Admission: Elective observational assessment | Length of stay: 1 day(s) | Course: Patient admitted for cardiovascular risk screening and vitals monitoring. Hemodynamically stable. Serial troponin-T normal. ECG sinus rhythm. | Discharge Condition: Stable. Ambulatory. | Medication: Maintenance oral therapy. | Follow-up: OPD review after 14 days.",
+    "confidence": 0.97,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-00000000000c",
+    "session_id": "00000000-0000-0000-0004-00000000000c",
+    "document_type": "referral",
+    "image_ref": "documents/00000000-0000-0000-0004-00000000000c/synthetic_doc_0012.png",
+    "extracted_text": "SYNTHETIC_REFERRAL_LETTER: Referral #SYNTH-REF-0012 | Date: 2026-11-05 | To: Department of Cardiology | From: Community Health Intake Kiosk | Reason: Elevated cardiovascular screening risk score with history of hypertension. | Requested Action: Specialist outpatient evaluation, ECG, and risk plan. | Note: Non-binding referral candidate recommendation for clinician consideration.",
+    "confidence": 0.92,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-00000000000d",
+    "session_id": "00000000-0000-0000-0004-00000000000d",
+    "document_type": "prescription",
+    "image_ref": "documents/00000000-0000-0000-0004-00000000000d/synthetic_doc_0013.png",
+    "extracted_text": "SYNTHETIC_PRESCRIPTION: Rx #SYNTH-RX-0013 | Prescriber: Dr. Synthetic Practitioner (Reg #SYNTH-MC-01) | Date: 2026-11-05 | Rx: 1. Tab Aspirin 75mg - 1 tab OD post-lunch x 30 days. 2. Tab Vildagliptin 50mg - 1 tab BD x 30 days. | Advice: Low salt diet, regular walking. Follow up in 4 weeks.",
+    "confidence": 0.96,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-00000000000e",
+    "session_id": "00000000-0000-0000-0004-00000000000e",
+    "document_type": "lab_report",
+    "image_ref": "documents/00000000-0000-0000-0004-00000000000e/synthetic_doc_0014.png",
+    "extracted_text": "SYNTHETIC_LAB_REPORT: Panel #SYNTH-LAB-0014 | Date: 2026-11-05 | Fasting Plasma Glucose: 107 mg/dL (Ref: 70-100) | HbA1c: 7.7% (Ref: <5.7) | Lipid Profile: Total Cholesterol 150 mg/dL, Triglycerides 149 mg/dL, HDL 38 mg/dL, LDL 83 mg/dL | Serum Creatinine: 0.97 mg/dL (Ref: 0.6-1.2) | Specimen: Venous blood. Verified synthetic quality control.",
+    "confidence": 0.86,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-00000000000f",
+    "session_id": "00000000-0000-0000-0004-00000000000f",
+    "document_type": "discharge_summary",
+    "image_ref": "documents/00000000-0000-0000-0004-00000000000f/synthetic_doc_0015.png",
+    "extracted_text": "SYNTHETIC_DISCHARGE_SUMMARY: Summary #SYNTH-DIS-0015 | Date: 2026-11-05 | Admission: Elective observational assessment | Length of stay: 2 day(s) | Course: Patient admitted for cardiovascular risk screening and vitals monitoring. Hemodynamically stable. Serial troponin-T normal. ECG sinus rhythm. | Discharge Condition: Stable. Ambulatory. | Medication: Maintenance oral therapy. | Follow-up: OPD review after 14 days.",
+    "confidence": 0.91,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-000000000010",
+    "session_id": "00000000-0000-0000-0004-000000000010",
+    "document_type": "referral",
+    "image_ref": "documents/00000000-0000-0000-0004-000000000010/synthetic_doc_0016.png",
+    "extracted_text": "SYNTHETIC_REFERRAL_LETTER: Referral #SYNTH-REF-0016 | Date: 2026-11-05 | To: Department of Cardiology | From: Community Health Intake Kiosk | Reason: Elevated cardiovascular screening risk score with history of hypertension. | Requested Action: Specialist outpatient evaluation, ECG, and risk plan. | Note: Non-binding referral candidate recommendation for clinician consideration.",
+    "confidence": 0.87,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-000000000011",
+    "session_id": "00000000-0000-0000-0004-000000000011",
+    "document_type": "prescription",
+    "image_ref": "documents/00000000-0000-0000-0004-000000000011/synthetic_doc_0017.png",
+    "extracted_text": "SYNTHETIC_PRESCRIPTION: Rx #SYNTH-RX-0017 | Prescriber: Dr. Synthetic Practitioner (Reg #SYNTH-MC-01) | Date: 2026-11-05 | Rx: 1. Tab Ramipril 2.5mg - 1 tab OD x 30 days. 2. Tab Vildagliptin 50mg - 1 tab BD x 30 days. | Advice: Low salt diet, regular walking. Follow up in 4 weeks.",
+    "confidence": 0.9,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-000000000012",
+    "session_id": "00000000-0000-0000-0004-000000000012",
+    "document_type": "lab_report",
+    "image_ref": "documents/00000000-0000-0000-0004-000000000012/synthetic_doc_0018.png",
+    "extracted_text": "SYNTHETIC_LAB_REPORT: Panel #SYNTH-LAB-0018 | Date: 2026-11-05 | Fasting Plasma Glucose: 109 mg/dL (Ref: 70-100) | HbA1c: 5.7% (Ref: <5.7) | Lipid Profile: Total Cholesterol 188 mg/dL, Triglycerides 159 mg/dL, HDL 55 mg/dL, LDL 102 mg/dL | Serum Creatinine: 1.18 mg/dL (Ref: 0.6-1.2) | Specimen: Venous blood. Verified synthetic quality control.",
+    "confidence": 0.92,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-000000000013",
+    "session_id": "00000000-0000-0000-0004-000000000013",
+    "document_type": "discharge_summary",
+    "image_ref": "documents/00000000-0000-0000-0004-000000000013/synthetic_doc_0019.png",
+    "extracted_text": "SYNTHETIC_DISCHARGE_SUMMARY: Summary #SYNTH-DIS-0019 | Date: 2026-11-05 | Admission: Elective observational assessment | Length of stay: 2 day(s) | Course: Patient admitted for cardiovascular risk screening and vitals monitoring. Hemodynamically stable. Serial troponin-T normal. ECG sinus rhythm. | Discharge Condition: Stable. Ambulatory. | Medication: Maintenance oral therapy. | Follow-up: OPD review after 14 days.",
+    "confidence": 0.88,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-000000000014",
+    "session_id": "00000000-0000-0000-0004-000000000014",
+    "document_type": "referral",
+    "image_ref": "documents/00000000-0000-0000-0004-000000000014/synthetic_doc_0020.png",
+    "extracted_text": "SYNTHETIC_REFERRAL_LETTER: Referral #SYNTH-REF-0020 | Date: 2026-11-05 | To: Department of Cardiology | From: Community Health Intake Kiosk | Reason: Elevated cardiovascular screening risk score with history of hypertension. | Requested Action: Specialist outpatient evaluation, ECG, and risk plan. | Note: Non-binding referral candidate recommendation for clinician consideration.",
+    "confidence": 0.96,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-000000000015",
+    "session_id": "00000000-0000-0000-0004-000000000015",
+    "document_type": "prescription",
+    "image_ref": "documents/00000000-0000-0000-0004-000000000015/synthetic_doc_0021.png",
+    "extracted_text": "SYNTHETIC_PRESCRIPTION: Rx #SYNTH-RX-0021 | Prescriber: Dr. Synthetic Practitioner (Reg #SYNTH-MC-01) | Date: 2026-11-05 | Rx: 1. Tab Metoprolol Succinate 50mg - 1 tab OD morning x 30 days. 2. Tab Metformin 850mg - 1 tab BD after meals x 30 days. | Advice: Low salt diet, regular walking. Follow up in 4 weeks.",
+    "confidence": 0.95,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-000000000016",
+    "session_id": "00000000-0000-0000-0004-000000000016",
+    "document_type": "lab_report",
+    "image_ref": "documents/00000000-0000-0000-0004-000000000016/synthetic_doc_0022.png",
+    "extracted_text": "SYNTHETIC_LAB_REPORT: Panel #SYNTH-LAB-0022 | Date: 2026-11-05 | Fasting Plasma Glucose: 105 mg/dL (Ref: 70-100) | HbA1c: 8.1% (Ref: <5.7) | Lipid Profile: Total Cholesterol 212 mg/dL, Triglycerides 170 mg/dL, HDL 41 mg/dL, LDL 137 mg/dL | Serum Creatinine: 1.16 mg/dL (Ref: 0.6-1.2) | Specimen: Venous blood. Verified synthetic quality control.",
+    "confidence": 0.88,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-000000000017",
+    "session_id": "00000000-0000-0000-0004-000000000017",
+    "document_type": "discharge_summary",
+    "image_ref": "documents/00000000-0000-0000-0004-000000000017/synthetic_doc_0023.png",
+    "extracted_text": "SYNTHETIC_DISCHARGE_SUMMARY: Summary #SYNTH-DIS-0023 | Date: 2026-11-05 | Admission: Elective observational assessment | Length of stay: 3 day(s) | Course: Patient admitted for cardiovascular risk screening and vitals monitoring. Hemodynamically stable. Serial troponin-T normal. ECG sinus rhythm. | Discharge Condition: Stable. Ambulatory. | Medication: Maintenance oral therapy. | Follow-up: OPD review after 14 days.",
+    "confidence": 0.9,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-000000000018",
+    "session_id": "00000000-0000-0000-0004-000000000018",
+    "document_type": "referral",
+    "image_ref": "documents/00000000-0000-0000-0004-000000000018/synthetic_doc_0024.png",
+    "extracted_text": "SYNTHETIC_REFERRAL_LETTER: Referral #SYNTH-REF-0024 | Date: 2026-11-05 | To: Department of Cardiology | From: Community Health Intake Kiosk | Reason: Elevated cardiovascular screening risk score with history of hypertension. | Requested Action: Specialist outpatient evaluation, ECG, and risk plan. | Note: Non-binding referral candidate recommendation for clinician consideration.",
+    "confidence": 0.91,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-000000000019",
+    "session_id": "00000000-0000-0000-0004-000000000019",
+    "document_type": "prescription",
+    "image_ref": "documents/00000000-0000-0000-0004-000000000019/synthetic_doc_0025.png",
+    "extracted_text": "SYNTHETIC_PRESCRIPTION: Rx #SYNTH-RX-0025 | Prescriber: Dr. Synthetic Practitioner (Reg #SYNTH-MC-01) | Date: 2026-11-05 | Rx: 1. Tab Metoprolol Succinate 50mg - 1 tab OD morning x 30 days. 2. Tab Vildagliptin 50mg - 1 tab BD x 30 days. | Advice: Low salt diet, regular walking. Follow up in 4 weeks.",
+    "confidence": 0.88,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-00000000001a",
+    "session_id": "00000000-0000-0000-0004-00000000001a",
+    "document_type": "lab_report",
+    "image_ref": "documents/00000000-0000-0000-0004-00000000001a/synthetic_doc_0026.png",
+    "extracted_text": "SYNTHETIC_LAB_REPORT: Panel #SYNTH-LAB-0026 | Date: 2026-11-05 | Fasting Plasma Glucose: 95 mg/dL (Ref: 70-100) | HbA1c: 6.8% (Ref: <5.7) | Lipid Profile: Total Cholesterol 151 mg/dL, Triglycerides 102 mg/dL, HDL 38 mg/dL, LDL 93 mg/dL | Serum Creatinine: 0.81 mg/dL (Ref: 0.6-1.2) | Specimen: Venous blood. Verified synthetic quality control.",
+    "confidence": 0.9,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-00000000001b",
+    "session_id": "00000000-0000-0000-0004-00000000001b",
+    "document_type": "discharge_summary",
+    "image_ref": "documents/00000000-0000-0000-0004-00000000001b/synthetic_doc_0027.png",
+    "extracted_text": "SYNTHETIC_DISCHARGE_SUMMARY: Summary #SYNTH-DIS-0027 | Date: 2026-11-05 | Admission: Elective observational assessment | Length of stay: 3 day(s) | Course: Patient admitted for cardiovascular risk screening and vitals monitoring. Hemodynamically stable. Serial troponin-T normal. ECG sinus rhythm. | Discharge Condition: Stable. Ambulatory. | Medication: Maintenance oral therapy. | Follow-up: OPD review after 14 days.",
+    "confidence": 0.87,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-00000000001c",
+    "session_id": "00000000-0000-0000-0004-00000000001c",
+    "document_type": "referral",
+    "image_ref": "documents/00000000-0000-0000-0004-00000000001c/synthetic_doc_0028.png",
+    "extracted_text": "SYNTHETIC_REFERRAL_LETTER: Referral #SYNTH-REF-0028 | Date: 2026-11-05 | To: Department of Cardiology | From: Community Health Intake Kiosk | Reason: Elevated cardiovascular screening risk score with history of hypertension. | Requested Action: Specialist outpatient evaluation, ECG, and risk plan. | Note: Non-binding referral candidate recommendation for clinician consideration.",
+    "confidence": 0.9,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-00000000001d",
+    "session_id": "00000000-0000-0000-0004-00000000001d",
+    "document_type": "prescription",
+    "image_ref": "documents/00000000-0000-0000-0004-00000000001d/synthetic_doc_0029.png",
+    "extracted_text": "SYNTHETIC_PRESCRIPTION: Rx #SYNTH-RX-0029 | Prescriber: Dr. Synthetic Practitioner (Reg #SYNTH-MC-01) | Date: 2026-11-05 | Rx: 1. Tab Telmisartan 80mg - 1 tab OD x 30 days. 2. Tab Pantoprazole 40mg - 1 tab OD empty stomach x 30 days. | Advice: Low salt diet, regular walking. Follow up in 4 weeks.",
+    "confidence": 0.86,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  },
+  {
+    "scan_id": "00000000-0000-0000-0005-00000000001e",
+    "session_id": "00000000-0000-0000-0004-00000000001e",
+    "document_type": "lab_report",
+    "image_ref": "documents/00000000-0000-0000-0004-00000000001e/synthetic_doc_0030.png",
+    "extracted_text": "SYNTHETIC_LAB_REPORT: Panel #SYNTH-LAB-0030 | Date: 2026-11-05 | Fasting Plasma Glucose: 79 mg/dL (Ref: 70-100) | HbA1c: 7.4% (Ref: <5.7) | Lipid Profile: Total Cholesterol 154 mg/dL, Triglycerides 158 mg/dL, HDL 59 mg/dL, LDL 64 mg/dL | Serum Creatinine: 1.15 mg/dL (Ref: 0.6-1.2) | Specimen: Venous blood. Verified synthetic quality control.",
+    "confidence": 0.98,
+    "is_synthetic": true,
+    "provenance": "medikiosk-synthetic-document-generator-v1.0.0"
+  }
+]

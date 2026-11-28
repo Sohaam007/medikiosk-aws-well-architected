@@ -1,0 +1,4936 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "generated_at": "2026-11-15T20:02:23.718969+00:00",
+    "entity_counts": {
+      "destinations": 5,
+      "hospitals": 20,
+      "doctors": 51,
+      "treatments": 30,
+      "sample_patients": 5,
+      "sample_cases": 5,
+      "sample_quotes": 8,
+      "sample_reviews": 10
+    }
+  },
+  "destinations": [
+    {
+      "country_code": "IN",
+      "country_name": "India",
+      "slug": "india",
+      "capital": "New Delhi",
+      "visa_requirements_summary": "e-Medical Visa (60-day triple entry, extendable up to 1 year). Online application granted within 72-96 hours with accredited hospital invitation letter.",
+      "currency": "INR",
+      "average_cost_savings_vs_us": 75,
+      "popular_specialties": [
+        "Cardiac Surgery",
+        "Orthopedics & Joint Replacement",
+        "Oncology & BMT",
+        "AYUSH & Integrative Wellness"
+      ],
+      "jci_accredited_count": 41,
+      "description": "Global leader in high-volume, tertiary and quaternary complex surgeries with world-renowned clinicians, zero waiting times, and comprehensive 70-80% cost advantages."
+    },
+    {
+      "country_code": "TH",
+      "country_name": "Thailand",
+      "slug": "thailand",
+      "capital": "Bangkok",
+      "visa_requirements_summary": "Medical Treatment Visa (Non-Immigrant O) or 90-day medical visa on arrival for Gulf Cooperation Council (GCC) and select countries. Fast-track concierge at Suvarnabhumi.",
+      "currency": "THB",
+      "average_cost_savings_vs_us": 65,
+      "popular_specialties": [
+        "Robotic Surgery",
+        "Cosmetic & Plastic Surgery",
+        "Advanced Diagnostics & Checkups",
+        "Dental Reconstruction"
+      ],
+      "jci_accredited_count": 66,
+      "description": "Premier medical tourism destination renowned for 5-star hospitality, luxury patient suites, state-of-the-art robotic centers, and seamless concierge care."
+    },
+    {
+      "country_code": "TR",
+      "country_name": "Turkey",
+      "slug": "turkey",
+      "capital": "Ankara",
+      "visa_requirements_summary": "Online e-Visa issued instantly for 100+ countries. Medical tourist visa extensions available through certified international patient desks.",
+      "currency": "TRY",
+      "average_cost_savings_vs_us": 70,
+      "popular_specialties": [
+        "Hair Restoration & Dermatology",
+        "Dental Implants & All-on-4",
+        "Oncology & GammaKnife",
+        "Bariatric & Metabolic Surgery"
+      ],
+      "jci_accredited_count": 48,
+      "description": "Eurasian medical crossroads blending European clinical standards with Middle Eastern warmth, cutting-edge technology, and unmatched aesthetic & dental surgery centers."
+    },
+    {
+      "country_code": "SG",
+      "country_name": "Singapore",
+      "slug": "singapore",
+      "capital": "Singapore",
+      "visa_requirements_summary": "Social Visit Pass with 30-90 day entry for most nationalities; extendable for extended medical treatments with registered hospital guarantee.",
+      "currency": "SGD",
+      "average_cost_savings_vs_us": 45,
+      "popular_specialties": [
+        "Advanced Neurosciences",
+        "Living Donor Organ Transplants",
+        "Precision Oncology & CAR-T",
+        "Pediatric Complex Cardiology"
+      ],
+      "jci_accredited_count": 22,
+      "description": "Asia's biomedical innovation hub offering gold-standard clinical safety, top-ranked physicians, and pioneering therapies in oncology and organ transplantation."
+    },
+    {
+      "country_code": "DE",
+      "country_name": "Germany",
+      "slug": "germany",
+      "capital": "Berlin",
+      "visa_requirements_summary": "Schengen Medical Treatment Visa. Requires hospital cost estimation, proof of funds, and formal clinical admission confirmation.",
+      "currency": "EUR",
+      "average_cost_savings_vs_us": 40,
+      "popular_specialties": [
+        "Advanced Neurosurgery & Spine",
+        "Orthopedic Bio-Implants",
+        "Immunotherapy & Cancer Clinical Trials",
+        "Rehabilitative Medicine"
+      ],
+      "jci_accredited_count": 15,
+      "description": "World benchmark in clinical precision, university research hospitals, advanced biomechanics, and neurosurgical innovation with stringent safety governance."
+    }
+  ],
+  "hospitals": [
+    {
+      "provider_id": "91ea4398-0a45-5c49-9106-fc2f82fe54b9",
+      "name": "Apollo Hospitals, Greams Road",
+      "slug": "apollo-hospitals-chennai",
+      "provider_type": "hospital",
+      "country": "India",
+      "city": "Chennai",
+      "address": "21 Greams Lane, Off Greams Road, Chennai 600006",
+      "geo_lat": 13.0567,
+      "geo_lng": 80.2522,
+      "accreditations": [
+        "jci",
+        "nabh",
+        "nabl"
+      ],
+      "specialties": [
+        "Cardiac Surgery",
+        "Oncology",
+        "Orthopedics",
+        "Robotic Surgery",
+        "Organ Transplant"
+      ],
+      "departments": [
+        "Cardiology",
+        "Cardiothoracic Surgery",
+        "Medical Oncology",
+        "Surgical Oncology",
+        "Joint Replacement"
+      ],
+      "languages": [
+        "en",
+        "hi",
+        "ta",
+        "ar",
+        "fr"
+      ],
+      "bed_count": 650,
+      "established_year": 1983,
+      "international_patient_desk": true,
+      "description": "Flagship quaternary care hospital with over 150,000 cardiac surgeries performed.",
+      "logo_ref": "/assets/hospitals/apollo-hospitals-chennai/logo.webp",
+      "images": [
+        "/assets/hospitals/apollo-hospitals-chennai/exterior.webp",
+        "/assets/hospitals/apollo-hospitals-chennai/suite.webp",
+        "/assets/hospitals/apollo-hospitals-chennai/ot.webp"
+      ],
+      "virtual_tour_url": "https://virtualtour.medivoyage.org/apollo-hospitals-chennai",
+      "website_url": "https://www.apollo-hospitals-chennai.com",
+      "rating": 4.8,
+      "review_count": 1240,
+      "doctor_ids": [
+        "1969d29d-2bec-5505-a225-f1db5eee52a1",
+        "c3ffcbaa-a560-5649-b6fc-f816dfc1424a",
+        "d40ac99d-6f90-50a2-b648-88b9a3a675c8",
+        "ba856129-a6a0-5adc-a91b-1ade96f19900",
+        "d6d57376-68c9-542c-894b-9f8ad24f4ec2"
+      ],
+      "package_ids": [],
+      "is_verified": true,
+      "is_active": true,
+      "contact_email": "international@apollo.com",
+      "contact_phone": "+1-800-MEDIVOYAGE"
+    },
+    {
+      "provider_id": "788cc62b-a3ec-5552-b657-deacdfc315d9",
+      "name": "Fortis Memorial Research Institute (FMRI)",
+      "slug": "fortis-memorial-research-institute-gurugram",
+      "provider_type": "hospital",
+      "country": "India",
+      "city": "Gurugram",
+      "address": "Sector 44, Opposite HUDA City Centre, Gurugram 122002",
+      "geo_lat": 28.4595,
+      "geo_lng": 77.0725,
+      "accreditations": [
+        "jci",
+        "nabh"
+      ],
+      "specialties": [
+        "Oncology",
+        "Neurosciences",
+        "Robotic Surgery",
+        "Hematology & BMT",
+        "Cardiac"
+      ],
+      "departments": [
+        "Neurosciences",
+        "Oncology",
+        "Hematology",
+        "Cardiology"
+      ],
+      "languages": [
+        "en",
+        "hi",
+        "ar",
+        "ru",
+        "fr"
+      ],
+      "bed_count": 1000,
+      "established_year": 2013,
+      "international_patient_desk": true,
+      "description": "Next-generation quaternary care hospital featuring Elekta Versa HD, 3T MRI, and Da Vinci Xi.",
+      "logo_ref": "/assets/hospitals/fortis-memorial-research-institute-gurugram/logo.webp",
+      "images": [
+        "/assets/hospitals/fortis-memorial-research-institute-gurugram/exterior.webp",
+        "/assets/hospitals/fortis-memorial-research-institute-gurugram/suite.webp",
+        "/assets/hospitals/fortis-memorial-research-institute-gurugram/ot.webp"
+      ],
+      "virtual_tour_url": "https://virtualtour.medivoyage.org/fortis-memorial-research-institute-gurugram",
+      "website_url": "https://www.fortis-memorial-research-institute-gurugram.com",
+      "rating": 4.7,
+      "review_count": 980,
+      "doctor_ids": [
+        "a608fdeb-f5a0-5266-8481-5b6b768c2770",
+        "a1b32d90-64e5-542f-b900-7e82de58c7b8",
+        "7c7a36a4-6a3d-5768-9ee1-7d0ebba3b9a4"
+      ],
+      "package_ids": [],
+      "is_verified": true,
+      "is_active": true,
+      "contact_email": "international@fortis.com",
+      "contact_phone": "+1-800-MEDIVOYAGE"
+    },
+    {
+      "provider_id": "317c38ed-1602-5aeb-9c3e-1bf037a3771d",
+      "name": "Medanta - The Medicity",
+      "slug": "medanta-the-medicity-gurugram",
+      "provider_type": "hospital",
+      "country": "India",
+      "city": "Gurugram",
+      "address": "CH Bakhtawar Singh Road, Sector 38, Gurugram 122001",
+      "geo_lat": 28.4393,
+      "geo_lng": 77.0428,
+      "accreditations": [
+        "jci",
+        "nabh",
+        "nabl"
+      ],
+      "specialties": [
+        "Cardiac Sciences",
+        "Neurosciences",
+        "Liver Transplantation",
+        "Orthopedics",
+        "Integrative Medicine"
+      ],
+      "departments": [
+        "Heart Institute",
+        "Institute of Neurosciences",
+        "Liver Institute",
+        "Bone & Joint"
+      ],
+      "languages": [
+        "en",
+        "hi",
+        "ar",
+        "ru",
+        "fr"
+      ],
+      "bed_count": 1250,
+      "established_year": 2009,
+      "international_patient_desk": true,
+      "description": "Founded by Dr. Naresh Trehan, Medanta houses 6 institutes and 37 operating suites.",
+      "logo_ref": "/assets/hospitals/medanta-the-medicity-gurugram/logo.webp",
+      "images": [
+        "/assets/hospitals/medanta-the-medicity-gurugram/exterior.webp",
+        "/assets/hospitals/medanta-the-medicity-gurugram/suite.webp",
+        "/assets/hospitals/medanta-the-medicity-gurugram/ot.webp"
+      ],
+      "virtual_tour_url": "https://virtualtour.medivoyage.org/medanta-the-medicity-gurugram",
+      "website_url": "https://www.medanta-the-medicity-gurugram.com",
+      "rating": 4.9,
+      "review_count": 2150,
+      "doctor_ids": [
+        "fa28cdaf-5a00-54d1-b782-6602705d76d8",
+        "3bb57c03-5302-5abe-8181-4931b8a65ca3",
+        "fb22e56a-b9c9-5925-87eb-494e440e4ab2",
+        "caa6c185-1e15-5722-967b-91a080a1ac17",
+        "74c269b8-2919-59ee-8b45-6d2501edb475"
+      ],
+      "package_ids": [],
+      "is_verified": true,
+      "is_active": true,
+      "contact_email": "international@medanta.com",
+      "contact_phone": "+1-800-MEDIVOYAGE"
+    },
+    {
+      "provider_id": "aa989a0e-f653-5f93-a948-9bf7d8674280",
+      "name": "Narayana Institute of Cardiac Sciences",
+      "slug": "narayana-institute-cardiac-sciences-bengaluru",
+      "provider_type": "hospital",
+      "country": "India",
+      "city": "Bengaluru",
+      "address": "258/A, Bommasandra Industrial Area, Anekal Taluk, Bengaluru 560099",
+      "geo_lat": 12.8184,
+      "geo_lng": 77.6974,
+      "accreditations": [
+        "jci",
+        "nabh"
+      ],
+      "specialties": [
+        "Adult Cardiac Surgery",
+        "Pediatric Cardiology",
+        "Electrophysiology",
+        "Heart Failure & ECMO"
+      ],
+      "departments": [
+        "Pediatric Heart Center",
+        "Adult Cardiology",
+        "Thoracic Surgery"
+      ],
+      "languages": [
+        "en",
+        "hi",
+        "kn",
+        "bn",
+        "ar"
+      ],
+      "bed_count": 800,
+      "established_year": 2000,
+      "international_patient_desk": true,
+      "description": "One of the world's largest cardiac hospitals, pioneering high-volume low-cost cardiac care.",
+      "logo_ref": "/assets/hospitals/narayana-institute-cardiac-sciences-bengaluru/logo.webp",
+      "images": [
+        "/assets/hospitals/narayana-institute-cardiac-sciences-bengaluru/exterior.webp",
+        "/assets/hospitals/narayana-institute-cardiac-sciences-bengaluru/suite.webp",
+        "/assets/hospitals/narayana-institute-cardiac-sciences-bengaluru/ot.webp"
+      ],
+      "virtual_tour_url": "https://virtualtour.medivoyage.org/narayana-institute-cardiac-sciences-bengaluru",
+      "website_url": "https://www.narayana-institute-cardiac-sciences-bengaluru.com",
+      "rating": 4.8,
+      "review_count": 1890,
+      "doctor_ids": [
+        "0a9f34c9-433b-5a4a-8771-128092095304"
+      ],
+      "package_ids": [],
+      "is_verified": true,
+      "is_active": true,
+      "contact_email": "international@narayana.com",
+      "contact_phone": "+1-800-MEDIVOYAGE"
+    },
+    {
+      "provider_id": "3f4ab12d-1edf-574a-be56-40d22ee210c1",
+      "name": "Manipal Hospital, Old Airport Road",
+      "slug": "manipal-hospital-bengaluru",
+      "provider_type": "hospital",
+      "country": "India",
+      "city": "Bengaluru",
+      "address": "98, HAL Old Airport Rd, Kodihalli, Bengaluru 560017",
+      "geo_lat": 12.9592,
+      "geo_lng": 77.6534,
+      "accreditations": [
+        "nabh",
+        "nabl",
+        "iso_9001"
+      ],
+      "specialties": [
+        "Comprehensive Cancer Center",
+        "Orthopedics",
+        "Neurosurgery",
+        "IVF & Genetics"
+      ],
+      "departments": [
+        "Comprehensive Oncology",
+        "Orthopedics & Spine",
+        "Neurosciences"
+      ],
+      "languages": [
+        "en",
+        "hi",
+        "kn",
+        "te",
+        "fr"
+      ],
+      "bed_count": 600,
+      "established_year": 1991,
+      "international_patient_desk": true,
+      "description": "Premier tertiary healthcare institution known for clinical excellence and personalized patient care.",
+      "logo_ref": "/assets/hospitals/manipal-hospital-bengaluru/logo.webp",
+      "images": [
+        "/assets/hospitals/manipal-hospital-bengaluru/exterior.webp",
+        "/assets/hospitals/manipal-hospital-bengaluru/suite.webp",
+        "/assets/hospitals/manipal-hospital-bengaluru/ot.webp"
+      ],
+      "virtual_tour_url": "https://virtualtour.medivoyage.org/manipal-hospital-bengaluru",
+      "website_url": "https://www.manipal-hospital-bengaluru.com",
+      "rating": 4.6,
+      "review_count": 870,
+      "doctor_ids": [
+        "0bdf7f5b-13fc-5743-bb98-152024023ac7",
+        "3930862a-4198-5259-862b-8f81c684ba33",
+        "fd4e5723-13f6-577f-a720-95a3aaa17d83"
+      ],
+      "package_ids": [],
+      "is_verified": true,
+      "is_active": true,
+      "contact_email": "international@manipal.com",
+      "contact_phone": "+1-800-MEDIVOYAGE"
+    },
+    {
+      "provider_id": "90f43ade-1329-5030-a103-3f37f6ce8adc",
+      "name": "Max Super Speciality Hospital, Saket",
+      "slug": "max-super-speciality-hospital-saket",
+      "provider_type": "hospital",
+      "country": "India",
+      "city": "New Delhi",
+      "address": "1, 2, Press Enclave Marg, Saket Institutional Area, New Delhi 110017",
+      "geo_lat": 28.5284,
+      "geo_lng": 77.2119,
+      "accreditations": [
+        "jci",
+        "nabh"
+      ],
+      "specialties": [
+        "Cardiac Sciences",
+        "Neurosciences",
+        "Orthopedics",
+        "Robotic Uro-Oncology",
+        "Bariatrics"
+      ],
+      "departments": [
+        "Cardiology",
+        "Neurosurgery",
+        "Joint Replacement",
+        "Cancer Care"
+      ],
+      "languages": [
+        "en",
+        "hi",
+        "ar",
+        "ru"
+      ],
+      "bed_count": 530,
+      "established_year": 2006,
+      "international_patient_desk": true,
+      "description": "Leading tertiary care hospital in North India equipped with Intraoperative MRI and Brain Suite.",
+      "logo_ref": "/assets/hospitals/max-super-speciality-hospital-saket/logo.webp",
+      "images": [
+        "/assets/hospitals/max-super-speciality-hospital-saket/exterior.webp",
+        "/assets/hospitals/max-super-speciality-hospital-saket/suite.webp",
+        "/assets/hospitals/max-super-speciality-hospital-saket/ot.webp"
+      ],
+      "virtual_tour_url": "https://virtualtour.medivoyage.org/max-super-speciality-hospital-saket",
+      "website_url": "https://www.max-super-speciality-hospital-saket.com",
+      "rating": 4.7,
+      "review_count": 1120,
+      "doctor_ids": [
+        "11d768dd-ed4b-57a6-8190-facf86e88bd3",
+        "68a56100-9469-5821-8f03-81686059934e",
+        "ba7a4a77-644d-588f-82f9-df884185e67d"
+      ],
+      "package_ids": [],
+      "is_verified": true,
+      "is_active": true,
+      "contact_email": "international@max.com",
+      "contact_phone": "+1-800-MEDIVOYAGE"
+    },
+    {
+      "provider_id": "4789146b-0cbc-57fe-89d9-9aff861f2322",
+      "name": "Aster CMI Hospital, Hebbal",
+      "slug": "aster-cmi-hospital-bengaluru",
+      "provider_type": "hospital",
+      "country": "India",
+      "city": "Bengaluru",
+      "address": "No. 43/2, New Airport Road, NH 44, Sahakar Nagar, Bengaluru 560092",
+      "geo_lat": 13.0617,
+      "geo_lng": 77.5925,
+      "accreditations": [
+        "jci",
+        "nabh"
+      ],
+      "specialties": [
+        "Solid Organ Transplants",
+        "Integrative Wellness & AYUSH",
+        "Cardiac",
+        "Spine Surgery"
+      ],
+      "departments": [
+        "Transplant Center",
+        "Cardiology",
+        "Orthopedics",
+        "AYUSH Clinic"
+      ],
+      "languages": [
+        "en",
+        "hi",
+        "kn",
+        "ml",
+        "ar"
+      ],
+      "bed_count": 500,
+      "established_year": 2016,
+      "international_patient_desk": true,
+      "description": "Modern quaternary care hospital bridging international standards with dedicated AYUSH integrative medicine.",
+      "logo_ref": "/assets/hospitals/aster-cmi-hospital-bengaluru/logo.webp",
+      "images": [
+        "/assets/hospitals/aster-cmi-hospital-bengaluru/exterior.webp",
+        "/assets/hospitals/aster-cmi-hospital-bengaluru/suite.webp",
+        "/assets/hospitals/aster-cmi-hospital-bengaluru/ot.webp"
+      ],
+      "virtual_tour_url": "https://virtualtour.medivoyage.org/aster-cmi-hospital-bengaluru",
+      "website_url": "https://www.aster-cmi-hospital-bengaluru.com",
+      "rating": 4.6,
+      "review_count": 640,
+      "doctor_ids": [
+        "0b966dec-c22a-5e66-8114-052ba5b84d2f"
+      ],
+      "package_ids": [],
+      "is_verified": true,
+      "is_active": true,
+      "contact_email": "international@aster.com",
+      "contact_phone": "+1-800-MEDIVOYAGE"
+    },
+    {
+      "provider_id": "2abffe14-c196-5142-9bfd-96cce0719ac2",
+      "name": "Bumrungrad International Hospital",
+      "slug": "bumrungrad-international-hospital-bangkok",
+      "provider_type": "hospital",
+      "country": "Thailand",
+      "city": "Bangkok",
+      "address": "33 Sukhumvit 3, Khlong Toei Nuea, Watthana, Bangkok 10110",
+      "geo_lat": 13.7467,
+      "geo_lng": 100.5531,
+      "accreditations": [
+        "jci",
+        "iso_9001",
+        "himss"
+      ],
+      "specialties": [
+        "Robotic Surgery",
+        "Cardiology",
+        "Orthopedics",
+        "VitalLife Wellness & Anti-Aging",
+        "Dental"
+      ],
+      "departments": [
+        "Heart Center",
+        "Horizon Regional Cancer Center",
+        "Orthopedic Center",
+        "VitalLife Scientific Wellness"
+      ],
+      "languages": [
+        "en",
+        "th",
+        "ar",
+        "ja",
+        "de",
+        "fr"
+      ],
+      "bed_count": 580,
+      "established_year": 1980,
+      "international_patient_desk": true,
+      "description": "World-renowned flagship of international medical tourism treating over 1.1 million patients annually.",
+      "logo_ref": "/assets/hospitals/bumrungrad-international-hospital-bangkok/logo.webp",
+      "images": [
+        "/assets/hospitals/bumrungrad-international-hospital-bangkok/exterior.webp",
+        "/assets/hospitals/bumrungrad-international-hospital-bangkok/suite.webp",
+        "/assets/hospitals/bumrungrad-international-hospital-bangkok/ot.webp"
+      ],
+      "virtual_tour_url": "https://virtualtour.medivoyage.org/bumrungrad-international-hospital-bangkok",
+      "website_url": "https://www.bumrungrad-international-hospital-bangkok.com",
+      "rating": 4.9,
+      "review_count": 3450,
+      "doctor_ids": [
+        "8cae3b64-383a-5756-a331-247ddb708670",
+        "64cfbb63-f8d4-5381-a8b5-467b01981252",
+        "e9305bd9-a21e-50fd-8be7-f735e58dedec",
+        "d78833b6-060c-5b6d-9a53-0c6753517dc7",
+        "754c9236-1387-5882-9963-bc440f972b76",
+        "5b5ddb85-5bed-5b8f-901c-76f9de74a253"
+      ],
+      "package_ids": [],
+      "is_verified": true,
+      "is_active": true,
+      "contact_email": "international@bumrungrad.com",
+      "contact_phone": "+1-800-MEDIVOYAGE"
+    },
+    {
+      "provider_id": "22526c9a-f38e-54b0-bdba-a0a721cf2bcb",
+      "name": "Bangkok Hospital (BDMS)",
+      "slug": "bangkok-hospital-bdms-bangkok",
+      "provider_type": "hospital",
+      "country": "Thailand",
+      "city": "Bangkok",
+      "address": "2 Soi Soonvijai 7, New Petchburi Road, Bangkapi, Huai Khwang, Bangkok 10310",
+      "geo_lat": 13.7483,
+      "geo_lng": 100.5836,
+      "accreditations": [
+        "jci",
+        "himss"
+      ],
+      "specialties": [
+        "Bangkok Heart Hospital",
+        "Wattanosoth Cancer Hospital",
+        "Orthopedic Surgery",
+        "Neurology"
+      ],
+      "departments": [
+        "Cardiovascular Institute",
+        "Wattanosoth Oncology",
+        "Bangkok Spine Academy"
+      ],
+      "languages": [
+        "en",
+        "th",
+        "ja",
+        "ar",
+        "de"
+      ],
+      "bed_count": 650,
+      "established_year": 1972,
+      "international_patient_desk": true,
+      "description": "Multidisciplinary hospital campus housing dedicated specialized heart, cancer, and rehabilitation institutes.",
+      "logo_ref": "/assets/hospitals/bangkok-hospital-bdms-bangkok/logo.webp",
+      "images": [
+        "/assets/hospitals/bangkok-hospital-bdms-bangkok/exterior.webp",
+        "/assets/hospitals/bangkok-hospital-bdms-bangkok/suite.webp",
+        "/assets/hospitals/bangkok-hospital-bdms-bangkok/ot.webp"
+      ],
+      "virtual_tour_url": "https://virtualtour.medivoyage.org/bangkok-hospital-bdms-bangkok",
+      "website_url": "https://www.bangkok-hospital-bdms-bangkok.com",
+      "rating": 4.8,
+      "review_count": 2890,
+      "doctor_ids": [
+        "98c1c911-81da-582c-bbfe-3fa8769a9f47",
+        "e336284e-96e5-5501-9e35-97a49e4115ea",
+        "d91d2085-4edf-512d-b7b1-ce55e17f5fc5",
+        "0f6f69c0-4d14-5b43-88b4-ca2d85378884"
+      ],
+      "package_ids": [],
+      "is_verified": true,
+      "is_active": true,
+      "contact_email": "international@bangkok.com",
+      "contact_phone": "+1-800-MEDIVOYAGE"
+    },
+    {
+      "provider_id": "0b18d193-5ace-5921-b20b-f97313dcf21f",
+      "name": "Samitivej Sukhumvit Hospital",
+      "slug": "samitivej-sukhumvit-hospital-bangkok",
+      "provider_type": "hospital",
+      "country": "Thailand",
+      "city": "Bangkok",
+      "address": "133 Sukhumvit 49, Klongtan Nua, Vadhana, Bangkok 10110",
+      "geo_lat": 13.7371,
+      "geo_lng": 100.5772,
+      "accreditations": [
+        "jci",
+        "iso_9001"
+      ],
+      "specialties": [
+        "Pediatric Specialty",
+        "GI & Liver Institute",
+        "Cosmetic Surgery",
+        "Genomic Medicine"
+      ],
+      "departments": [
+        "Children's Hospital",
+        "Digestive Disease Institute",
+        "Aesthetic Center"
+      ],
+      "languages": [
+        "en",
+        "th",
+        "ja",
+        "zh",
+        "fr"
+      ],
+      "bed_count": 400,
+      "established_year": 1979,
+      "international_patient_desk": true,
+      "description": "Recognized by WHO and UNICEF for pediatric excellence, advanced genomics, and patient-centered care.",
+      "logo_ref": "/assets/hospitals/samitivej-sukhumvit-hospital-bangkok/logo.webp",
+      "images": [
+        "/assets/hospitals/samitivej-sukhumvit-hospital-bangkok/exterior.webp",
+        "/assets/hospitals/samitivej-sukhumvit-hospital-bangkok/suite.webp",
+        "/assets/hospitals/samitivej-sukhumvit-hospital-bangkok/ot.webp"
+      ],
+      "virtual_tour_url": "https://virtualtour.medivoyage.org/samitivej-sukhumvit-hospital-bangkok",
+      "website_url": "https://www.samitivej-sukhumvit-hospital-bangkok.com",
+      "rating": 4.7,
+      "review_count": 1450,
+      "doctor_ids": [
+        "ae7d0484-85c4-5a94-bef9-026d05c0e715"
+      ],
+      "package_ids": [],
+      "is_verified": true,
+      "is_active": true,
+      "contact_email": "international@samitivej.com",
+      "contact_phone": "+1-800-MEDIVOYAGE"
+    },
+    {
+      "provider_id": "4b28f5da-a9b4-5e35-9753-8db7e9bd3934",
+      "name": "Siriraj Piyamaharajkarun Hospital (SiPH)",
+      "slug": "siriraj-piyamaharajkarun-hospital-bangkok",
+      "provider_type": "hospital",
+      "country": "Thailand",
+      "city": "Bangkok",
+      "address": "2 Wanglang Road, Siriraj, Bangkok Noi, Bangkok 10700",
+      "geo_lat": 13.7584,
+      "geo_lng": 100.4856,
+      "accreditations": [
+        "jci"
+      ],
+      "specialties": [
+        "Cardiothoracic Surgery",
+        "Complex Oncology",
+        "Vascular Surgery",
+        "Joint Reconstruction"
+      ],
+      "departments": [
+        "Cardiology",
+        "Surgical Oncology",
+        "Orthopedics"
+      ],
+      "languages": [
+        "en",
+        "th",
+        "zh",
+        "de"
+      ],
+      "bed_count": 284,
+      "established_year": 2012,
+      "international_patient_desk": true,
+      "description": "High-end university hospital combining medical school professorial faculty with private luxury facilities.",
+      "logo_ref": "/assets/hospitals/siriraj-piyamaharajkarun-hospital-bangkok/logo.webp",
+      "images": [
+        "/assets/hospitals/siriraj-piyamaharajkarun-hospital-bangkok/exterior.webp",
+        "/assets/hospitals/siriraj-piyamaharajkarun-hospital-bangkok/suite.webp",
+        "/assets/hospitals/siriraj-piyamaharajkarun-hospital-bangkok/ot.webp"
+      ],
+      "virtual_tour_url": "https://virtualtour.medivoyage.org/siriraj-piyamaharajkarun-hospital-bangkok",
+      "website_url": "https://www.siriraj-piyamaharajkarun-hospital-bangkok.com",
+      "rating": 4.6,
+      "review_count": 720,
+      "doctor_ids": [],
+      "package_ids": [],
+      "is_verified": true,
+      "is_active": true,
+      "contact_email": "international@siriraj.com",
+      "contact_phone": "+1-800-MEDIVOYAGE"
+    },
+    {
+      "provider_id": "cf806512-368e-5fac-8768-3c6520d7345d",
+      "name": "Acibadem Maslak Hospital",
+      "slug": "acibadem-maslak-hospital-istanbul",
+      "provider_type": "hospital",
+      "country": "Turkey",
+      "city": "Istanbul",
+      "address": "Büyükdere Cad. No: 40 Maslak, Sariyer, Istanbul 34457",
+      "geo_lat": 41.1182,
+      "geo_lng": 29.0278,
+      "accreditations": [
+        "jci",
+        "iso_9001"
+      ],
+      "specialties": [
+        "Comprehensive Cancer Center",
+        "Robotic Surgery",
+        "Cardiology",
+        "IVF & Genetics"
+      ],
+      "departments": [
+        "Medical Oncology",
+        "Cardiovascular Surgery",
+        "Spine Center",
+        "Robotic Urology"
+      ],
+      "languages": [
+        "en",
+        "tr",
+        "ar",
+        "ru",
+        "fr"
+      ],
+      "bed_count": 364,
+      "established_year": 2009,
+      "international_patient_desk": true,
+      "description": "Largest hospital in the Acibadem Healthcare Group featuring MR-Linac and GammaKnife Icon.",
+      "logo_ref": "/assets/hospitals/acibadem-maslak-hospital-istanbul/logo.webp",
+      "images": [
+        "/assets/hospitals/acibadem-maslak-hospital-istanbul/exterior.webp",
+        "/assets/hospitals/acibadem-maslak-hospital-istanbul/suite.webp",
+        "/assets/hospitals/acibadem-maslak-hospital-istanbul/ot.webp"
+      ],
+      "virtual_tour_url": "https://virtualtour.medivoyage.org/acibadem-maslak-hospital-istanbul",
+      "website_url": "https://www.acibadem-maslak-hospital-istanbul.com",
+      "rating": 4.8,
+      "review_count": 1780,
+      "doctor_ids": [
+        "65cea121-3626-5320-b527-dc93171fd45c",
+        "de755528-3d30-51ba-a9fb-6dd1fdb0dfb0",
+        "e85bec09-6066-5d72-b8cd-7c3f8c1cfda0"
+      ],
+      "package_ids": [],
+      "is_verified": true,
+      "is_active": true,
+      "contact_email": "international@acibadem.com",
+      "contact_phone": "+1-800-MEDIVOYAGE"
+    },
+    {
+      "provider_id": "de7fc4a7-658b-5665-a854-292650390f29",
+      "name": "Memorial Şişli Hospital",
+      "slug": "memorial-sisli-hospital-istanbul",
+      "provider_type": "hospital",
+      "country": "Turkey",
+      "city": "Istanbul",
+      "address": "Piyalepaşa Bulvari, Şişli, Istanbul 34384",
+      "geo_lat": 41.0621,
+      "geo_lng": 28.9836,
+      "accreditations": [
+        "jci"
+      ],
+      "specialties": [
+        "Cardiovascular Surgery",
+        "Organ Transplantation",
+        "Hair Restoration",
+        "Dental Aesthetics"
+      ],
+      "departments": [
+        "Cardiology",
+        "Organ Transplant Center",
+        "Aesthetic Plastic Surgery"
+      ],
+      "languages": [
+        "en",
+        "tr",
+        "ar",
+        "ru",
+        "de"
+      ],
+      "bed_count": 250,
+      "established_year": 2000,
+      "international_patient_desk": true,
+      "description": "First hospital in Turkey to receive JCI accreditation; leading center for aesthetic and cardiac surgery.",
+      "logo_ref": "/assets/hospitals/memorial-sisli-hospital-istanbul/logo.webp",
+      "images": [
+        "/assets/hospitals/memorial-sisli-hospital-istanbul/exterior.webp",
+        "/assets/hospitals/memorial-sisli-hospital-istanbul/suite.webp",
+        "/assets/hospitals/memorial-sisli-hospital-istanbul/ot.webp"
+      ],
+      "virtual_tour_url": "https://virtualtour.medivoyage.org/memorial-sisli-hospital-istanbul",
+      "website_url": "https://www.memorial-sisli-hospital-istanbul.com",
+      "rating": 4.7,
+      "review_count": 1520,
+      "doctor_ids": [
+        "7c2b746e-0d55-588f-bf28-364f36893ae3",
+        "275ebfe0-800f-56c3-a6c2-76a0d7c553af"
+      ],
+      "package_ids": [],
+      "is_verified": true,
+      "is_active": true,
+      "contact_email": "international@memorial.com",
+      "contact_phone": "+1-800-MEDIVOYAGE"
+    },
+    {
+      "provider_id": "53c61313-17cc-50b3-b6f1-6a07a3bb1b42",
+      "name": "Anadolu Medical Center (in affiliation with Johns Hopkins)",
+      "slug": "anadolu-medical-center-kocaeli",
+      "provider_type": "hospital",
+      "country": "Turkey",
+      "city": "Kocaeli",
+      "address": "Cumhuriyet Mah. 2255 Sk. No: 3 Gebze, Kocaeli 41400",
+      "geo_lat": 40.8091,
+      "geo_lng": 29.3789,
+      "accreditations": [
+        "jci",
+        "iso_9001"
+      ],
+      "specialties": [
+        "Oncology Center of Excellence",
+        "CyberKnife",
+        "BMT",
+        "Neurosurgery"
+      ],
+      "departments": [
+        "Radiation Oncology",
+        "Medical Oncology",
+        "Bone Marrow Transplant Center"
+      ],
+      "languages": [
+        "en",
+        "tr",
+        "ru",
+        "ar",
+        "fr"
+      ],
+      "bed_count": 209,
+      "established_year": 2005,
+      "international_patient_desk": true,
+      "description": "Strategic affiliation with Johns Hopkins Medicine, delivering North American clinical protocols in Turkey.",
+      "logo_ref": "/assets/hospitals/anadolu-medical-center-kocaeli/logo.webp",
+      "images": [
+        "/assets/hospitals/anadolu-medical-center-kocaeli/exterior.webp",
+        "/assets/hospitals/anadolu-medical-center-kocaeli/suite.webp",
+        "/assets/hospitals/anadolu-medical-center-kocaeli/ot.webp"
+      ],
+      "virtual_tour_url": "https://virtualtour.medivoyage.org/anadolu-medical-center-kocaeli",
+      "website_url": "https://www.anadolu-medical-center-kocaeli.com",
+      "rating": 4.8,
+      "review_count": 1340,
+      "doctor_ids": [
+        "6c80c8f8-a652-540f-a676-ee0b3ca09dc4",
+        "daef5cfc-3b1d-59e2-bef2-2538ddac672f"
+      ],
+      "package_ids": [],
+      "is_verified": true,
+      "is_active": true,
+      "contact_email": "international@anadolu.com",
+      "contact_phone": "+1-800-MEDIVOYAGE"
+    },
+    {
+      "provider_id": "d1e278ba-2323-5dac-9c53-74e3b24f7ea4",
+      "name": "Medicana International Istanbul",
+      "slug": "medicana-international-istanbul",
+      "provider_type": "hospital",
+      "country": "Turkey",
+      "city": "Istanbul",
+      "address": "Büyükşehir Mah. Beylikdüzü Cad. No: 3 Beylikdüzü, Istanbul 34520",
+      "geo_lat": 41.0028,
+      "geo_lng": 28.6506,
+      "accreditations": [
+        "jci",
+        "iso_9001"
+      ],
+      "specialties": [
+        "Dental Surgery & Implants",
+        "Hair Transplantation",
+        "Cardiology",
+        "Orthopedics"
+      ],
+      "departments": [
+        "Dental Aesthetics Center",
+        "Cardiovascular Surgery",
+        "Plastic & Reconstructive Surgery"
+      ],
+      "languages": [
+        "en",
+        "tr",
+        "ar",
+        "ru",
+        "en"
+      ],
+      "bed_count": 215,
+      "established_year": 2008,
+      "international_patient_desk": true,
+      "description": "Pioneering center for dental and cosmetic medical travel with specialized international concierge.",
+      "logo_ref": "/assets/hospitals/medicana-international-istanbul/logo.webp",
+      "images": [
+        "/assets/hospitals/medicana-international-istanbul/exterior.webp",
+        "/assets/hospitals/medicana-international-istanbul/suite.webp",
+        "/assets/hospitals/medicana-international-istanbul/ot.webp"
+      ],
+      "virtual_tour_url": "https://virtualtour.medivoyage.org/medicana-international-istanbul",
+      "website_url": "https://www.medicana-international-istanbul.com",
+      "rating": 4.6,
+      "review_count": 980,
+      "doctor_ids": [
+        "26606d0e-85ed-5556-8d24-23ddfcb334ad",
+        "0e46c6a1-8329-5db1-9f65-5f332648c970"
+      ],
+      "package_ids": [],
+      "is_verified": true,
+      "is_active": true,
+      "contact_email": "international@medicana.com",
+      "contact_phone": "+1-800-MEDIVOYAGE"
+    },
+    {
+      "provider_id": "3a224197-8722-5879-b4bd-8e5b6b521ae4",
+      "name": "Mount Elizabeth Hospital, Orchard",
+      "slug": "mount-elizabeth-hospital-singapore",
+      "provider_type": "hospital",
+      "country": "Singapore",
+      "city": "Singapore",
+      "address": "3 Mount Elizabeth, Singapore 228510",
+      "geo_lat": 1.305,
+      "geo_lng": 103.8354,
+      "accreditations": [
+        "jci"
+      ],
+      "specialties": [
+        "Complex Cardiology",
+        "Neurosurgery",
+        "Precision Oncology",
+        "In-Vitro Fertilization"
+      ],
+      "departments": [
+        "Cardiology",
+        "Neurosciences Institute",
+        "Cancer Center"
+      ],
+      "languages": [
+        "en",
+        "zh",
+        "ms",
+        "ta",
+        "id"
+      ],
+      "bed_count": 345,
+      "established_year": 1979,
+      "international_patient_desk": true,
+      "description": "Premier private hospital in Southeast Asia renowned for treating royalties, dignitaries, and complex medical cases.",
+      "logo_ref": "/assets/hospitals/mount-elizabeth-hospital-singapore/logo.webp",
+      "images": [
+        "/assets/hospitals/mount-elizabeth-hospital-singapore/exterior.webp",
+        "/assets/hospitals/mount-elizabeth-hospital-singapore/suite.webp",
+        "/assets/hospitals/mount-elizabeth-hospital-singapore/ot.webp"
+      ],
+      "virtual_tour_url": "https://virtualtour.medivoyage.org/mount-elizabeth-hospital-singapore",
+      "website_url": "https://www.mount-elizabeth-hospital-singapore.com",
+      "rating": 4.9,
+      "review_count": 1920,
+      "doctor_ids": [
+        "362987ad-5b35-502e-94bd-56cbde310a07",
+        "ee6e61de-b43b-547a-a30c-58f2bef3cb57",
+        "5ce7db51-dd11-5bfb-b99f-84c9b0cbc8b8"
+      ],
+      "package_ids": [],
+      "is_verified": true,
+      "is_active": true,
+      "contact_email": "international@mount.com",
+      "contact_phone": "+1-800-MEDIVOYAGE"
+    },
+    {
+      "provider_id": "3124e389-9ad4-53c8-9c67-4a5ee3cfa24b",
+      "name": "Gleneagles Hospital, Singapore",
+      "slug": "gleneagles-hospital-singapore",
+      "provider_type": "hospital",
+      "country": "Singapore",
+      "city": "Singapore",
+      "address": "6A Napier Road, Singapore 258500",
+      "geo_lat": 1.3073,
+      "geo_lng": 103.8197,
+      "accreditations": [
+        "jci"
+      ],
+      "specialties": [
+        "Living Donor Liver Transplant",
+        "Gastroenterology",
+        "Sports Orthopedics",
+        "Cardiology"
+      ],
+      "departments": [
+        "Liver Transplant Center",
+        "Orthopedic Surgery",
+        "Cardiovascular Medicine"
+      ],
+      "languages": [
+        "en",
+        "zh",
+        "ms",
+        "id"
+      ],
+      "bed_count": 257,
+      "established_year": 1957,
+      "international_patient_desk": true,
+      "description": "Pioneering organ transplant center situated adjacent to Singapore Botanic Gardens.",
+      "logo_ref": "/assets/hospitals/gleneagles-hospital-singapore/logo.webp",
+      "images": [
+        "/assets/hospitals/gleneagles-hospital-singapore/exterior.webp",
+        "/assets/hospitals/gleneagles-hospital-singapore/suite.webp",
+        "/assets/hospitals/gleneagles-hospital-singapore/ot.webp"
+      ],
+      "virtual_tour_url": "https://virtualtour.medivoyage.org/gleneagles-hospital-singapore",
+      "website_url": "https://www.gleneagles-hospital-singapore.com",
+      "rating": 4.8,
+      "review_count": 1430,
+      "doctor_ids": [
+        "d313b4a3-ff80-5957-bf67-adf281032916",
+        "6f22697b-49f7-5492-a876-837d469c870e"
+      ],
+      "package_ids": [],
+      "is_verified": true,
+      "is_active": true,
+      "contact_email": "international@gleneagles.com",
+      "contact_phone": "+1-800-MEDIVOYAGE"
+    },
+    {
+      "provider_id": "d1092756-36e2-5479-b4d8-2a41ac31cbf0",
+      "name": "Charité - Universitätsmedizin Berlin",
+      "slug": "charite-universitatsmedizin-berlin",
+      "provider_type": "hospital",
+      "country": "Germany",
+      "city": "Berlin",
+      "address": "Charitéplatz 1, 10117 Berlin",
+      "geo_lat": 52.5262,
+      "geo_lng": 13.3777,
+      "accreditations": [
+        "jci",
+        "iso_9001"
+      ],
+      "specialties": [
+        "Neurosurgery",
+        "Complex Oncology",
+        "Immunotherapy",
+        "Cardiovascular Medicine"
+      ],
+      "departments": [
+        "Department of Neurosurgery",
+        "Comprehensive Cancer Center",
+        "Cardiology"
+      ],
+      "languages": [
+        "de",
+        "en",
+        "ru",
+        "ar"
+      ],
+      "bed_count": 3001,
+      "established_year": 1710,
+      "international_patient_desk": true,
+      "description": "One of the largest university hospitals in Europe; more than half of all German Nobel Prize winners in medicine studied here.",
+      "logo_ref": "/assets/hospitals/charite-universitatsmedizin-berlin/logo.webp",
+      "images": [
+        "/assets/hospitals/charite-universitatsmedizin-berlin/exterior.webp",
+        "/assets/hospitals/charite-universitatsmedizin-berlin/suite.webp",
+        "/assets/hospitals/charite-universitatsmedizin-berlin/ot.webp"
+      ],
+      "virtual_tour_url": "https://virtualtour.medivoyage.org/charite-universitatsmedizin-berlin",
+      "website_url": "https://www.charite-universitatsmedizin-berlin.com",
+      "rating": 4.9,
+      "review_count": 2600,
+      "doctor_ids": [
+        "6b98eec9-c3aa-59ef-bc25-ce584ff8eb4e",
+        "c2943541-86cf-5f99-8e5b-7587111d267f",
+        "cfc59250-f44b-517f-b072-52f2cf587975",
+        "5357cabc-03bf-5c78-a091-b12586dc5e89"
+      ],
+      "package_ids": [],
+      "is_verified": true,
+      "is_active": true,
+      "contact_email": "international@charite.com",
+      "contact_phone": "+1-800-MEDIVOYAGE"
+    },
+    {
+      "provider_id": "6951f2a3-fb69-51ca-b24d-40ae7f66accc",
+      "name": "Heidelberg University Hospital",
+      "slug": "heidelberg-university-hospital",
+      "provider_type": "hospital",
+      "country": "Germany",
+      "city": "Heidelberg",
+      "address": "Im Neuenheimer Feld 672, 69120 Heidelberg",
+      "geo_lat": 49.4178,
+      "geo_lng": 8.6698,
+      "accreditations": [
+        "jci",
+        "iso_9001"
+      ],
+      "specialties": [
+        "National Center for Tumor Diseases (NCT)",
+        "Particle Therapy Center",
+        "Spine Surgery",
+        "Pediatric Heart"
+      ],
+      "departments": [
+        "NCT Oncology",
+        "Heidelberg Ion-Beam Therapy Center (HIT)",
+        "Orthopedic Clinic"
+      ],
+      "languages": [
+        "de",
+        "en",
+        "ru",
+        "ar"
+      ],
+      "bed_count": 1988,
+      "established_year": 1388,
+      "international_patient_desk": true,
+      "description": "Pioneering world center for heavy ion cancer radiation therapy and precision molecular oncology.",
+      "logo_ref": "/assets/hospitals/heidelberg-university-hospital/logo.webp",
+      "images": [
+        "/assets/hospitals/heidelberg-university-hospital/exterior.webp",
+        "/assets/hospitals/heidelberg-university-hospital/suite.webp",
+        "/assets/hospitals/heidelberg-university-hospital/ot.webp"
+      ],
+      "virtual_tour_url": "https://virtualtour.medivoyage.org/heidelberg-university-hospital",
+      "website_url": "https://www.heidelberg-university-hospital.com",
+      "rating": 4.9,
+      "review_count": 2180,
+      "doctor_ids": [
+        "3a3cff38-0e0a-5706-95f2-84168844614e"
+      ],
+      "package_ids": [],
+      "is_verified": true,
+      "is_active": true,
+      "contact_email": "international@heidelberg.com",
+      "contact_phone": "+1-800-MEDIVOYAGE"
+    },
+    {
+      "provider_id": "fc0635e7-e3e6-5594-a16d-d2d7f24ebf73",
+      "name": "Asklepios Klinik Barmbek, Hamburg",
+      "slug": "asklepios-klinik-barmbek-hamburg",
+      "provider_type": "hospital",
+      "country": "Germany",
+      "city": "Hamburg",
+      "address": "Rübenkamp 220, 22291 Hamburg",
+      "geo_lat": 53.6022,
+      "geo_lng": 10.0384,
+      "accreditations": [
+        "jci",
+        "iso_9001"
+      ],
+      "specialties": [
+        "Visceral & Thoracic Surgery",
+        "Nephrology",
+        "Interventional Radiology",
+        "Spine Surgery"
+      ],
+      "departments": [
+        "Surgery Department",
+        "Center for Internal Medicine",
+        "Center for Oncology"
+      ],
+      "languages": [
+        "de",
+        "en",
+        "ru",
+        "tr"
+      ],
+      "bed_count": 676,
+      "established_year": 1913,
+      "international_patient_desk": true,
+      "description": "Ranked among the top hospitals worldwide for medical tourists by Medical Travel Quality Alliance (MTQUA).",
+      "logo_ref": "/assets/hospitals/asklepios-klinik-barmbek-hamburg/logo.webp",
+      "images": [
+        "/assets/hospitals/asklepios-klinik-barmbek-hamburg/exterior.webp",
+        "/assets/hospitals/asklepios-klinik-barmbek-hamburg/suite.webp",
+        "/assets/hospitals/asklepios-klinik-barmbek-hamburg/ot.webp"
+      ],
+      "virtual_tour_url": "https://virtualtour.medivoyage.org/asklepios-klinik-barmbek-hamburg",
+      "website_url": "https://www.asklepios-klinik-barmbek-hamburg.com",
+      "rating": 4.7,
+      "review_count": 1150,
+      "doctor_ids": [],
+      "package_ids": [],
+      "is_verified": true,
+      "is_active": true,
+      "contact_email": "international@asklepios.com",
+      "contact_phone": "+1-800-MEDIVOYAGE"
+    }
+  ],
+  "doctors": [
+    {
+      "doctor_id": "fa28cdaf-5a00-54d1-b782-6602705d76d8",
+      "full_name": "Dr. Naresh Trehan",
+      "degrees": [
+        "MBBS",
+        "MS (Surgery)",
+        "Diplomate American Board of Thoracic Surgery"
+      ],
+      "department": "Cardiology",
+      "sub_speciality": "Cardiovascular & Cardiothoracic Surgery",
+      "clinical_interests": [
+        "Cardiovascular & Cardiothoracic Surgery",
+        "Cardiology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 42,
+      "languages": [
+        "en",
+        "hi",
+        "pa"
+      ],
+      "seniority_tier": "chairman",
+      "rating": 4.9,
+      "review_count": 1420,
+      "consultation_fee_inr": 3500.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 100",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_01.webp",
+      "hospital_affiliation": "Medanta - The Medicity",
+      "hospital_provider_id": "317c38ed-1602-5aeb-9c3e-1bf037a3771d"
+    },
+    {
+      "doctor_id": "0a9f34c9-433b-5a4a-8771-128092095304",
+      "full_name": "Dr. Devi Prasad Shetty",
+      "degrees": [
+        "MBBS",
+        "MS",
+        "FRCS (England)"
+      ],
+      "department": "Cardiology",
+      "sub_speciality": "Pediatric & Adult Cardiac Surgery",
+      "clinical_interests": [
+        "Pediatric & Adult Cardiac Surgery",
+        "Cardiology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 38,
+      "languages": [
+        "en",
+        "kn",
+        "hi",
+        "bn"
+      ],
+      "seniority_tier": "chairman",
+      "rating": 4.9,
+      "review_count": 1680,
+      "consultation_fee_inr": 2500.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 100",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_01.webp",
+      "hospital_affiliation": "Narayana Institute of Cardiac Sciences",
+      "hospital_provider_id": "aa989a0e-f653-5f93-a948-9bf7d8674280"
+    },
+    {
+      "doctor_id": "11d768dd-ed4b-57a6-8190-facf86e88bd3",
+      "full_name": "Dr. Ashok Seth",
+      "degrees": [
+        "MBBS",
+        "MD",
+        "FRCP (London)",
+        "FACC"
+      ],
+      "department": "Cardiology",
+      "sub_speciality": "Interventional Cardiology & TAVI",
+      "clinical_interests": [
+        "Interventional Cardiology & TAVI",
+        "Cardiology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 35,
+      "languages": [
+        "en",
+        "hi",
+        "ur"
+      ],
+      "seniority_tier": "chairman",
+      "rating": 4.9,
+      "review_count": 1150,
+      "consultation_fee_inr": 3000.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 101",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_02.webp",
+      "hospital_affiliation": "Max Super Speciality Hospital, Saket",
+      "hospital_provider_id": "90f43ade-1329-5030-a103-3f37f6ce8adc"
+    },
+    {
+      "doctor_id": "1969d29d-2bec-5505-a225-f1db5eee52a1",
+      "full_name": "Dr. Sengottuvelu G.",
+      "degrees": [
+        "MBBS",
+        "MD",
+        "DM (Cardiology)",
+        "FSCAI"
+      ],
+      "department": "Cardiology",
+      "sub_speciality": "Structural Heart & Coronary Angioplasty",
+      "clinical_interests": [
+        "Structural Heart & Coronary Angioplasty",
+        "Cardiology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 24,
+      "languages": [
+        "en",
+        "ta",
+        "hi"
+      ],
+      "seniority_tier": "senior_consultant",
+      "rating": 4.8,
+      "review_count": 640,
+      "consultation_fee_inr": 2000.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 102",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_03.webp",
+      "hospital_affiliation": "Apollo Hospitals, Greams Road",
+      "hospital_provider_id": "91ea4398-0a45-5c49-9106-fc2f82fe54b9"
+    },
+    {
+      "doctor_id": "8cae3b64-383a-5756-a331-247ddb708670",
+      "full_name": "Dr. Kittichai Luengtaviboon",
+      "degrees": [
+        "MD",
+        "Diplomate Thai Board of Thoracic Surgery",
+        "Fellowship Texas Heart"
+      ],
+      "department": "Cardiology",
+      "sub_speciality": "Minimally Invasive CABG",
+      "clinical_interests": [
+        "Minimally Invasive CABG",
+        "Cardiology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 30,
+      "languages": [
+        "en",
+        "th"
+      ],
+      "seniority_tier": "director",
+      "rating": 4.8,
+      "review_count": 520,
+      "consultation_fee_inr": 4500.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 103",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_04.webp",
+      "hospital_affiliation": "Bumrungrad International Hospital",
+      "hospital_provider_id": "2abffe14-c196-5142-9bfd-96cce0719ac2"
+    },
+    {
+      "doctor_id": "98c1c911-81da-582c-bbfe-3fa8769a9f47",
+      "full_name": "Dr. Pranya Sakiyalak",
+      "degrees": [
+        "MD",
+        "FRCS (Thailand)",
+        "Fellowship Cleveland Clinic"
+      ],
+      "department": "Cardiology",
+      "sub_speciality": "Heart Valve Repair & Aortic Surgery",
+      "clinical_interests": [
+        "Heart Valve Repair & Aortic Surgery",
+        "Cardiology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 22,
+      "languages": [
+        "en",
+        "th"
+      ],
+      "seniority_tier": "senior_consultant",
+      "rating": 4.7,
+      "review_count": 390,
+      "consultation_fee_inr": 4000.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 104",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_05.webp",
+      "hospital_affiliation": "Bangkok Hospital (BDMS)",
+      "hospital_provider_id": "22526c9a-f38e-54b0-bdba-a0a721cf2bcb"
+    },
+    {
+      "doctor_id": "65cea121-3626-5320-b527-dc93171fd45c",
+      "full_name": "Prof. Dr. Tayyar Sarioglu",
+      "degrees": [
+        "MD",
+        "Turkish Board of Cardiovascular Surgery"
+      ],
+      "department": "Cardiology",
+      "sub_speciality": "Pediatric Heart Surgery & Congenital Anomalies",
+      "clinical_interests": [
+        "Pediatric Heart Surgery & Congenital Anomalies",
+        "Cardiology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 36,
+      "languages": [
+        "en",
+        "tr"
+      ],
+      "seniority_tier": "hod",
+      "rating": 4.9,
+      "review_count": 610,
+      "consultation_fee_inr": 3800.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 105",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_06.webp",
+      "hospital_affiliation": "Acibadem Maslak Hospital",
+      "hospital_provider_id": "cf806512-368e-5fac-8768-3c6520d7345d"
+    },
+    {
+      "doctor_id": "7c2b746e-0d55-588f-bf28-364f36893ae3",
+      "full_name": "Prof. Dr. Ertan Ökmen",
+      "degrees": [
+        "MD",
+        "Turkish Board of Cardiology"
+      ],
+      "department": "Cardiology",
+      "sub_speciality": "Interventional Electrophysiology & Ablation",
+      "clinical_interests": [
+        "Interventional Electrophysiology & Ablation",
+        "Cardiology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 25,
+      "languages": [
+        "en",
+        "tr"
+      ],
+      "seniority_tier": "senior_consultant",
+      "rating": 4.7,
+      "review_count": 440,
+      "consultation_fee_inr": 3200.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 106",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_07.webp",
+      "hospital_affiliation": "Memorial Şişli Hospital",
+      "hospital_provider_id": "de7fc4a7-658b-5665-a854-292650390f29"
+    },
+    {
+      "doctor_id": "362987ad-5b35-502e-94bd-56cbde310a07",
+      "full_name": "Dr. Leslie Lam",
+      "degrees": [
+        "MBBS",
+        "FRCP (Edinburgh)",
+        "FACC"
+      ],
+      "department": "Cardiology",
+      "sub_speciality": "Complex Interventional Cardiology",
+      "clinical_interests": [
+        "Complex Interventional Cardiology",
+        "Cardiology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 34,
+      "languages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "seniority_tier": "senior_consultant",
+      "rating": 4.9,
+      "review_count": 780,
+      "consultation_fee_inr": 6500.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 107",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_08.webp",
+      "hospital_affiliation": "Mount Elizabeth Hospital, Orchard",
+      "hospital_provider_id": "3a224197-8722-5879-b4bd-8e5b6b521ae4"
+    },
+    {
+      "doctor_id": "6b98eec9-c3aa-59ef-bc25-ce584ff8eb4e",
+      "full_name": "Prof. Dr. Volkmar Falk",
+      "degrees": [
+        "MD",
+        "German Board of Cardiothoracic Surgery"
+      ],
+      "department": "Cardiology",
+      "sub_speciality": "Robotic Cardiac Surgery & Heart Transplants",
+      "clinical_interests": [
+        "Robotic Cardiac Surgery & Heart Transplants",
+        "Cardiology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 28,
+      "languages": [
+        "de",
+        "en"
+      ],
+      "seniority_tier": "director",
+      "rating": 4.9,
+      "review_count": 830,
+      "consultation_fee_inr": 7500.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 108",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_09.webp",
+      "hospital_affiliation": "Charité - Universitätsmedizin Berlin",
+      "hospital_provider_id": "d1092756-36e2-5479-b4d8-2a41ac31cbf0"
+    },
+    {
+      "doctor_id": "a608fdeb-f5a0-5266-8481-5b6b768c2770",
+      "full_name": "Dr. S. K. S. Marya",
+      "degrees": [
+        "MBBS",
+        "MS (Orthopedics)",
+        "MCh (Liverpool)",
+        "FRCS"
+      ],
+      "department": "Orthopedics",
+      "sub_speciality": "Robotic Joint Replacement & Revision TKR",
+      "clinical_interests": [
+        "Robotic Joint Replacement & Revision TKR",
+        "Orthopedics Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 38,
+      "languages": [
+        "en",
+        "hi"
+      ],
+      "seniority_tier": "chairman",
+      "rating": 4.9,
+      "review_count": 1340,
+      "consultation_fee_inr": 3000.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 109",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_10.webp",
+      "hospital_affiliation": "Fortis Memorial Research Institute (FMRI)",
+      "hospital_provider_id": "788cc62b-a3ec-5552-b657-deacdfc315d9"
+    },
+    {
+      "doctor_id": "3bb57c03-5302-5abe-8181-4931b8a65ca3",
+      "full_name": "Dr. Ashok Rajgopal",
+      "degrees": [
+        "MBBS",
+        "MS",
+        "MCh (Ortho)",
+        "FRCS"
+      ],
+      "department": "Orthopedics",
+      "sub_speciality": "Minimally Invasive Knee Replacement",
+      "clinical_interests": [
+        "Minimally Invasive Knee Replacement",
+        "Orthopedics Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 40,
+      "languages": [
+        "en",
+        "hi"
+      ],
+      "seniority_tier": "chairman",
+      "rating": 4.9,
+      "review_count": 1590,
+      "consultation_fee_inr": 3500.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 110",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_11.webp",
+      "hospital_affiliation": "Medanta - The Medicity",
+      "hospital_provider_id": "317c38ed-1602-5aeb-9c3e-1bf037a3771d"
+    },
+    {
+      "doctor_id": "0bdf7f5b-13fc-5743-bb98-152024023ac7",
+      "full_name": "Dr. H. N. Ravikumar",
+      "degrees": [
+        "MBBS",
+        "MS (Ortho)",
+        "Fellowship Adult Reconstruction (USA)"
+      ],
+      "department": "Orthopedics",
+      "sub_speciality": "Complex Hip Arthroplasty",
+      "clinical_interests": [
+        "Complex Hip Arthroplasty",
+        "Orthopedics Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 22,
+      "languages": [
+        "en",
+        "kn",
+        "hi"
+      ],
+      "seniority_tier": "senior_consultant",
+      "rating": 4.7,
+      "review_count": 490,
+      "consultation_fee_inr": 2000.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 111",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_12.webp",
+      "hospital_affiliation": "Manipal Hospital, Old Airport Road",
+      "hospital_provider_id": "3f4ab12d-1edf-574a-be56-40d22ee210c1"
+    },
+    {
+      "doctor_id": "68a56100-9469-5821-8f03-81686059934e",
+      "full_name": "Dr. Pradeep Sharma",
+      "degrees": [
+        "MBBS",
+        "MS (Ortho)",
+        "AO Spine Fellow"
+      ],
+      "department": "Orthopedics",
+      "sub_speciality": "Endoscopic Spine Surgery & Deformity Correction",
+      "clinical_interests": [
+        "Endoscopic Spine Surgery & Deformity Correction",
+        "Orthopedics Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 26,
+      "languages": [
+        "en",
+        "hi"
+      ],
+      "seniority_tier": "senior_consultant",
+      "rating": 4.8,
+      "review_count": 620,
+      "consultation_fee_inr": 2200.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 112",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_13.webp",
+      "hospital_affiliation": "Max Super Speciality Hospital, Saket",
+      "hospital_provider_id": "90f43ade-1329-5030-a103-3f37f6ce8adc"
+    },
+    {
+      "doctor_id": "64cfbb63-f8d4-5381-a8b5-467b01981252",
+      "full_name": "Dr. Banchong Mahaisavariya",
+      "degrees": [
+        "MD",
+        "Thai Board of Orthopedic Surgery",
+        "AO Fellow"
+      ],
+      "department": "Orthopedics",
+      "sub_speciality": "Biomechanics & Pelvic Trauma",
+      "clinical_interests": [
+        "Biomechanics & Pelvic Trauma",
+        "Orthopedics Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 33,
+      "languages": [
+        "en",
+        "th"
+      ],
+      "seniority_tier": "director",
+      "rating": 4.8,
+      "review_count": 480,
+      "consultation_fee_inr": 4200.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 113",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_14.webp",
+      "hospital_affiliation": "Bumrungrad International Hospital",
+      "hospital_provider_id": "2abffe14-c196-5142-9bfd-96cce0719ac2"
+    },
+    {
+      "doctor_id": "e336284e-96e5-5501-9e35-97a49e4115ea",
+      "full_name": "Dr. Wichien Jiratanasopon",
+      "degrees": [
+        "MD",
+        "Thai Board of Orthopedics",
+        "Fellowship Spine Surgery"
+      ],
+      "department": "Orthopedics",
+      "sub_speciality": "Minimally Invasive Spine Decompression",
+      "clinical_interests": [
+        "Minimally Invasive Spine Decompression",
+        "Orthopedics Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 21,
+      "languages": [
+        "en",
+        "th"
+      ],
+      "seniority_tier": "senior_consultant",
+      "rating": 4.7,
+      "review_count": 360,
+      "consultation_fee_inr": 3800.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 114",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_15.webp",
+      "hospital_affiliation": "Bangkok Hospital (BDMS)",
+      "hospital_provider_id": "22526c9a-f38e-54b0-bdba-a0a721cf2bcb"
+    },
+    {
+      "doctor_id": "6c80c8f8-a652-540f-a676-ee0b3ca09dc4",
+      "full_name": "Prof. Dr. Azmi Hamzaoğlu",
+      "degrees": [
+        "MD",
+        "Turkish Board of Orthopedics & Traumatology"
+      ],
+      "department": "Orthopedics",
+      "sub_speciality": "Scoliosis & Complex Spine Surgery",
+      "clinical_interests": [
+        "Scoliosis & Complex Spine Surgery",
+        "Orthopedics Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 39,
+      "languages": [
+        "en",
+        "tr"
+      ],
+      "seniority_tier": "chairman",
+      "rating": 4.9,
+      "review_count": 1120,
+      "consultation_fee_inr": 5000.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 115",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_16.webp",
+      "hospital_affiliation": "Anadolu Medical Center (in affiliation with Johns Hopkins)",
+      "hospital_provider_id": "53c61313-17cc-50b3-b6f1-6a07a3bb1b42"
+    },
+    {
+      "doctor_id": "26606d0e-85ed-5556-8d24-23ddfcb334ad",
+      "full_name": "Prof. Dr. Uğur Günel",
+      "degrees": [
+        "MD",
+        "Turkish Board of Orthopedics"
+      ],
+      "department": "Orthopedics",
+      "sub_speciality": "Total Knee & Hip Replacement",
+      "clinical_interests": [
+        "Total Knee & Hip Replacement",
+        "Orthopedics Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 24,
+      "languages": [
+        "en",
+        "tr"
+      ],
+      "seniority_tier": "senior_consultant",
+      "rating": 4.7,
+      "review_count": 410,
+      "consultation_fee_inr": 3400.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 116",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_17.webp",
+      "hospital_affiliation": "Medicana International Istanbul",
+      "hospital_provider_id": "d1e278ba-2323-5dac-9c53-74e3b24f7ea4"
+    },
+    {
+      "doctor_id": "ee6e61de-b43b-547a-a30c-58f2bef3cb57",
+      "full_name": "Dr. Kevin Lee",
+      "degrees": [
+        "MBBS",
+        "FRCS (Ortho Edinburgh)",
+        "FAMS"
+      ],
+      "department": "Orthopedics",
+      "sub_speciality": "Cartilage Repair & Robotic Knee Surgery",
+      "clinical_interests": [
+        "Cartilage Repair & Robotic Knee Surgery",
+        "Orthopedics Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 23,
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "seniority_tier": "senior_consultant",
+      "rating": 4.8,
+      "review_count": 670,
+      "consultation_fee_inr": 6800.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 117",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_18.webp",
+      "hospital_affiliation": "Mount Elizabeth Hospital, Orchard",
+      "hospital_provider_id": "3a224197-8722-5879-b4bd-8e5b6b521ae4"
+    },
+    {
+      "doctor_id": "c2943541-86cf-5f99-8e5b-7587111d267f",
+      "full_name": "Prof. Dr. Carsten Perka",
+      "degrees": [
+        "MD",
+        "German Board of Orthopedic Surgery"
+      ],
+      "department": "Orthopedics",
+      "sub_speciality": "Complex Arthroplasty & Musculoskeletal Biomechanics",
+      "clinical_interests": [
+        "Complex Arthroplasty & Musculoskeletal Biomechanics",
+        "Orthopedics Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 31,
+      "languages": [
+        "de",
+        "en"
+      ],
+      "seniority_tier": "director",
+      "rating": 4.9,
+      "review_count": 890,
+      "consultation_fee_inr": 7200.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 118",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_19.webp",
+      "hospital_affiliation": "Charité - Universitätsmedizin Berlin",
+      "hospital_provider_id": "d1092756-36e2-5479-b4d8-2a41ac31cbf0"
+    },
+    {
+      "doctor_id": "a1b32d90-64e5-542f-b900-7e82de58c7b8",
+      "full_name": "Dr. Vinod Raina",
+      "degrees": [
+        "MBBS",
+        "MD",
+        "FRCP (London)",
+        "DNB (Med Oncology)"
+      ],
+      "department": "Oncology",
+      "sub_speciality": "Medical Oncology & Bone Marrow Transplant",
+      "clinical_interests": [
+        "Medical Oncology & Bone Marrow Transplant",
+        "Oncology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 36,
+      "languages": [
+        "en",
+        "hi",
+        "ks"
+      ],
+      "seniority_tier": "chairman",
+      "rating": 4.9,
+      "review_count": 980,
+      "consultation_fee_inr": 3000.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 119",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_20.webp",
+      "hospital_affiliation": "Fortis Memorial Research Institute (FMRI)",
+      "hospital_provider_id": "788cc62b-a3ec-5552-b657-deacdfc315d9"
+    },
+    {
+      "doctor_id": "ba7a4a77-644d-588f-82f9-df884185e67d",
+      "full_name": "Dr. Harit Chaturvedi",
+      "degrees": [
+        "MBBS",
+        "MS",
+        "MCh (Surgical Oncology)"
+      ],
+      "department": "Oncology",
+      "sub_speciality": "Robotic Uro-Oncology & Thoracic Cancer Surgery",
+      "clinical_interests": [
+        "Robotic Uro-Oncology & Thoracic Cancer Surgery",
+        "Oncology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 30,
+      "languages": [
+        "en",
+        "hi"
+      ],
+      "seniority_tier": "chairman",
+      "rating": 4.8,
+      "review_count": 870,
+      "consultation_fee_inr": 3200.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 120",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_21.webp",
+      "hospital_affiliation": "Max Super Speciality Hospital, Saket",
+      "hospital_provider_id": "90f43ade-1329-5030-a103-3f37f6ce8adc"
+    },
+    {
+      "doctor_id": "c3ffcbaa-a560-5649-b6fc-f816dfc1424a",
+      "full_name": "Dr. Suresh Advani",
+      "degrees": [
+        "MBBS",
+        "MD",
+        "FICP",
+        "FNAMS"
+      ],
+      "department": "Oncology",
+      "sub_speciality": "Pioneering Bone Marrow Transplant & Hematology",
+      "clinical_interests": [
+        "Pioneering Bone Marrow Transplant & Hematology",
+        "Oncology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 45,
+      "languages": [
+        "en",
+        "hi",
+        "gu"
+      ],
+      "seniority_tier": "chairman",
+      "rating": 4.9,
+      "review_count": 1850,
+      "consultation_fee_inr": 4000.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 121",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_22.webp",
+      "hospital_affiliation": "Apollo Hospitals, Greams Road",
+      "hospital_provider_id": "91ea4398-0a45-5c49-9106-fc2f82fe54b9"
+    },
+    {
+      "doctor_id": "3930862a-4198-5259-862b-8f81c684ba33",
+      "full_name": "Dr. Shailesh Shrikhande",
+      "degrees": [
+        "MBBS",
+        "MS",
+        "MD (Heidelberg)",
+        "FRCS"
+      ],
+      "department": "Oncology",
+      "sub_speciality": "Gastrointestinal & Pancreatic Cancer Surgery",
+      "clinical_interests": [
+        "Gastrointestinal & Pancreatic Cancer Surgery",
+        "Oncology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 27,
+      "languages": [
+        "en",
+        "hi",
+        "mr",
+        "de"
+      ],
+      "seniority_tier": "director",
+      "rating": 4.9,
+      "review_count": 760,
+      "consultation_fee_inr": 3500.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 122",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_23.webp",
+      "hospital_affiliation": "Manipal Hospital, Old Airport Road",
+      "hospital_provider_id": "3f4ab12d-1edf-574a-be56-40d22ee210c1"
+    },
+    {
+      "doctor_id": "e9305bd9-a21e-50fd-8be7-f735e58dedec",
+      "full_name": "Dr. Thitiya Sirisinha",
+      "degrees": [
+        "MD",
+        "Diplomate American Board of Medical Oncology"
+      ],
+      "department": "Oncology",
+      "sub_speciality": "Targeted Therapy & Precision Genomics",
+      "clinical_interests": [
+        "Targeted Therapy & Precision Genomics",
+        "Oncology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 24,
+      "languages": [
+        "en",
+        "th"
+      ],
+      "seniority_tier": "director",
+      "rating": 4.8,
+      "review_count": 510,
+      "consultation_fee_inr": 4500.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 123",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_24.webp",
+      "hospital_affiliation": "Bumrungrad International Hospital",
+      "hospital_provider_id": "2abffe14-c196-5142-9bfd-96cce0719ac2"
+    },
+    {
+      "doctor_id": "d91d2085-4edf-512d-b7b1-ce55e17f5fc5",
+      "full_name": "Dr. Surat Wannasompong",
+      "degrees": [
+        "MD",
+        "Thai Board of Radiation Oncology"
+      ],
+      "department": "Oncology",
+      "sub_speciality": "CyberKnife & Stereotactic Radiosurgery",
+      "clinical_interests": [
+        "CyberKnife & Stereotactic Radiosurgery",
+        "Oncology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 19,
+      "languages": [
+        "en",
+        "th"
+      ],
+      "seniority_tier": "consultant",
+      "rating": 4.7,
+      "review_count": 340,
+      "consultation_fee_inr": 3900.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 124",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_25.webp",
+      "hospital_affiliation": "Bangkok Hospital (BDMS)",
+      "hospital_provider_id": "22526c9a-f38e-54b0-bdba-a0a721cf2bcb"
+    },
+    {
+      "doctor_id": "de755528-3d30-51ba-a9fb-6dd1fdb0dfb0",
+      "full_name": "Prof. Dr. Nil Molinas Mandel",
+      "degrees": [
+        "MD",
+        "Turkish Board of Medical Oncology"
+      ],
+      "department": "Oncology",
+      "sub_speciality": "Breast Cancer & Gynecologic Oncology",
+      "clinical_interests": [
+        "Breast Cancer & Gynecologic Oncology",
+        "Oncology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 34,
+      "languages": [
+        "en",
+        "tr",
+        "fr"
+      ],
+      "seniority_tier": "director",
+      "rating": 4.8,
+      "review_count": 790,
+      "consultation_fee_inr": 4200.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 125",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_26.webp",
+      "hospital_affiliation": "Acibadem Maslak Hospital",
+      "hospital_provider_id": "cf806512-368e-5fac-8768-3c6520d7345d"
+    },
+    {
+      "doctor_id": "daef5cfc-3b1d-59e2-bef2-2538ddac672f",
+      "full_name": "Prof. Dr. Zafer Gülbaş",
+      "degrees": [
+        "MD",
+        "Turkish Board of Hematology"
+      ],
+      "department": "Oncology",
+      "sub_speciality": "Stem Cell Transplantation & Leukemia",
+      "clinical_interests": [
+        "Stem Cell Transplantation & Leukemia",
+        "Oncology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 31,
+      "languages": [
+        "en",
+        "tr"
+      ],
+      "seniority_tier": "director",
+      "rating": 4.9,
+      "review_count": 860,
+      "consultation_fee_inr": 4600.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 126",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_27.webp",
+      "hospital_affiliation": "Anadolu Medical Center (in affiliation with Johns Hopkins)",
+      "hospital_provider_id": "53c61313-17cc-50b3-b6f1-6a07a3bb1b42"
+    },
+    {
+      "doctor_id": "d313b4a3-ff80-5957-bf67-adf281032916",
+      "full_name": "Dr. Ang Peng Tiam",
+      "degrees": [
+        "MBBS",
+        "M.Med",
+        "FRCP (Glasgow)",
+        "FAMS"
+      ],
+      "department": "Oncology",
+      "sub_speciality": "Integrative Medical Oncology & Targeted Therapy",
+      "clinical_interests": [
+        "Integrative Medical Oncology & Targeted Therapy",
+        "Oncology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 36,
+      "languages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "seniority_tier": "director",
+      "rating": 4.9,
+      "review_count": 1100,
+      "consultation_fee_inr": 7200.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 127",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_28.webp",
+      "hospital_affiliation": "Gleneagles Hospital, Singapore",
+      "hospital_provider_id": "3124e389-9ad4-53c8-9c67-4a5ee3cfa24b"
+    },
+    {
+      "doctor_id": "3a3cff38-0e0a-5706-95f2-84168844614e",
+      "full_name": "Prof. Dr. Peter Dreger",
+      "degrees": [
+        "MD",
+        "German Board of Hematology & Oncology"
+      ],
+      "department": "Oncology",
+      "sub_speciality": "Allogeneic BMT & CAR-T Cellular Immunotherapy",
+      "clinical_interests": [
+        "Allogeneic BMT & CAR-T Cellular Immunotherapy",
+        "Oncology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 32,
+      "languages": [
+        "de",
+        "en"
+      ],
+      "seniority_tier": "director",
+      "rating": 4.9,
+      "review_count": 940,
+      "consultation_fee_inr": 8000.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 128",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_29.webp",
+      "hospital_affiliation": "Heidelberg University Hospital",
+      "hospital_provider_id": "6951f2a3-fb69-51ca-b24d-40ae7f66accc"
+    },
+    {
+      "doctor_id": "d40ac99d-6f90-50a2-b648-88b9a3a675c8",
+      "full_name": "Dr. B. K. Misra",
+      "degrees": [
+        "MBBS",
+        "MS",
+        "MCh (Neurosurgery)",
+        "Diplomate National Board"
+      ],
+      "department": "Neurology",
+      "sub_speciality": "Minimally Invasive Skull Base Surgery",
+      "clinical_interests": [
+        "Minimally Invasive Skull Base Surgery",
+        "Neurology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 37,
+      "languages": [
+        "en",
+        "hi",
+        "or"
+      ],
+      "seniority_tier": "chairman",
+      "rating": 4.9,
+      "review_count": 1180,
+      "consultation_fee_inr": 3500.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 129",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_30.webp",
+      "hospital_affiliation": "Apollo Hospitals, Greams Road",
+      "hospital_provider_id": "91ea4398-0a45-5c49-9106-fc2f82fe54b9"
+    },
+    {
+      "doctor_id": "7c7a36a4-6a3d-5768-9ee1-7d0ebba3b9a4",
+      "full_name": "Dr. Rana Patir",
+      "degrees": [
+        "MBBS",
+        "MS",
+        "MCh (Neurosurgery)",
+        "Fellowship UK"
+      ],
+      "department": "Neurology",
+      "sub_speciality": "Deep Brain Stimulation & Complex Brain Tumors",
+      "clinical_interests": [
+        "Deep Brain Stimulation & Complex Brain Tumors",
+        "Neurology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 32,
+      "languages": [
+        "en",
+        "hi",
+        "as"
+      ],
+      "seniority_tier": "chairman",
+      "rating": 4.8,
+      "review_count": 920,
+      "consultation_fee_inr": 3200.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 130",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_31.webp",
+      "hospital_affiliation": "Fortis Memorial Research Institute (FMRI)",
+      "hospital_provider_id": "788cc62b-a3ec-5552-b657-deacdfc315d9"
+    },
+    {
+      "doctor_id": "fb22e56a-b9c9-5925-87eb-494e440e4ab2",
+      "full_name": "Dr. V. P. Singh",
+      "degrees": [
+        "MBBS",
+        "MS",
+        "MCh (AIIMS New Delhi)"
+      ],
+      "department": "Neurology",
+      "sub_speciality": "Stereotactic Radiosurgery & GammaKnife",
+      "clinical_interests": [
+        "Stereotactic Radiosurgery & GammaKnife",
+        "Neurology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 34,
+      "languages": [
+        "en",
+        "hi"
+      ],
+      "seniority_tier": "chairman",
+      "rating": 4.9,
+      "review_count": 1040,
+      "consultation_fee_inr": 3400.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 131",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_32.webp",
+      "hospital_affiliation": "Medanta - The Medicity",
+      "hospital_provider_id": "317c38ed-1602-5aeb-9c3e-1bf037a3771d"
+    },
+    {
+      "doctor_id": "d78833b6-060c-5b6d-9a53-0c6753517dc7",
+      "full_name": "Dr. Bunpot Sitthinamsuwan",
+      "degrees": [
+        "MD",
+        "Thai Board of Neurological Surgery"
+      ],
+      "department": "Neurology",
+      "sub_speciality": "Epilepsy Surgery & Functional Neurosurgery",
+      "clinical_interests": [
+        "Epilepsy Surgery & Functional Neurosurgery",
+        "Neurology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 23,
+      "languages": [
+        "en",
+        "th"
+      ],
+      "seniority_tier": "senior_consultant",
+      "rating": 4.8,
+      "review_count": 430,
+      "consultation_fee_inr": 4600.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 132",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_33.webp",
+      "hospital_affiliation": "Bumrungrad International Hospital",
+      "hospital_provider_id": "2abffe14-c196-5142-9bfd-96cce0719ac2"
+    },
+    {
+      "doctor_id": "ae7d0484-85c4-5a94-bef9-026d05c0e715",
+      "full_name": "Dr. Chaiyos Khongkhatithum",
+      "degrees": [
+        "MD",
+        "Thai Board of Neurology",
+        "Pediatric Neuro"
+      ],
+      "department": "Neurology",
+      "sub_speciality": "Pediatric Movement Disorders & Neuromuscular",
+      "clinical_interests": [
+        "Pediatric Movement Disorders & Neuromuscular",
+        "Neurology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 20,
+      "languages": [
+        "en",
+        "th"
+      ],
+      "seniority_tier": "senior_consultant",
+      "rating": 4.7,
+      "review_count": 380,
+      "consultation_fee_inr": 4100.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 133",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_34.webp",
+      "hospital_affiliation": "Samitivej Sukhumvit Hospital",
+      "hospital_provider_id": "0b18d193-5ace-5921-b20b-f97313dcf21f"
+    },
+    {
+      "doctor_id": "e85bec09-6066-5d72-b8cd-7c3f8c1cfda0",
+      "full_name": "Prof. Dr. Necmettin Pamir",
+      "degrees": [
+        "MD",
+        "Turkish Board of Neurosurgery"
+      ],
+      "department": "Neurology",
+      "sub_speciality": "Microsurgical Neuro-Oncology & Skull Base",
+      "clinical_interests": [
+        "Microsurgical Neuro-Oncology & Skull Base",
+        "Neurology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 40,
+      "languages": [
+        "en",
+        "tr"
+      ],
+      "seniority_tier": "chairman",
+      "rating": 4.9,
+      "review_count": 1310,
+      "consultation_fee_inr": 5200.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 134",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_35.webp",
+      "hospital_affiliation": "Acibadem Maslak Hospital",
+      "hospital_provider_id": "cf806512-368e-5fac-8768-3c6520d7345d"
+    },
+    {
+      "doctor_id": "5ce7db51-dd11-5bfb-b99f-84c9b0cbc8b8",
+      "full_name": "Dr. Nicolas Kon Kam King",
+      "degrees": [
+        "MBBS",
+        "FRCS (Surg Neurol UK)",
+        "FAMS"
+      ],
+      "department": "Neurology",
+      "sub_speciality": "Endoscopic Brain Surgery & Hydrocephalus",
+      "clinical_interests": [
+        "Endoscopic Brain Surgery & Hydrocephalus",
+        "Neurology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 21,
+      "languages": [
+        "en",
+        "zh",
+        "fr"
+      ],
+      "seniority_tier": "senior_consultant",
+      "rating": 4.8,
+      "review_count": 560,
+      "consultation_fee_inr": 7000.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 135",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_36.webp",
+      "hospital_affiliation": "Mount Elizabeth Hospital, Orchard",
+      "hospital_provider_id": "3a224197-8722-5879-b4bd-8e5b6b521ae4"
+    },
+    {
+      "doctor_id": "cfc59250-f44b-517f-b072-52f2cf587975",
+      "full_name": "Prof. Dr. Peter Vajkoczy",
+      "degrees": [
+        "MD",
+        "German Board of Neurosurgery"
+      ],
+      "department": "Neurology",
+      "sub_speciality": "Vascular Neurosurgery & Complex Bypass",
+      "clinical_interests": [
+        "Vascular Neurosurgery & Complex Bypass",
+        "Neurology Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 29,
+      "languages": [
+        "de",
+        "en"
+      ],
+      "seniority_tier": "director",
+      "rating": 4.9,
+      "review_count": 1050,
+      "consultation_fee_inr": 8500.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 136",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_37.webp",
+      "hospital_affiliation": "Charité - Universitätsmedizin Berlin",
+      "hospital_provider_id": "d1092756-36e2-5479-b4d8-2a41ac31cbf0"
+    },
+    {
+      "doctor_id": "caa6c185-1e15-5722-967b-91a080a1ac17",
+      "full_name": "Dr. Anurag Singh",
+      "degrees": [
+        "BDS",
+        "MDS (Prosthodontics)",
+        "Diplomate ICOI (USA)"
+      ],
+      "department": "Dental Surgery",
+      "sub_speciality": "All-on-4 Full Arch Implants & Digital Smile",
+      "clinical_interests": [
+        "All-on-4 Full Arch Implants & Digital Smile",
+        "Dental Surgery Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 20,
+      "languages": [
+        "en",
+        "hi"
+      ],
+      "seniority_tier": "director",
+      "rating": 4.8,
+      "review_count": 620,
+      "consultation_fee_inr": 1500.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 137",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_38.webp",
+      "hospital_affiliation": "Medanta - The Medicity",
+      "hospital_provider_id": "317c38ed-1602-5aeb-9c3e-1bf037a3771d"
+    },
+    {
+      "doctor_id": "ba856129-a6a0-5adc-a91b-1ade96f19900",
+      "full_name": "Dr. Suchitra Pillai",
+      "degrees": [
+        "BDS",
+        "MDS (Oral & Maxillofacial Surgery)"
+      ],
+      "department": "Dental Surgery",
+      "sub_speciality": "Zygomatic Implants & Bone Grafting",
+      "clinical_interests": [
+        "Zygomatic Implants & Bone Grafting",
+        "Dental Surgery Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 18,
+      "languages": [
+        "en",
+        "ta",
+        "hi"
+      ],
+      "seniority_tier": "senior_consultant",
+      "rating": 4.7,
+      "review_count": 490,
+      "consultation_fee_inr": 1400.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 138",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_39.webp",
+      "hospital_affiliation": "Apollo Hospitals, Greams Road",
+      "hospital_provider_id": "91ea4398-0a45-5c49-9106-fc2f82fe54b9"
+    },
+    {
+      "doctor_id": "754c9236-1387-5882-9963-bc440f972b76",
+      "full_name": "Dr. Chatchai Kunavisarut",
+      "degrees": [
+        "DDS",
+        "MS (Prosthodontics North Carolina USA)"
+      ],
+      "department": "Dental Surgery",
+      "sub_speciality": "Digital Guided Implantology & Ceramic Veneers",
+      "clinical_interests": [
+        "Digital Guided Implantology & Ceramic Veneers",
+        "Dental Surgery Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 22,
+      "languages": [
+        "en",
+        "th"
+      ],
+      "seniority_tier": "director",
+      "rating": 4.9,
+      "review_count": 740,
+      "consultation_fee_inr": 2800.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 139",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_40.webp",
+      "hospital_affiliation": "Bumrungrad International Hospital",
+      "hospital_provider_id": "2abffe14-c196-5142-9bfd-96cce0719ac2"
+    },
+    {
+      "doctor_id": "0f6f69c0-4d14-5b43-88b4-ca2d85378884",
+      "full_name": "Dr. Somkiat Vasinanukorn",
+      "degrees": [
+        "DDS",
+        "Thai Board of Oral Maxillofacial Surgery"
+      ],
+      "department": "Dental Surgery",
+      "sub_speciality": "Full Mouth Reconstruction & Temporomandibular",
+      "clinical_interests": [
+        "Full Mouth Reconstruction & Temporomandibular",
+        "Dental Surgery Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 25,
+      "languages": [
+        "en",
+        "th"
+      ],
+      "seniority_tier": "senior_consultant",
+      "rating": 4.8,
+      "review_count": 580,
+      "consultation_fee_inr": 2600.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 140",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_41.webp",
+      "hospital_affiliation": "Bangkok Hospital (BDMS)",
+      "hospital_provider_id": "22526c9a-f38e-54b0-bdba-a0a721cf2bcb"
+    },
+    {
+      "doctor_id": "0e46c6a1-8329-5db1-9f65-5f332648c970",
+      "full_name": "Dr. Dt. Emre Çimen",
+      "degrees": [
+        "DDS",
+        "PhD (Oral Implantology Istanbul)"
+      ],
+      "department": "Dental Surgery",
+      "sub_speciality": "All-on-6 Immediate Loading Implants",
+      "clinical_interests": [
+        "All-on-6 Immediate Loading Implants",
+        "Dental Surgery Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 16,
+      "languages": [
+        "en",
+        "tr",
+        "de"
+      ],
+      "seniority_tier": "director",
+      "rating": 4.8,
+      "review_count": 810,
+      "consultation_fee_inr": 2200.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 141",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_42.webp",
+      "hospital_affiliation": "Medicana International Istanbul",
+      "hospital_provider_id": "d1e278ba-2323-5dac-9c53-74e3b24f7ea4"
+    },
+    {
+      "doctor_id": "6f22697b-49f7-5492-a876-837d469c870e",
+      "full_name": "Dr. Gerald Tan",
+      "degrees": [
+        "BDS",
+        "MSc Aesthetic Dentistry (King's College London)"
+      ],
+      "department": "Dental Surgery",
+      "sub_speciality": "Laser Aesthetic Smile Architecture",
+      "clinical_interests": [
+        "Laser Aesthetic Smile Architecture",
+        "Dental Surgery Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 19,
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "seniority_tier": "senior_consultant",
+      "rating": 4.8,
+      "review_count": 610,
+      "consultation_fee_inr": 4500.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 142",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_43.webp",
+      "hospital_affiliation": "Gleneagles Hospital, Singapore",
+      "hospital_provider_id": "3124e389-9ad4-53c8-9c67-4a5ee3cfa24b"
+    },
+    {
+      "doctor_id": "0b966dec-c22a-5e66-8114-052ba5b84d2f",
+      "full_name": "Vaidya Dr. Ramadasan N.",
+      "degrees": [
+        "BAMS",
+        "MD (Ayurveda Panchakarma)"
+      ],
+      "department": "AYUSH / Integrative Medicine",
+      "sub_speciality": "Classical Panchakarma & Metabolic Reversal",
+      "clinical_interests": [
+        "Classical Panchakarma & Metabolic Reversal",
+        "AYUSH / Integrative Medicine Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 26,
+      "languages": [
+        "en",
+        "ml",
+        "hi",
+        "sa"
+      ],
+      "seniority_tier": "director",
+      "rating": 4.9,
+      "review_count": 870,
+      "consultation_fee_inr": 1200.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 143",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_44.webp",
+      "hospital_affiliation": "Aster CMI Hospital, Hebbal",
+      "hospital_provider_id": "4789146b-0cbc-57fe-89d9-9aff861f2322"
+    },
+    {
+      "doctor_id": "fd4e5723-13f6-577f-a720-95a3aaa17d83",
+      "full_name": "Dr. Sharmila Shenoy",
+      "degrees": [
+        "BAMS",
+        "MSc (Clinical Research)",
+        "PhD (Ayurveda)"
+      ],
+      "department": "AYUSH / Integrative Medicine",
+      "sub_speciality": "Autoimmune & Chronic Inflammatory Management",
+      "clinical_interests": [
+        "Autoimmune & Chronic Inflammatory Management",
+        "AYUSH / Integrative Medicine Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 19,
+      "languages": [
+        "en",
+        "kn",
+        "hi"
+      ],
+      "seniority_tier": "senior_consultant",
+      "rating": 4.8,
+      "review_count": 540,
+      "consultation_fee_inr": 1000.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 144",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_45.webp",
+      "hospital_affiliation": "Manipal Hospital, Old Airport Road",
+      "hospital_provider_id": "3f4ab12d-1edf-574a-be56-40d22ee210c1"
+    },
+    {
+      "doctor_id": "74c269b8-2919-59ee-8b45-6d2501edb475",
+      "full_name": "Dr. Partap Chauhan",
+      "degrees": [
+        "BAMS",
+        "Pioneer Jiva Ayurveda"
+      ],
+      "department": "AYUSH / Integrative Medicine",
+      "sub_speciality": "Pulse Diagnosis (Nadi Pariksha) & Longevity",
+      "clinical_interests": [
+        "Pulse Diagnosis (Nadi Pariksha) & Longevity",
+        "AYUSH / Integrative Medicine Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 34,
+      "languages": [
+        "en",
+        "hi",
+        "fr",
+        "ja"
+      ],
+      "seniority_tier": "chairman",
+      "rating": 4.9,
+      "review_count": 1450,
+      "consultation_fee_inr": 1500.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 145",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_46.webp",
+      "hospital_affiliation": "Medanta - The Medicity",
+      "hospital_provider_id": "317c38ed-1602-5aeb-9c3e-1bf037a3771d"
+    },
+    {
+      "doctor_id": "d6d57376-68c9-542c-894b-9f8ad24f4ec2",
+      "full_name": "Dr. Somraj Banerjee",
+      "degrees": [
+        "BAMS",
+        "MD (Rasayana)"
+      ],
+      "department": "AYUSH / Integrative Medicine",
+      "sub_speciality": "Ayurvedic Integrative Oncology & Post-Chemo Care",
+      "clinical_interests": [
+        "Ayurvedic Integrative Oncology & Post-Chemo Care",
+        "AYUSH / Integrative Medicine Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 21,
+      "languages": [
+        "en",
+        "bn",
+        "hi"
+      ],
+      "seniority_tier": "senior_consultant",
+      "rating": 4.7,
+      "review_count": 430,
+      "consultation_fee_inr": 1100.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": true,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 146",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_47.webp",
+      "hospital_affiliation": "Apollo Hospitals, Greams Road",
+      "hospital_provider_id": "91ea4398-0a45-5c49-9106-fc2f82fe54b9"
+    },
+    {
+      "doctor_id": "5b5ddb85-5bed-5b8f-901c-76f9de74a253",
+      "full_name": "Dr. Narumol Thanomsub",
+      "degrees": [
+        "MD",
+        "Integrative Anti-Aging & Herbal Medicine"
+      ],
+      "department": "AYUSH / Integrative Medicine",
+      "sub_speciality": "Herbal Detoxification & Cellular Longevity",
+      "clinical_interests": [
+        "Herbal Detoxification & Cellular Longevity",
+        "AYUSH / Integrative Medicine Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 22,
+      "languages": [
+        "en",
+        "th"
+      ],
+      "seniority_tier": "director",
+      "rating": 4.8,
+      "review_count": 520,
+      "consultation_fee_inr": 3200.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 147",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_48.webp",
+      "hospital_affiliation": "Bumrungrad International Hospital",
+      "hospital_provider_id": "2abffe14-c196-5142-9bfd-96cce0719ac2"
+    },
+    {
+      "doctor_id": "5357cabc-03bf-5c78-a091-b12586dc5e89",
+      "full_name": "Dr. Med. Christian Kessler",
+      "degrees": [
+        "MD",
+        "Specialist in Internal Medicine & Ayurveda (Charité)"
+      ],
+      "department": "AYUSH / Integrative Medicine",
+      "sub_speciality": "Evidence-Based Ayurvedic Rheumatology & Pain",
+      "clinical_interests": [
+        "Evidence-Based Ayurvedic Rheumatology & Pain",
+        "AYUSH / Integrative Medicine Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 20,
+      "languages": [
+        "de",
+        "en"
+      ],
+      "seniority_tier": "director",
+      "rating": 4.9,
+      "review_count": 630,
+      "consultation_fee_inr": 5500.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 148",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_49.webp",
+      "hospital_affiliation": "Charité - Universitätsmedizin Berlin",
+      "hospital_provider_id": "d1092756-36e2-5479-b4d8-2a41ac31cbf0"
+    },
+    {
+      "doctor_id": "275ebfe0-800f-56c3-a6c2-76a0d7c553af",
+      "full_name": "Dr. Mehmet Ali Özgül",
+      "degrees": [
+        "MD",
+        "Turkish Board of Integrative Medicine"
+      ],
+      "department": "AYUSH / Integrative Medicine",
+      "sub_speciality": "Acupuncture & Phytotherapy Detoxification",
+      "clinical_interests": [
+        "Acupuncture & Phytotherapy Detoxification",
+        "AYUSH / Integrative Medicine Research",
+        "Minimally Invasive Therapeutics"
+      ],
+      "experience_years": 18,
+      "languages": [
+        "en",
+        "tr"
+      ],
+      "seniority_tier": "senior_consultant",
+      "rating": 4.6,
+      "review_count": 310,
+      "consultation_fee_inr": 2200.0,
+      "registration_fee_inr": 100.0,
+      "followup_free_days": 14,
+      "pmjay_accepted": false,
+      "tpa_insurers_accepted": [
+        "Cigna Global",
+        "Bupa International",
+        "Allianz Care",
+        "Aetna"
+      ],
+      "chamber_room": "Suite 149",
+      "availability_status": "available",
+      "opd_start_time": "09:00",
+      "opd_end_time": "17:00",
+      "profile_image_ref": "/assets/doctors/doc_50.webp",
+      "hospital_affiliation": "Memorial Şişli Hospital",
+      "hospital_provider_id": "de7fc4a7-658b-5665-a854-292650390f29"
+    }
+  ],
+  "treatments": [
+    {
+      "treatment_id": "tx_cabg_01",
+      "slug": "coronary-artery-bypass-graft-cabg",
+      "title": "Coronary Artery Bypass Graft (CABG)",
+      "category": "cardiac",
+      "description": "Surgical revascularization restoring blood flow to ischemic myocardium using arterial or venous conduits with beating-heart (off-pump) capability.",
+      "typical_duration_days": 8,
+      "cost_range_usd_min": 4500.0,
+      "cost_range_usd_max": 9500.0,
+      "popular_destinations": [
+        "India",
+        "Thailand",
+        "Turkey"
+      ],
+      "recovery_time_weeks": 6,
+      "success_rate_percentage": 98.5
+    },
+    {
+      "treatment_id": "tx_tavi_02",
+      "slug": "transcatheter-aortic-valve-implantation-tavi",
+      "title": "Transcatheter Aortic Valve Implantation (TAVI / TAVR)",
+      "category": "cardiac",
+      "description": "Minimally invasive catheter-guided bioprosthetic valve replacement for severe aortic stenosis without opening the chest.",
+      "typical_duration_days": 4,
+      "cost_range_usd_min": 18000.0,
+      "cost_range_usd_max": 28000.0,
+      "popular_destinations": [
+        "India",
+        "Singapore",
+        "Germany"
+      ],
+      "recovery_time_weeks": 2,
+      "success_rate_percentage": 97.0
+    },
+    {
+      "treatment_id": "tx_angio_03",
+      "slug": "percutaneous-coronary-intervention-stenting",
+      "title": "Percutaneous Coronary Intervention (PCI & Drug-Eluting Stents)",
+      "category": "cardiac",
+      "description": "Transradial angioplasty with bioresorbable or modern drug-eluting stent implantation under optical coherence tomography (OCT) guidance.",
+      "typical_duration_days": 2,
+      "cost_range_usd_min": 2800.0,
+      "cost_range_usd_max": 5200.0,
+      "popular_destinations": [
+        "India",
+        "Thailand",
+        "Turkey"
+      ],
+      "recovery_time_weeks": 1,
+      "success_rate_percentage": 99.0
+    },
+    {
+      "treatment_id": "tx_mvr_04",
+      "slug": "mitral-valve-repair-replacement",
+      "title": "Minimally Invasive Mitral Valve Repair & Replacement",
+      "category": "cardiac",
+      "description": "Endoscopic mini-thoracotomy or robotic valve reconstruction preserving native subvalvular apparatus and left ventricular geometry.",
+      "typical_duration_days": 6,
+      "cost_range_usd_min": 6500.0,
+      "cost_range_usd_max": 12500.0,
+      "popular_destinations": [
+        "India",
+        "Thailand",
+        "Germany"
+      ],
+      "recovery_time_weeks": 4,
+      "success_rate_percentage": 97.5
+    },
+    {
+      "treatment_id": "tx_ped_cardiac_05",
+      "slug": "pediatric-congenital-heart-defect-repair",
+      "title": "Pediatric Congenital Heart Defect Repair (VSD, ASD, TOF)",
+      "category": "cardiac",
+      "description": "Comprehensive corrective open-heart and transcatheter procedures for neonates, infants, and children with complex congenital anomalies.",
+      "typical_duration_days": 10,
+      "cost_range_usd_min": 5000.0,
+      "cost_range_usd_max": 11000.0,
+      "popular_destinations": [
+        "India",
+        "Singapore",
+        "Turkey"
+      ],
+      "recovery_time_weeks": 5,
+      "success_rate_percentage": 96.5
+    },
+    {
+      "treatment_id": "tx_ep_06",
+      "slug": "cardiac-electrophysiology-and-3d-rf-ablation",
+      "title": "Cardiac Electrophysiology Study & 3D Radiofrequency Ablation",
+      "category": "cardiac",
+      "description": "High-density 3D anatomical mapping (CARTO 3) and targeted cryoablation or radiofrequency isolation for atrial fibrillation and ventricular tachycardia.",
+      "typical_duration_days": 3,
+      "cost_range_usd_min": 3800.0,
+      "cost_range_usd_max": 7500.0,
+      "popular_destinations": [
+        "India",
+        "Thailand",
+        "Turkey"
+      ],
+      "recovery_time_weeks": 1,
+      "success_rate_percentage": 95.0
+    },
+    {
+      "treatment_id": "tx_tkr_07",
+      "slug": "robotic-assisted-total-knee-replacement",
+      "title": "Robotic-Assisted Total Knee Replacement (Bilateral / Unilateral)",
+      "category": "orthopedic",
+      "description": "Precision CT-free or CT-guided robotic arm-assisted arthroplasty delivering sub-millimeter implant alignment and rapid sub-24h ambulation.",
+      "typical_duration_days": 5,
+      "cost_range_usd_min": 4200.0,
+      "cost_range_usd_max": 7800.0,
+      "popular_destinations": [
+        "India",
+        "Thailand",
+        "Germany"
+      ],
+      "recovery_time_weeks": 4,
+      "success_rate_percentage": 98.0
+    },
+    {
+      "treatment_id": "tx_thr_08",
+      "slug": "total-hip-replacement-anterior-approach",
+      "title": "Total Hip Replacement (Direct Anterior Muscle-Sparing)",
+      "category": "orthopedic",
+      "description": "Muscle-sparing anterior approach hip arthroplasty preserving gluteal muscles with ceramic-on-ceramic bearings and minimal dislocation risk.",
+      "typical_duration_days": 5,
+      "cost_range_usd_min": 5000.0,
+      "cost_range_usd_max": 8500.0,
+      "popular_destinations": [
+        "India",
+        "Turkey",
+        "Germany"
+      ],
+      "recovery_time_weeks": 4,
+      "success_rate_percentage": 98.2
+    },
+    {
+      "treatment_id": "tx_spine_09",
+      "slug": "minimally-invasive-lumbar-decompression-fusion",
+      "title": "Minimally Invasive Spine Decompression & Fusion (TLIF / OLIF)",
+      "category": "orthopedic",
+      "description": "Keyhole tubular retractor or endoscopic spine stabilization with intraoperative neuro-monitoring for disc herniation and spondylolisthesis.",
+      "typical_duration_days": 4,
+      "cost_range_usd_min": 5500.0,
+      "cost_range_usd_max": 10500.0,
+      "popular_destinations": [
+        "India",
+        "Turkey",
+        "Germany"
+      ],
+      "recovery_time_weeks": 3,
+      "success_rate_percentage": 96.0
+    },
+    {
+      "treatment_id": "tx_shoulder_10",
+      "slug": "arthroscopic-rotator-cuff-reverse-shoulder-replacement",
+      "title": "Reverse Shoulder Arthroplasty & Arthroscopic Rotator Cuff Repair",
+      "category": "orthopedic",
+      "description": "Semi-constrained anatomical or reverse shoulder prosthesis restoring overhead mobility in cuff tear arthropathy and severe glenohumeral arthritis.",
+      "typical_duration_days": 4,
+      "cost_range_usd_min": 4800.0,
+      "cost_range_usd_max": 8800.0,
+      "popular_destinations": [
+        "India",
+        "Thailand",
+        "Singapore"
+      ],
+      "recovery_time_weeks": 6,
+      "success_rate_percentage": 95.5
+    },
+    {
+      "treatment_id": "tx_acl_11",
+      "slug": "arthroscopic-multi-ligament-knee-reconstruction",
+      "title": "Arthroscopic Multi-Ligament Knee Reconstruction (ACL / PCL)",
+      "category": "orthopedic",
+      "description": "Anatomic hamstring or quadriceps tendon autograft reconstruction with bioabsorbable interference screws and meniscus repair.",
+      "typical_duration_days": 2,
+      "cost_range_usd_min": 2500.0,
+      "cost_range_usd_max": 4500.0,
+      "popular_destinations": [
+        "India",
+        "Thailand",
+        "Turkey"
+      ],
+      "recovery_time_weeks": 8,
+      "success_rate_percentage": 96.0
+    },
+    {
+      "treatment_id": "tx_prostate_12",
+      "slug": "robotic-assisted-radical-prostatectomy",
+      "title": "Da Vinci Robotic Radical Prostatectomy (Nerve-Sparing)",
+      "category": "oncology",
+      "description": "3D high-definition robotic excision of prostate cancer with neurovascular preservation for optimal continence and potency outcomes.",
+      "typical_duration_days": 4,
+      "cost_range_usd_min": 7500.0,
+      "cost_range_usd_max": 14000.0,
+      "popular_destinations": [
+        "India",
+        "Thailand",
+        "Germany"
+      ],
+      "recovery_time_weeks": 3,
+      "success_rate_percentage": 97.0
+    },
+    {
+      "treatment_id": "tx_cyberknife_13",
+      "slug": "cyberknife-stereotactic-radiosurgery",
+      "title": "CyberKnife Robotic Stereotactic Radiosurgery (SRS / SBRT)",
+      "category": "oncology",
+      "description": "Non-surgical robotic radiation targeting intracranial and extracranial tumors with sub-millimeter tracking and zero anesthesia.",
+      "typical_duration_days": 5,
+      "cost_range_usd_min": 6000.0,
+      "cost_range_usd_max": 11000.0,
+      "popular_destinations": [
+        "Turkey",
+        "India",
+        "Germany"
+      ],
+      "recovery_time_weeks": 1,
+      "success_rate_percentage": 94.0
+    },
+    {
+      "treatment_id": "tx_cart_14",
+      "slug": "car-t-cell-cellular-immunotherapy",
+      "title": "Chimeric Antigen Receptor (CAR-T) Cell Immunotherapy",
+      "category": "oncology",
+      "description": "Genetically re-engineered autologous T-cells targeting CD19 / BCMA antigens for refractory lymphoma, leukemia, and multiple myeloma.",
+      "typical_duration_days": 21,
+      "cost_range_usd_min": 45000.0,
+      "cost_range_usd_max": 85000.0,
+      "popular_destinations": [
+        "India",
+        "Singapore",
+        "Germany"
+      ],
+      "recovery_time_weeks": 6,
+      "success_rate_percentage": 82.0
+    },
+    {
+      "treatment_id": "tx_breast_15",
+      "slug": "oncoplastic-breast-cancer-surgery-reconstruction",
+      "title": "Oncoplastic Breast Cancer Surgery & Immediate Reconstruction",
+      "category": "oncology",
+      "description": "Wide local excision with sentinel lymph node biopsy and immediate DIEP flap or implant-based aesthetic contour preservation.",
+      "typical_duration_days": 5,
+      "cost_range_usd_min": 5200.0,
+      "cost_range_usd_max": 9800.0,
+      "popular_destinations": [
+        "India",
+        "Turkey",
+        "Thailand"
+      ],
+      "recovery_time_weeks": 4,
+      "success_rate_percentage": 96.5
+    },
+    {
+      "treatment_id": "tx_bmt_16",
+      "slug": "allogeneic-and-autologous-bone-marrow-transplant",
+      "title": "Allogeneic & Autologous Bone Marrow Transplant (BMT)",
+      "category": "oncology",
+      "description": "Hematopoietic stem cell transplantation within HEPA-filtered positive pressure suites for aplastic anemia, thalassemia, and hematologic malignancies.",
+      "typical_duration_days": 30,
+      "cost_range_usd_min": 18000.0,
+      "cost_range_usd_max": 35000.0,
+      "popular_destinations": [
+        "India",
+        "Turkey",
+        "Singapore"
+      ],
+      "recovery_time_weeks": 12,
+      "success_rate_percentage": 88.0
+    },
+    {
+      "treatment_id": "tx_hipec_17",
+      "slug": "cytoreductive-surgery-and-hipec",
+      "title": "Cytoreductive Surgery & Hyperthermic Intraperitoneal Chemotherapy (HIPEC)",
+      "category": "oncology",
+      "description": "Aggressive macro-surgical peritoneal tumor debulking coupled with 90-minute heated 42°C perfusion chemotherapy for peritoneal carcinomatosis.",
+      "typical_duration_days": 12,
+      "cost_range_usd_min": 12000.0,
+      "cost_range_usd_max": 22000.0,
+      "popular_destinations": [
+        "India",
+        "Thailand",
+        "Germany"
+      ],
+      "recovery_time_weeks": 6,
+      "success_rate_percentage": 85.0
+    },
+    {
+      "treatment_id": "tx_dbs_18",
+      "slug": "deep-brain-stimulation-for-parkinsons",
+      "title": "Deep Brain Stimulation (DBS) for Parkinson's & Dystonia",
+      "category": "neuro",
+      "description": "Stereotactic bilateral electrode implantation into subthalamic nucleus with subcutaneous pulse generator to suppress tremors and rigidity.",
+      "typical_duration_days": 7,
+      "cost_range_usd_min": 16000.0,
+      "cost_range_usd_max": 26000.0,
+      "popular_destinations": [
+        "India",
+        "Germany",
+        "Singapore"
+      ],
+      "recovery_time_weeks": 4,
+      "success_rate_percentage": 93.0
+    },
+    {
+      "treatment_id": "tx_tumor_19",
+      "slug": "microsurgical-brain-tumor-resection",
+      "title": "Awake Craniotomy & Microsurgical Brain Tumor Resection",
+      "category": "neuro",
+      "description": "Intraoperative MRI and cortical mapping guided resection of glioma or skull base meningioma preserving eloquent speech and motor cortex.",
+      "typical_duration_days": 8,
+      "cost_range_usd_min": 7500.0,
+      "cost_range_usd_max": 15000.0,
+      "popular_destinations": [
+        "India",
+        "Germany",
+        "Turkey"
+      ],
+      "recovery_time_weeks": 6,
+      "success_rate_percentage": 94.0
+    },
+    {
+      "treatment_id": "tx_aneurysm_20",
+      "slug": "endovascular-aneurysm-coiling-flow-diverter",
+      "title": "Endovascular Brain Aneurysm Coiling & Flow Diverter Stenting",
+      "category": "neuro",
+      "description": "Catheter-based microcatheter delivery of detachable platinum coils or flow-diverting mesh across intracranial aneurysmal neck.",
+      "typical_duration_days": 4,
+      "cost_range_usd_min": 9000.0,
+      "cost_range_usd_max": 18000.0,
+      "popular_destinations": [
+        "India",
+        "Thailand",
+        "Turkey"
+      ],
+      "recovery_time_weeks": 2,
+      "success_rate_percentage": 96.0
+    },
+    {
+      "treatment_id": "tx_adr_21",
+      "slug": "cervical-artificial-disc-replacement",
+      "title": "Cervical Artificial Disc Replacement (Arthroplasty)",
+      "category": "neuro",
+      "description": "Motion-preserving titanium/PEEK artificial disc implantation restoring physiological spinal kinematics without interbody fusion.",
+      "typical_duration_days": 3,
+      "cost_range_usd_min": 6500.0,
+      "cost_range_usd_max": 11500.0,
+      "popular_destinations": [
+        "Germany",
+        "India",
+        "Thailand"
+      ],
+      "recovery_time_weeks": 3,
+      "success_rate_percentage": 97.5
+    },
+    {
+      "treatment_id": "tx_allon4_22",
+      "slug": "all-on-4-full-arch-dental-implants",
+      "title": "All-on-4 / All-on-6 Immediate Loading Full Arch Dental Implants",
+      "category": "dental",
+      "description": "Immediate fixed prosthetic rehabilitation utilizing four or six tilted titanium implants per arch with same-day permanent acrylic/hybrid bridge.",
+      "typical_duration_days": 7,
+      "cost_range_usd_min": 3500.0,
+      "cost_range_usd_max": 7500.0,
+      "popular_destinations": [
+        "Turkey",
+        "India",
+        "Thailand"
+      ],
+      "recovery_time_weeks": 1,
+      "success_rate_percentage": 98.8
+    },
+    {
+      "treatment_id": "tx_smile_23",
+      "slug": "full-mouth-digital-smile-makeover",
+      "title": "Digital Smile Design Full Mouth Rehabilitation",
+      "category": "dental",
+      "description": "Comprehensive functional occlusion re-engineering combining 3D facial scanning, CAD/CAM crowns, inlays, and precision gingivoplasty.",
+      "typical_duration_days": 6,
+      "cost_range_usd_min": 2500.0,
+      "cost_range_usd_max": 5500.0,
+      "popular_destinations": [
+        "Turkey",
+        "Thailand",
+        "India"
+      ],
+      "recovery_time_weeks": 1,
+      "success_rate_percentage": 99.0
+    },
+    {
+      "treatment_id": "tx_veneers_24",
+      "slug": "porcelain-ceramic-veneers-cosmetic",
+      "title": "Ultra-Thin E-Max Porcelain Ceramic Veneers (Full Set of 16-20)",
+      "category": "dental",
+      "description": "Minimally prepped 0.3mm lithium disilicate ceramic veneers fabricated via 5-axis milling for permanent stain-resistant aesthetic enhancement.",
+      "typical_duration_days": 5,
+      "cost_range_usd_min": 2200.0,
+      "cost_range_usd_max": 4800.0,
+      "popular_destinations": [
+        "Turkey",
+        "Thailand",
+        "India"
+      ],
+      "recovery_time_weeks": 1,
+      "success_rate_percentage": 99.2
+    },
+    {
+      "treatment_id": "tx_zygoma_25",
+      "slug": "zygomatic-dental-implants-severe-bone-loss",
+      "title": "Zygomatic Dental Implantation for Atrophic Maxilla",
+      "category": "dental",
+      "description": "Anchorage of extended implants directly into the zygomatic bone cheekbone for patients with severe maxillary alveolar bone resorption without sinus lifts.",
+      "typical_duration_days": 7,
+      "cost_range_usd_min": 5800.0,
+      "cost_range_usd_max": 10500.0,
+      "popular_destinations": [
+        "India",
+        "Turkey"
+      ],
+      "recovery_time_weeks": 2,
+      "success_rate_percentage": 97.0
+    },
+    {
+      "treatment_id": "tx_panchakarma_26",
+      "slug": "classical-ayurvedic-panchakarma-metabolic-reset",
+      "title": "Classical Ayurvedic Panchakarma & Metabolic Reset Protocol (21 Days)",
+      "category": "ayush",
+      "description": "Doctor-supervised bio-purification comprising Snehana, Swedana, Vamana, Virechana, and Basti for systemic cellular detoxification and gut microbiome reboot.",
+      "typical_duration_days": 21,
+      "cost_range_usd_min": 1800.0,
+      "cost_range_usd_max": 3800.0,
+      "popular_destinations": [
+        "India",
+        "Thailand"
+      ],
+      "recovery_time_weeks": 0,
+      "success_rate_percentage": 96.0
+    },
+    {
+      "treatment_id": "tx_rasayana_27",
+      "slug": "rasayana-anti-aging-and-cellular-rejuvenation",
+      "title": "Rasayana Cellular Rejuvenation & Longevity Protocol (14 Days)",
+      "category": "ayush",
+      "description": "Anti-senescence herbal regimen incorporating individualized adaptogens, Shirodhara, Pizhichil, and yoga therapy for vitality restoration.",
+      "typical_duration_days": 14,
+      "cost_range_usd_min": 1500.0,
+      "cost_range_usd_max": 3000.0,
+      "popular_destinations": [
+        "India",
+        "Thailand"
+      ],
+      "recovery_time_weeks": 0,
+      "success_rate_percentage": 97.0
+    },
+    {
+      "treatment_id": "tx_spine_ayush_28",
+      "slug": "ayurvedic-kati-basti-spine-joint-restoration",
+      "title": "Integrative Spine & Joint Care (Kati Basti, Janu Basti & Kizhi)",
+      "category": "ayush",
+      "description": "Targeted herbal oil pool therapy and warm medicated herbal boluses treating disc degenerative diseases, chronic sciatica, and osteoarthritic pain without surgery.",
+      "typical_duration_days": 14,
+      "cost_range_usd_min": 1400.0,
+      "cost_range_usd_max": 2800.0,
+      "popular_destinations": [
+        "India",
+        "Germany"
+      ],
+      "recovery_time_weeks": 0,
+      "success_rate_percentage": 93.5
+    },
+    {
+      "treatment_id": "tx_stress_29",
+      "slug": "manasika-shanti-neuro-detox-burnout-program",
+      "title": "Manasika Shanti — Integrative Neuro-Detox & Burnout Retreat",
+      "category": "ayush",
+      "description": "Evidence-backed psycho-somatic healing combining continuous warm herbal oil Shirodhara, Takradhara, Pranayama, and neuro-nutritional restoration.",
+      "typical_duration_days": 10,
+      "cost_range_usd_min": 1200.0,
+      "cost_range_usd_max": 2500.0,
+      "popular_destinations": [
+        "India",
+        "Thailand"
+      ],
+      "recovery_time_weeks": 0,
+      "success_rate_percentage": 98.0
+    },
+    {
+      "treatment_id": "tx_onco_ayush_30",
+      "slug": "ayurvedic-integrative-oncology-support-protocol",
+      "title": "Integrative Oncology Supportive Care & Post-Chemo Recovery",
+      "category": "ayush",
+      "description": "Immuno-modulatory botanical protocol mitigating chemotherapy-induced neuropathy, cachexia, and oxidative fatigue in collaboration with clinical oncologists.",
+      "typical_duration_days": 14,
+      "cost_range_usd_min": 1600.0,
+      "cost_range_usd_max": 3200.0,
+      "popular_destinations": [
+        "India",
+        "Germany"
+      ],
+      "recovery_time_weeks": 0,
+      "success_rate_percentage": 91.0
+    }
+  ],
+  "sample_patients": [
+    {
+      "patient_id": "f4544f88-ffd6-5faf-b27a-572b0125789d",
+      "email": "john.smith@example.us",
+      "full_name": "Johnathan Smith",
+      "phone": "+1-202-555-0143",
+      "date_of_birth": "1972-06-15",
+      "gender": "male",
+      "nationality": "United States",
+      "country_of_residence": "United States",
+      "preferred_language": "en",
+      "profile_image_ref": null,
+      "abha_id": null,
+      "passport_country": "US",
+      "emergency_contact": {
+        "name": "Spouse of Johnathan",
+        "relationship": "Spouse",
+        "phone": "+1-202-555-0143",
+        "email": "emergency.john.smith@example.us"
+      },
+      "consent_preferences": {
+        "share_records_with_matched_providers": true,
+        "ai_qualification_consent": true,
+        "marketing_consent": false,
+        "teleconsultation_recording_consent": true
+      },
+      "is_verified": true,
+      "created_at": "2026-10-26T20:02:23.717969+00:00",
+      "last_login_at": "2026-11-15T17:02:23.717969+00:00"
+    },
+    {
+      "patient_id": "03bfdb74-6b04-5c99-a981-cd5b4b30985d",
+      "email": "david.wilson@example.co.uk",
+      "full_name": "David Alistair Wilson",
+      "phone": "+44-7700-900321",
+      "date_of_birth": "1972-06-15",
+      "gender": "male",
+      "nationality": "United Kingdom",
+      "country_of_residence": "United Kingdom",
+      "preferred_language": "en",
+      "profile_image_ref": null,
+      "abha_id": null,
+      "passport_country": "GB",
+      "emergency_contact": {
+        "name": "Spouse of David",
+        "relationship": "Spouse",
+        "phone": "+44-7700-900321",
+        "email": "emergency.david.wilson@example.co.uk"
+      },
+      "consent_preferences": {
+        "share_records_with_matched_providers": true,
+        "ai_qualification_consent": true,
+        "marketing_consent": false,
+        "teleconsultation_recording_consent": true
+      },
+      "is_verified": true,
+      "created_at": "2026-10-26T20:02:23.717969+00:00",
+      "last_login_at": "2026-11-15T17:02:23.717969+00:00"
+    },
+    {
+      "patient_id": "0345aebd-6781-5799-8737-76f949b03327",
+      "email": "fatima.mansoor@example.ae",
+      "full_name": "Fatima Al-Mansoor",
+      "phone": "+971-50-5551234",
+      "date_of_birth": "1972-06-15",
+      "gender": "female",
+      "nationality": "United Arab Emirates",
+      "country_of_residence": "United Arab Emirates",
+      "preferred_language": "en",
+      "profile_image_ref": null,
+      "abha_id": null,
+      "passport_country": "AE",
+      "emergency_contact": {
+        "name": "Spouse of Fatima",
+        "relationship": "Spouse",
+        "phone": "+971-50-5551234",
+        "email": "emergency.fatima.mansoor@example.ae"
+      },
+      "consent_preferences": {
+        "share_records_with_matched_providers": true,
+        "ai_qualification_consent": true,
+        "marketing_consent": false,
+        "teleconsultation_recording_consent": true
+      },
+      "is_verified": true,
+      "created_at": "2026-10-26T20:02:23.717969+00:00",
+      "last_login_at": "2026-11-15T17:02:23.717969+00:00"
+    },
+    {
+      "patient_id": "e9baff29-18d7-5628-b1fb-eb0f51236e18",
+      "email": "jp.dubois@example.fr",
+      "full_name": "Jean-Pierre Dubois",
+      "phone": "+33-6-5558-9012",
+      "date_of_birth": "1972-06-15",
+      "gender": "male",
+      "nationality": "France",
+      "country_of_residence": "France",
+      "preferred_language": "en",
+      "profile_image_ref": null,
+      "abha_id": null,
+      "passport_country": "FR",
+      "emergency_contact": {
+        "name": "Spouse of Jean-Pierre",
+        "relationship": "Spouse",
+        "phone": "+33-6-5558-9012",
+        "email": "emergency.jp.dubois@example.fr"
+      },
+      "consent_preferences": {
+        "share_records_with_matched_providers": true,
+        "ai_qualification_consent": true,
+        "marketing_consent": false,
+        "teleconsultation_recording_consent": true
+      },
+      "is_verified": true,
+      "created_at": "2026-10-26T20:02:23.717969+00:00",
+      "last_login_at": "2026-11-15T17:02:23.717969+00:00"
+    },
+    {
+      "patient_id": "16cab44f-3226-5f1b-a2d1-c4e1c2b3fb34",
+      "email": "priya.sharma@example.ke",
+      "full_name": "Priya Sharma",
+      "phone": "+254-712-345678",
+      "date_of_birth": "1972-06-15",
+      "gender": "female",
+      "nationality": "Kenya",
+      "country_of_residence": "Kenya",
+      "preferred_language": "en",
+      "profile_image_ref": null,
+      "abha_id": null,
+      "passport_country": "KE",
+      "emergency_contact": {
+        "name": "Spouse of Priya",
+        "relationship": "Spouse",
+        "phone": "+254-712-345678",
+        "email": "emergency.priya.sharma@example.ke"
+      },
+      "consent_preferences": {
+        "share_records_with_matched_providers": true,
+        "ai_qualification_consent": true,
+        "marketing_consent": false,
+        "teleconsultation_recording_consent": true
+      },
+      "is_verified": true,
+      "created_at": "2026-10-26T20:02:23.717969+00:00",
+      "last_login_at": "2026-11-15T17:02:23.717969+00:00"
+    }
+  ],
+  "sample_cases": [
+    {
+      "case_id": "fdcb0cd2-a3a3-5299-903d-4283f693d01a",
+      "patient_id": "f4544f88-ffd6-5faf-b27a-572b0125789d",
+      "treatment_category": "cardiac",
+      "condition_description": "Triple vessel coronary artery disease diagnosed after stress test and CT angiogram. 85% stenosis in LAD, 75% in RCA.",
+      "condition_structured": {
+        "icd10": "I25.10",
+        "condition": "CAD with critical proximal LAD involvement"
+      },
+      "preferred_destinations": [
+        "India",
+        "Thailand"
+      ],
+      "preferred_timeline": "Within 4 weeks",
+      "budget_range": {
+        "min_amount": 4000.0,
+        "max_amount": 10000.0,
+        "currency": "USD"
+      },
+      "urgency_level": "urgent",
+      "status": "quotes_received",
+      "case_brief": {
+        "brief_id": "ba31827e-dbe6-5831-b8d4-7a1a7d421bb4",
+        "primary_condition": "CAD with critical proximal LAD involvement",
+        "icd10_code": "I25.10",
+        "urgency": "urgent",
+        "recommended_procedures": [
+          "Beating-Heart CABG",
+          "Intraoperative Graft Flow Measurement"
+        ],
+        "key_clinical_findings": [
+          "Confirmed CAD with critical proximal LAD involvement",
+          "Medically stable for international travel"
+        ],
+        "patient_age_group": "50-60",
+        "patient_gender": "male",
+        "patient_country_of_origin": "United States",
+        "summary_text": "Patient presenting with Triple vessel coronary artery disease diagnosed after stress test and CT angiogram. 85% stenosis in LAD, 75% in RCA.. Seeking specialist evaluation in India, Thailand."
+      },
+      "selected_provider_id": null,
+      "selected_quote_id": null,
+      "booking_id": null,
+      "document_ids": [
+        "f81e407e-d388-5eac-972c-030941a097c2",
+        "c249e0f3-5620-51eb-b91f-303430ea9c51"
+      ],
+      "created_at": "2026-11-01T20:02:23.717969+00:00",
+      "updated_at": "2026-11-13T20:02:23.717969+00:00"
+    },
+    {
+      "case_id": "38cd78c1-f547-55d0-b13e-9ced9b2db7c3",
+      "patient_id": "03bfdb74-6b04-5c99-a981-cd5b4b30985d",
+      "treatment_category": "orthopedic",
+      "condition_description": "Severe bilateral knee osteoarthritis Grade 4 with continuous resting pain and reduced walking tolerance under 100 meters.",
+      "condition_structured": {
+        "icd10": "M17.0",
+        "condition": "Bilateral Tricompartmental Knee Osteoarthritis"
+      },
+      "preferred_destinations": [
+        "India",
+        "Germany"
+      ],
+      "preferred_timeline": "Within 4 weeks",
+      "budget_range": {
+        "min_amount": 5000.0,
+        "max_amount": 12000.0,
+        "currency": "USD"
+      },
+      "urgency_level": "soon",
+      "status": "quotes_received",
+      "case_brief": {
+        "brief_id": "679db855-cff0-5f8b-95d3-af0dc3318f98",
+        "primary_condition": "Bilateral Tricompartmental Knee Osteoarthritis",
+        "icd10_code": "M17.0",
+        "urgency": "soon",
+        "recommended_procedures": [
+          "Robotic Bilateral Total Knee Replacement"
+        ],
+        "key_clinical_findings": [
+          "Confirmed Bilateral Tricompartmental Knee Osteoarthritis",
+          "Medically stable for international travel"
+        ],
+        "patient_age_group": "50-60",
+        "patient_gender": "male",
+        "patient_country_of_origin": "United Kingdom",
+        "summary_text": "Patient presenting with Severe bilateral knee osteoarthritis Grade 4 with continuous resting pain and reduced walking tolerance under 100 meters.. Seeking specialist evaluation in India, Germany."
+      },
+      "selected_provider_id": null,
+      "selected_quote_id": null,
+      "booking_id": null,
+      "document_ids": [
+        "a3ae407f-69f6-5036-a3a0-ce136834b176",
+        "f25cd379-52c1-5f38-a402-fb2119c113c0"
+      ],
+      "created_at": "2026-11-02T20:02:23.717969+00:00",
+      "updated_at": "2026-11-13T20:02:23.717969+00:00"
+    },
+    {
+      "case_id": "78cf676f-2e17-5128-8af8-8323cf8412c6",
+      "patient_id": "0345aebd-6781-5799-8737-76f949b03327",
+      "treatment_category": "oncology",
+      "condition_description": "Localized adenocarcinoma of the prostate (Gleason 3+4=7, PSA 7.8 ng/mL). Patient requests nerve-sparing robotic resection.",
+      "condition_structured": {
+        "icd10": "C61",
+        "condition": "Prostate Adenocarcinoma Intermediate Risk"
+      },
+      "preferred_destinations": [
+        "Thailand",
+        "India",
+        "Germany"
+      ],
+      "preferred_timeline": "Within 4 weeks",
+      "budget_range": {
+        "min_amount": 7000.0,
+        "max_amount": 16000.0,
+        "currency": "USD"
+      },
+      "urgency_level": "soon",
+      "status": "quotes_received",
+      "case_brief": {
+        "brief_id": "6158e1c2-619a-52c1-a6d0-38971bd4fa5b",
+        "primary_condition": "Prostate Adenocarcinoma Intermediate Risk",
+        "icd10_code": "C61",
+        "urgency": "soon",
+        "recommended_procedures": [
+          "Da Vinci Xi Robotic Radical Prostatectomy"
+        ],
+        "key_clinical_findings": [
+          "Confirmed Prostate Adenocarcinoma Intermediate Risk",
+          "Medically stable for international travel"
+        ],
+        "patient_age_group": "50-60",
+        "patient_gender": "female",
+        "patient_country_of_origin": "United Arab Emirates",
+        "summary_text": "Patient presenting with Localized adenocarcinoma of the prostate (Gleason 3+4=7, PSA 7.8 ng/mL). Patient requests nerve-sparing robotic resection.. Seeking specialist evaluation in Thailand, India, Germany."
+      },
+      "selected_provider_id": null,
+      "selected_quote_id": null,
+      "booking_id": null,
+      "document_ids": [
+        "c26f8a58-eeaa-5dd7-8e0d-b4734e148e9b",
+        "04916edc-4753-5aa8-bac7-f696b6608857"
+      ],
+      "created_at": "2026-11-03T20:02:23.717969+00:00",
+      "updated_at": "2026-11-13T20:02:23.717969+00:00"
+    },
+    {
+      "case_id": "83a32c67-5c3c-5c66-89ab-2b0cf6fce1e2",
+      "patient_id": "e9baff29-18d7-5628-b1fb-eb0f51236e18",
+      "treatment_category": "dental",
+      "condition_description": "Complete maxillary and mandibular edentulism and severe periodontitis. Seeking All-on-4 full arch rehabilitation.",
+      "condition_structured": {
+        "icd10": "K08.1",
+        "condition": "Severe Chronic Generalized Periodontitis & Partial Edentulism"
+      },
+      "preferred_destinations": [
+        "Turkey",
+        "India"
+      ],
+      "preferred_timeline": "Within 4 weeks",
+      "budget_range": {
+        "min_amount": 3000.0,
+        "max_amount": 8000.0,
+        "currency": "USD"
+      },
+      "urgency_level": "routine",
+      "status": "quotes_received",
+      "case_brief": {
+        "brief_id": "27213351-2b73-5d98-b4bc-651f6cd43fe0",
+        "primary_condition": "Severe Chronic Generalized Periodontitis & Partial Edentulism",
+        "icd10_code": "K08.1",
+        "urgency": "routine",
+        "recommended_procedures": [
+          "All-on-4 Immediate Loading Dental Implants (Upper & Lower)"
+        ],
+        "key_clinical_findings": [
+          "Confirmed Severe Chronic Generalized Periodontitis & Partial Edentulism",
+          "Medically stable for international travel"
+        ],
+        "patient_age_group": "50-60",
+        "patient_gender": "male",
+        "patient_country_of_origin": "France",
+        "summary_text": "Patient presenting with Complete maxillary and mandibular edentulism and severe periodontitis. Seeking All-on-4 full arch rehabilitation.. Seeking specialist evaluation in Turkey, India."
+      },
+      "selected_provider_id": null,
+      "selected_quote_id": null,
+      "booking_id": null,
+      "document_ids": [
+        "3252b99c-c026-5951-8019-e53e7eb2d598",
+        "a0500caf-eba8-545e-b325-16bb13c432d7"
+      ],
+      "created_at": "2026-11-04T20:02:23.717969+00:00",
+      "updated_at": "2026-11-13T20:02:23.717969+00:00"
+    },
+    {
+      "case_id": "e2f924b4-b594-5151-8657-b4bdba2dfcd4",
+      "patient_id": "16cab44f-3226-5f1b-a2d1-c4e1c2b3fb34",
+      "treatment_category": "ayush",
+      "condition_description": "Metabolic syndrome, non-alcoholic fatty liver (NAFLD), chronic burnout, and joint stiffness. Looking for 21-day residential Panchakarma.",
+      "condition_structured": {
+        "icd10": "E88.81",
+        "condition": "Metabolic Syndrome & Chronic Fatigue Syndrome"
+      },
+      "preferred_destinations": [
+        "India"
+      ],
+      "preferred_timeline": "Within 4 weeks",
+      "budget_range": {
+        "min_amount": 1500.0,
+        "max_amount": 4000.0,
+        "currency": "USD"
+      },
+      "urgency_level": "routine",
+      "status": "quotes_received",
+      "case_brief": {
+        "brief_id": "40476e9b-306b-5999-bad8-c8f155164bb6",
+        "primary_condition": "Metabolic Syndrome & Chronic Fatigue Syndrome",
+        "icd10_code": "E88.81",
+        "urgency": "routine",
+        "recommended_procedures": [
+          "Classical 21-Day Ayurvedic Panchakarma Therapy"
+        ],
+        "key_clinical_findings": [
+          "Confirmed Metabolic Syndrome & Chronic Fatigue Syndrome",
+          "Medically stable for international travel"
+        ],
+        "patient_age_group": "50-60",
+        "patient_gender": "female",
+        "patient_country_of_origin": "Kenya",
+        "summary_text": "Patient presenting with Metabolic syndrome, non-alcoholic fatty liver (NAFLD), chronic burnout, and joint stiffness. Looking for 21-day residential Panchakarma.. Seeking specialist evaluation in India."
+      },
+      "selected_provider_id": null,
+      "selected_quote_id": null,
+      "booking_id": null,
+      "document_ids": [
+        "ef5a8f25-8d1e-5809-a770-4964f1eddd23",
+        "b60ac3db-44c3-5f7e-afba-98309c94a02f"
+      ],
+      "created_at": "2026-11-05T20:02:23.717969+00:00",
+      "updated_at": "2026-11-13T20:02:23.717969+00:00"
+    }
+  ],
+  "sample_quotes": [
+    {
+      "quote_id": "bf7816c5-4ef5-5f19-9ece-03ac77e862cf",
+      "case_id": "fdcb0cd2-a3a3-5299-903d-4283f693d01a",
+      "provider_id": "91ea4398-0a45-5c49-9106-fc2f82fe54b9",
+      "doctor_id": "1969d29d-2bec-5505-a225-f1db5eee52a1",
+      "status": "submitted",
+      "line_items": [
+        {
+          "category": "procedure",
+          "description": "Primary Surgical Procedure & Operating Theatre Charges",
+          "amount": 3480.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Includes surgeon, assistant surgeon, and anesthesiologist fees"
+        },
+        {
+          "category": "hospital_stay",
+          "description": "In-Patient Stay (8 nights, Private Deluxe Room)",
+          "amount": 1450.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Includes nursing care, room charges, and dietitian meals"
+        },
+        {
+          "category": "diagnostics",
+          "description": "Pre-operative Diagnostic Workup & Lab Investigations",
+          "amount": 580.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Blood panels, imaging, cross-matching, and pathology"
+        },
+        {
+          "category": "travel",
+          "description": "Airport Transfers & Language Concierge Service",
+          "amount": 290.0,
+          "currency": "USD",
+          "is_optional": true,
+          "notes": "VIP airport pick-up/drop and dedicated patient coordinator"
+        }
+      ],
+      "total_amount": 5800.0,
+      "currency": "USD",
+      "converted_amount": 5800.0,
+      "patient_currency": "USD",
+      "estimated_stay_days": 8,
+      "room_category": "Private Deluxe Room",
+      "inclusions": [
+        "Surgeon & Anesthesia Fees",
+        "Operating Room & Recovery",
+        "8 Days Inpatient Accommodation",
+        "Pre-op & Post-op Standard Medications",
+        "Post-discharge Follow-up Consultation"
+      ],
+      "exclusions": [
+        "Airfare & Visa Fees",
+        "Extended ICU Stay beyond clinical protocol",
+        "Unrelated pre-existing chronic medications"
+      ],
+      "terms_conditions": "Quote valid for 60 days. Final pricing subject to in-person diagnostic confirmation.",
+      "valid_until": "2026-12-30",
+      "created_at": "2026-11-05T20:02:23.717969+00:00",
+      "updated_at": "2026-11-06T20:02:23.717969+00:00",
+      "notes": "Prepared by International Patient Desk at Apollo Hospitals Chennai"
+    },
+    {
+      "quote_id": "cf5b06d4-072d-534a-92da-75819fec6cc1",
+      "case_id": "fdcb0cd2-a3a3-5299-903d-4283f693d01a",
+      "provider_id": "2abffe14-c196-5142-9bfd-96cce0719ac2",
+      "doctor_id": "8cae3b64-383a-5756-a331-247ddb708670",
+      "status": "submitted",
+      "line_items": [
+        {
+          "category": "procedure",
+          "description": "Primary Surgical Procedure & Operating Theatre Charges",
+          "amount": 4920.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Includes surgeon, assistant surgeon, and anesthesiologist fees"
+        },
+        {
+          "category": "hospital_stay",
+          "description": "In-Patient Stay (9 nights, Executive Suite)",
+          "amount": 2050.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Includes nursing care, room charges, and dietitian meals"
+        },
+        {
+          "category": "diagnostics",
+          "description": "Pre-operative Diagnostic Workup & Lab Investigations",
+          "amount": 820.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Blood panels, imaging, cross-matching, and pathology"
+        },
+        {
+          "category": "travel",
+          "description": "Airport Transfers & Language Concierge Service",
+          "amount": 410.0,
+          "currency": "USD",
+          "is_optional": true,
+          "notes": "VIP airport pick-up/drop and dedicated patient coordinator"
+        }
+      ],
+      "total_amount": 8200.0,
+      "currency": "USD",
+      "converted_amount": 8200.0,
+      "patient_currency": "USD",
+      "estimated_stay_days": 9,
+      "room_category": "Executive Suite",
+      "inclusions": [
+        "Surgeon & Anesthesia Fees",
+        "Operating Room & Recovery",
+        "9 Days Inpatient Accommodation",
+        "Pre-op & Post-op Standard Medications",
+        "Post-discharge Follow-up Consultation"
+      ],
+      "exclusions": [
+        "Airfare & Visa Fees",
+        "Extended ICU Stay beyond clinical protocol",
+        "Unrelated pre-existing chronic medications"
+      ],
+      "terms_conditions": "Quote valid for 60 days. Final pricing subject to in-person diagnostic confirmation.",
+      "valid_until": "2026-12-30",
+      "created_at": "2026-11-06T20:02:23.717969+00:00",
+      "updated_at": "2026-11-07T20:02:23.717969+00:00",
+      "notes": "Prepared by International Patient Desk at Bumrungrad International Hospital"
+    },
+    {
+      "quote_id": "6bdd4011-bdfa-5dd8-81f5-fe3e4c7a3d1b",
+      "case_id": "38cd78c1-f547-55d0-b13e-9ced9b2db7c3",
+      "provider_id": "788cc62b-a3ec-5552-b657-deacdfc315d9",
+      "doctor_id": "a608fdeb-f5a0-5266-8481-5b6b768c2770",
+      "status": "submitted",
+      "line_items": [
+        {
+          "category": "procedure",
+          "description": "Primary Surgical Procedure & Operating Theatre Charges",
+          "amount": 3720.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Includes surgeon, assistant surgeon, and anesthesiologist fees"
+        },
+        {
+          "category": "hospital_stay",
+          "description": "In-Patient Stay (5 nights, Private Room)",
+          "amount": 1550.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Includes nursing care, room charges, and dietitian meals"
+        },
+        {
+          "category": "diagnostics",
+          "description": "Pre-operative Diagnostic Workup & Lab Investigations",
+          "amount": 620.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Blood panels, imaging, cross-matching, and pathology"
+        },
+        {
+          "category": "travel",
+          "description": "Airport Transfers & Language Concierge Service",
+          "amount": 310.0,
+          "currency": "USD",
+          "is_optional": true,
+          "notes": "VIP airport pick-up/drop and dedicated patient coordinator"
+        }
+      ],
+      "total_amount": 6200.0,
+      "currency": "USD",
+      "converted_amount": 6200.0,
+      "patient_currency": "USD",
+      "estimated_stay_days": 5,
+      "room_category": "Private Room",
+      "inclusions": [
+        "Surgeon & Anesthesia Fees",
+        "Operating Room & Recovery",
+        "5 Days Inpatient Accommodation",
+        "Pre-op & Post-op Standard Medications",
+        "Post-discharge Follow-up Consultation"
+      ],
+      "exclusions": [
+        "Airfare & Visa Fees",
+        "Extended ICU Stay beyond clinical protocol",
+        "Unrelated pre-existing chronic medications"
+      ],
+      "terms_conditions": "Quote valid for 60 days. Final pricing subject to in-person diagnostic confirmation.",
+      "valid_until": "2026-12-30",
+      "created_at": "2026-11-07T20:02:23.717969+00:00",
+      "updated_at": "2026-11-08T20:02:23.717969+00:00",
+      "notes": "Prepared by International Patient Desk at Medanta The Medicity"
+    },
+    {
+      "quote_id": "34da27a5-82ac-5fa2-bc8c-9126489aa976",
+      "case_id": "38cd78c1-f547-55d0-b13e-9ced9b2db7c3",
+      "provider_id": "d1092756-36e2-5479-b4d8-2a41ac31cbf0",
+      "doctor_id": "ee6e61de-b43b-547a-a30c-58f2bef3cb57",
+      "status": "submitted",
+      "line_items": [
+        {
+          "category": "procedure",
+          "description": "Primary Surgical Procedure & Operating Theatre Charges",
+          "amount": 6900.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Includes surgeon, assistant surgeon, and anesthesiologist fees"
+        },
+        {
+          "category": "hospital_stay",
+          "description": "In-Patient Stay (6 nights, Single Patient Room)",
+          "amount": 2875.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Includes nursing care, room charges, and dietitian meals"
+        },
+        {
+          "category": "diagnostics",
+          "description": "Pre-operative Diagnostic Workup & Lab Investigations",
+          "amount": 1150.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Blood panels, imaging, cross-matching, and pathology"
+        },
+        {
+          "category": "travel",
+          "description": "Airport Transfers & Language Concierge Service",
+          "amount": 575.0,
+          "currency": "USD",
+          "is_optional": true,
+          "notes": "VIP airport pick-up/drop and dedicated patient coordinator"
+        }
+      ],
+      "total_amount": 11500.0,
+      "currency": "USD",
+      "converted_amount": 11500.0,
+      "patient_currency": "USD",
+      "estimated_stay_days": 6,
+      "room_category": "Single Patient Room",
+      "inclusions": [
+        "Surgeon & Anesthesia Fees",
+        "Operating Room & Recovery",
+        "6 Days Inpatient Accommodation",
+        "Pre-op & Post-op Standard Medications",
+        "Post-discharge Follow-up Consultation"
+      ],
+      "exclusions": [
+        "Airfare & Visa Fees",
+        "Extended ICU Stay beyond clinical protocol",
+        "Unrelated pre-existing chronic medications"
+      ],
+      "terms_conditions": "Quote valid for 60 days. Final pricing subject to in-person diagnostic confirmation.",
+      "valid_until": "2026-12-30",
+      "created_at": "2026-11-08T20:02:23.717969+00:00",
+      "updated_at": "2026-11-09T20:02:23.717969+00:00",
+      "notes": "Prepared by International Patient Desk at Charité Berlin"
+    },
+    {
+      "quote_id": "56f3118e-f376-5bd7-a87d-985998938ab9",
+      "case_id": "78cf676f-2e17-5128-8af8-8323cf8412c6",
+      "provider_id": "2abffe14-c196-5142-9bfd-96cce0719ac2",
+      "doctor_id": "3930862a-4198-5259-862b-8f81c684ba33",
+      "status": "submitted",
+      "line_items": [
+        {
+          "category": "procedure",
+          "description": "Primary Surgical Procedure & Operating Theatre Charges",
+          "amount": 7080.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Includes surgeon, assistant surgeon, and anesthesiologist fees"
+        },
+        {
+          "category": "hospital_stay",
+          "description": "In-Patient Stay (4 nights, Executive Suite)",
+          "amount": 2950.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Includes nursing care, room charges, and dietitian meals"
+        },
+        {
+          "category": "diagnostics",
+          "description": "Pre-operative Diagnostic Workup & Lab Investigations",
+          "amount": 1180.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Blood panels, imaging, cross-matching, and pathology"
+        },
+        {
+          "category": "travel",
+          "description": "Airport Transfers & Language Concierge Service",
+          "amount": 590.0,
+          "currency": "USD",
+          "is_optional": true,
+          "notes": "VIP airport pick-up/drop and dedicated patient coordinator"
+        }
+      ],
+      "total_amount": 11800.0,
+      "currency": "USD",
+      "converted_amount": 11800.0,
+      "patient_currency": "USD",
+      "estimated_stay_days": 4,
+      "room_category": "Executive Suite",
+      "inclusions": [
+        "Surgeon & Anesthesia Fees",
+        "Operating Room & Recovery",
+        "4 Days Inpatient Accommodation",
+        "Pre-op & Post-op Standard Medications",
+        "Post-discharge Follow-up Consultation"
+      ],
+      "exclusions": [
+        "Airfare & Visa Fees",
+        "Extended ICU Stay beyond clinical protocol",
+        "Unrelated pre-existing chronic medications"
+      ],
+      "terms_conditions": "Quote valid for 60 days. Final pricing subject to in-person diagnostic confirmation.",
+      "valid_until": "2026-12-30",
+      "created_at": "2026-11-09T20:02:23.717969+00:00",
+      "updated_at": "2026-11-10T20:02:23.717969+00:00",
+      "notes": "Prepared by International Patient Desk at Bumrungrad International Hospital"
+    },
+    {
+      "quote_id": "1c6ccd74-7596-5674-9488-5e5d820e51ec",
+      "case_id": "78cf676f-2e17-5128-8af8-8323cf8412c6",
+      "provider_id": "91ea4398-0a45-5c49-9106-fc2f82fe54b9",
+      "doctor_id": "ba7a4a77-644d-588f-82f9-df884185e67d",
+      "status": "submitted",
+      "line_items": [
+        {
+          "category": "procedure",
+          "description": "Primary Surgical Procedure & Operating Theatre Charges",
+          "amount": 5100.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Includes surgeon, assistant surgeon, and anesthesiologist fees"
+        },
+        {
+          "category": "hospital_stay",
+          "description": "In-Patient Stay (4 nights, Deluxe Room)",
+          "amount": 2125.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Includes nursing care, room charges, and dietitian meals"
+        },
+        {
+          "category": "diagnostics",
+          "description": "Pre-operative Diagnostic Workup & Lab Investigations",
+          "amount": 850.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Blood panels, imaging, cross-matching, and pathology"
+        },
+        {
+          "category": "travel",
+          "description": "Airport Transfers & Language Concierge Service",
+          "amount": 425.0,
+          "currency": "USD",
+          "is_optional": true,
+          "notes": "VIP airport pick-up/drop and dedicated patient coordinator"
+        }
+      ],
+      "total_amount": 8500.0,
+      "currency": "USD",
+      "converted_amount": 8500.0,
+      "patient_currency": "USD",
+      "estimated_stay_days": 4,
+      "room_category": "Deluxe Room",
+      "inclusions": [
+        "Surgeon & Anesthesia Fees",
+        "Operating Room & Recovery",
+        "4 Days Inpatient Accommodation",
+        "Pre-op & Post-op Standard Medications",
+        "Post-discharge Follow-up Consultation"
+      ],
+      "exclusions": [
+        "Airfare & Visa Fees",
+        "Extended ICU Stay beyond clinical protocol",
+        "Unrelated pre-existing chronic medications"
+      ],
+      "terms_conditions": "Quote valid for 60 days. Final pricing subject to in-person diagnostic confirmation.",
+      "valid_until": "2026-12-30",
+      "created_at": "2026-11-10T20:02:23.717969+00:00",
+      "updated_at": "2026-11-11T20:02:23.717969+00:00",
+      "notes": "Prepared by International Patient Desk at Apollo Hospitals Chennai"
+    },
+    {
+      "quote_id": "2c20229f-cfdc-5734-a7c5-9d9ddea5361b",
+      "case_id": "83a32c67-5c3c-5c66-89ab-2b0cf6fce1e2",
+      "provider_id": "d1e278ba-2323-5dac-9c53-74e3b24f7ea4",
+      "doctor_id": "0f6f69c0-4d14-5b43-88b4-ca2d85378884",
+      "status": "submitted",
+      "line_items": [
+        {
+          "category": "procedure",
+          "description": "Primary Surgical Procedure & Operating Theatre Charges",
+          "amount": 2880.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Includes surgeon, assistant surgeon, and anesthesiologist fees"
+        },
+        {
+          "category": "hospital_stay",
+          "description": "In-Patient Stay (7 nights, Standard Private Room)",
+          "amount": 1200.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Includes nursing care, room charges, and dietitian meals"
+        },
+        {
+          "category": "diagnostics",
+          "description": "Pre-operative Diagnostic Workup & Lab Investigations",
+          "amount": 480.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Blood panels, imaging, cross-matching, and pathology"
+        },
+        {
+          "category": "travel",
+          "description": "Airport Transfers & Language Concierge Service",
+          "amount": 240.0,
+          "currency": "USD",
+          "is_optional": true,
+          "notes": "VIP airport pick-up/drop and dedicated patient coordinator"
+        }
+      ],
+      "total_amount": 4800.0,
+      "currency": "USD",
+      "converted_amount": 4800.0,
+      "patient_currency": "USD",
+      "estimated_stay_days": 7,
+      "room_category": "Standard Private Room",
+      "inclusions": [
+        "Surgeon & Anesthesia Fees",
+        "Operating Room & Recovery",
+        "7 Days Inpatient Accommodation",
+        "Pre-op & Post-op Standard Medications",
+        "Post-discharge Follow-up Consultation"
+      ],
+      "exclusions": [
+        "Airfare & Visa Fees",
+        "Extended ICU Stay beyond clinical protocol",
+        "Unrelated pre-existing chronic medications"
+      ],
+      "terms_conditions": "Quote valid for 60 days. Final pricing subject to in-person diagnostic confirmation.",
+      "valid_until": "2026-12-30",
+      "created_at": "2026-11-11T20:02:23.717969+00:00",
+      "updated_at": "2026-11-12T20:02:23.717969+00:00",
+      "notes": "Prepared by International Patient Desk at Medicana International Istanbul"
+    },
+    {
+      "quote_id": "0cf5eeca-1406-5c9f-8be2-4f5eecd9dc37",
+      "case_id": "e2f924b4-b594-5151-8657-b4bdba2dfcd4",
+      "provider_id": "4789146b-0cbc-57fe-89d9-9aff861f2322",
+      "doctor_id": "6f22697b-49f7-5492-a876-837d469c870e",
+      "status": "submitted",
+      "line_items": [
+        {
+          "category": "procedure",
+          "description": "Primary Surgical Procedure & Operating Theatre Charges",
+          "amount": 1440.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Includes surgeon, assistant surgeon, and anesthesiologist fees"
+        },
+        {
+          "category": "hospital_stay",
+          "description": "In-Patient Stay (21 nights, Wellness Ayurveda Suite)",
+          "amount": 600.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Includes nursing care, room charges, and dietitian meals"
+        },
+        {
+          "category": "diagnostics",
+          "description": "Pre-operative Diagnostic Workup & Lab Investigations",
+          "amount": 240.0,
+          "currency": "USD",
+          "is_optional": false,
+          "notes": "Blood panels, imaging, cross-matching, and pathology"
+        },
+        {
+          "category": "travel",
+          "description": "Airport Transfers & Language Concierge Service",
+          "amount": 120.0,
+          "currency": "USD",
+          "is_optional": true,
+          "notes": "VIP airport pick-up/drop and dedicated patient coordinator"
+        }
+      ],
+      "total_amount": 2400.0,
+      "currency": "USD",
+      "converted_amount": 2400.0,
+      "patient_currency": "USD",
+      "estimated_stay_days": 21,
+      "room_category": "Wellness Ayurveda Suite",
+      "inclusions": [
+        "Surgeon & Anesthesia Fees",
+        "Operating Room & Recovery",
+        "21 Days Inpatient Accommodation",
+        "Pre-op & Post-op Standard Medications",
+        "Post-discharge Follow-up Consultation"
+      ],
+      "exclusions": [
+        "Airfare & Visa Fees",
+        "Extended ICU Stay beyond clinical protocol",
+        "Unrelated pre-existing chronic medications"
+      ],
+      "terms_conditions": "Quote valid for 60 days. Final pricing subject to in-person diagnostic confirmation.",
+      "valid_until": "2026-12-30",
+      "created_at": "2026-11-12T20:02:23.717969+00:00",
+      "updated_at": "2026-11-13T20:02:23.717969+00:00",
+      "notes": "Prepared by International Patient Desk at Aster CMI Hospital"
+    }
+  ],
+  "sample_reviews": [
+    {
+      "review_id": "86829f36-db26-52e3-b028-6b7ce879740b",
+      "patient_id": "f4544f88-ffd6-5faf-b27a-572b0125789d",
+      "case_id": "fdcb0cd2-a3a3-5299-903d-4283f693d01a",
+      "provider_id": "91ea4398-0a45-5c49-9106-fc2f82fe54b9",
+      "doctor_id": "1969d29d-2bec-5505-a225-f1db5eee52a1",
+      "rating_overall": 5,
+      "rating_treatment": 5,
+      "rating_communication": 5,
+      "rating_facilities": 5,
+      "rating_value": 5,
+      "title": "Life-saving CABG surgery with Apollo Chennai",
+      "content": "Traveled from the US for quadruple bypass. Dr. Sengottuvelu and the entire cardiac team were extraordinary. Saved over $90,000 compared to US quotes with world-class bedside manner.",
+      "is_verified_patient": true,
+      "is_published": true,
+      "created_at": "2026-10-16T20:02:23.717969+00:00",
+      "response_from_provider": "Thank you Mr. Smith. It was an honor to care for you."
+    },
+    {
+      "review_id": "a43c20fe-b6c7-5200-b447-589074b8db25",
+      "patient_id": "03bfdb74-6b04-5c99-a981-cd5b4b30985d",
+      "case_id": "38cd78c1-f547-55d0-b13e-9ced9b2db7c3",
+      "provider_id": "788cc62b-a3ec-5552-b657-deacdfc315d9",
+      "doctor_id": "a608fdeb-f5a0-5266-8481-5b6b768c2770",
+      "rating_overall": 5,
+      "rating_treatment": 5,
+      "rating_communication": 4,
+      "rating_facilities": 5,
+      "rating_value": 5,
+      "title": "Walking pain-free after bilateral robotic knee replacement",
+      "content": "I was terrified of joint replacement until I met Dr. Rajgopal at Medanta. Was up and walking 6 hours post-surgery. The concierge team handled our medical visa and hotel booking seamlessly.",
+      "is_verified_patient": true,
+      "is_published": true,
+      "created_at": "2026-10-18T20:02:23.717969+00:00",
+      "response_from_provider": "Delighted to hear about your swift recovery!"
+    },
+    {
+      "review_id": "9744eeed-8ae7-581a-b8fe-74acd5501311",
+      "patient_id": "f4544f88-ffd6-5faf-b27a-572b0125789d",
+      "case_id": "fdcb0cd2-a3a3-5299-903d-4283f693d01a",
+      "provider_id": "2abffe14-c196-5142-9bfd-96cce0719ac2",
+      "doctor_id": "8cae3b64-383a-5756-a331-247ddb708670",
+      "rating_overall": 5,
+      "rating_treatment": 5,
+      "rating_communication": 5,
+      "rating_facilities": 5,
+      "rating_value": 4,
+      "title": "Five-star hospital experience at Bumrungrad",
+      "content": "Bumrungrad feels more like a luxury resort than a hospital. Every nurse spoke fluent English, medical technology was superior to what I have at home in Seattle.",
+      "is_verified_patient": true,
+      "is_published": true,
+      "created_at": "2026-10-20T20:02:23.717969+00:00",
+      "response_from_provider": "We appreciate your kind feedback and wish you continued wellness."
+    },
+    {
+      "review_id": "b8afc907-8b28-508e-9aab-1f4b61a9c9a5",
+      "patient_id": "0345aebd-6781-5799-8737-76f949b03327",
+      "case_id": "78cf676f-2e17-5128-8af8-8323cf8412c6",
+      "provider_id": "2abffe14-c196-5142-9bfd-96cce0719ac2",
+      "doctor_id": "3930862a-4198-5259-862b-8f81c684ba33",
+      "rating_overall": 5,
+      "rating_treatment": 5,
+      "rating_communication": 5,
+      "rating_facilities": 5,
+      "rating_value": 5,
+      "title": "Robotic prostatectomy with zero complications",
+      "content": "Traveled from France to Bangkok for Da Vinci prostate surgery. Clear margins, full continence restored within 3 weeks. Absolutely world-class oncology care.",
+      "is_verified_patient": true,
+      "is_published": true,
+      "created_at": "2026-10-22T20:02:23.717969+00:00",
+      "response_from_provider": "Thank you for trusting our robotic surgical center."
+    },
+    {
+      "review_id": "936c7895-a3bb-5a6e-bc9a-a01654867583",
+      "patient_id": "e9baff29-18d7-5628-b1fb-eb0f51236e18",
+      "case_id": "83a32c67-5c3c-5c66-89ab-2b0cf6fce1e2",
+      "provider_id": "d1e278ba-2323-5dac-9c53-74e3b24f7ea4",
+      "doctor_id": "0f6f69c0-4d14-5b43-88b4-ca2d85378884",
+      "rating_overall": 5,
+      "rating_treatment": 5,
+      "rating_communication": 5,
+      "rating_facilities": 5,
+      "rating_value": 5,
+      "title": "Full mouth All-on-4 dental transformation in Istanbul",
+      "content": "Had both upper and lower arches done at Medicana Istanbul. Beautiful clinic, painless surgery, and a Hollywood smile at 25% of the UK price.",
+      "is_verified_patient": true,
+      "is_published": true,
+      "created_at": "2026-10-24T20:02:23.717969+00:00",
+      "response_from_provider": "Keep smiling, we are thrilled with your result!"
+    },
+    {
+      "review_id": "ce59c061-8d18-554c-8248-a5241ab9d210",
+      "patient_id": "16cab44f-3226-5f1b-a2d1-c4e1c2b3fb34",
+      "case_id": "e2f924b4-b594-5151-8657-b4bdba2dfcd4",
+      "provider_id": "4789146b-0cbc-57fe-89d9-9aff861f2322",
+      "doctor_id": "6f22697b-49f7-5492-a876-837d469c870e",
+      "rating_overall": 5,
+      "rating_treatment": 5,
+      "rating_communication": 5,
+      "rating_facilities": 5,
+      "rating_value": 5,
+      "title": "Authentic 21-day Panchakarma cured my chronic exhaustion",
+      "content": "The classical treatments at Aster CMI's AYUSH center completely reset my digestion and sleep. Truly holistic and grounded in ancient medical wisdom.",
+      "is_verified_patient": true,
+      "is_published": true,
+      "created_at": "2026-10-26T20:02:23.717969+00:00",
+      "response_from_provider": "Namaste. May this renewed balance stay with you."
+    },
+    {
+      "review_id": "2c554ba4-0739-5f77-9a9b-86787b8b6713",
+      "patient_id": "03bfdb74-6b04-5c99-a981-cd5b4b30985d",
+      "case_id": "38cd78c1-f547-55d0-b13e-9ced9b2db7c3",
+      "provider_id": "d1092756-36e2-5479-b4d8-2a41ac31cbf0",
+      "doctor_id": "ee6e61de-b43b-547a-a30c-58f2bef3cb57",
+      "rating_overall": 5,
+      "rating_treatment": 5,
+      "rating_communication": 4,
+      "rating_facilities": 5,
+      "rating_value": 4,
+      "title": "Neurosurgical perfection at Charité Berlin",
+      "content": "Traveled from the UK for complex disc replacement. German clinical discipline and surgical precision are unmatched.",
+      "is_verified_patient": true,
+      "is_published": true,
+      "created_at": "2026-10-28T20:02:23.717969+00:00",
+      "response_from_provider": "Vielen Dank for your feedback."
+    },
+    {
+      "review_id": "cbbc93c7-6cff-5dba-a1d4-fec011dde4c1",
+      "patient_id": "f4544f88-ffd6-5faf-b27a-572b0125789d",
+      "case_id": "fdcb0cd2-a3a3-5299-903d-4283f693d01a",
+      "provider_id": "317c38ed-1602-5aeb-9c3e-1bf037a3771d",
+      "doctor_id": "fa28cdaf-5a00-54d1-b782-6602705d76d8",
+      "rating_overall": 5,
+      "rating_treatment": 5,
+      "rating_communication": 5,
+      "rating_facilities": 5,
+      "rating_value": 5,
+      "title": "Dr. Naresh Trehan is a legendary heart surgeon",
+      "content": "Father had high-risk redo-bypass at Medanta. The ICU nurses and post-op care team are angels on earth.",
+      "is_verified_patient": true,
+      "is_published": true,
+      "created_at": "2026-10-30T20:02:23.717969+00:00",
+      "response_from_provider": "Our highest reward is seeing patients return to their families healthy."
+    },
+    {
+      "review_id": "d2f7068d-6278-5faf-aade-71c088fa31c5",
+      "patient_id": "0345aebd-6781-5799-8737-76f949b03327",
+      "case_id": "78cf676f-2e17-5128-8af8-8323cf8412c6",
+      "provider_id": "cf806512-368e-5fac-8768-3c6520d7345d",
+      "doctor_id": "d91d2085-4edf-512d-b7b1-ce55e17f5fc5",
+      "rating_overall": 5,
+      "rating_treatment": 5,
+      "rating_communication": 5,
+      "rating_facilities": 5,
+      "rating_value": 5,
+      "title": "Targeted oncology care at Acibadem Maslak",
+      "content": "Istanbul has emerged as a powerhouse for modern oncology. CyberKnife session was completely painless and effective.",
+      "is_verified_patient": true,
+      "is_published": true,
+      "created_at": "2026-11-01T20:02:23.717969+00:00",
+      "response_from_provider": "Wishing you continued strength and health."
+    },
+    {
+      "review_id": "49c6bd0d-b5fd-5fbd-a6d0-06b18340ede5",
+      "patient_id": "f4544f88-ffd6-5faf-b27a-572b0125789d",
+      "case_id": "fdcb0cd2-a3a3-5299-903d-4283f693d01a",
+      "provider_id": "3a224197-8722-5879-b4bd-8e5b6b521ae4",
+      "doctor_id": "7c2b746e-0d55-588f-bf28-364f36893ae3",
+      "rating_overall": 5,
+      "rating_treatment": 5,
+      "rating_communication": 5,
+      "rating_facilities": 5,
+      "rating_value": 4,
+      "title": "Mount Elizabeth Orchard — Singapore's gold standard",
+      "content": "Complex coronary stenting executed flawlessly. The cleanliness, nursing ratios, and medical technology are peerless.",
+      "is_verified_patient": true,
+      "is_published": true,
+      "created_at": "2026-11-03T20:02:23.717969+00:00",
+      "response_from_provider": "Thank you for choosing Mount Elizabeth."
+    }
+  ]
+}

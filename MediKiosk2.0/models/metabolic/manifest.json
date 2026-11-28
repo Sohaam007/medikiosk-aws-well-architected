@@ -1,0 +1,43 @@
+{
+  "manifest_schema_version": "1.0",
+  "feature_id": "F-016",
+  "model_id": "medikiosk-metabolic",
+  "model_version": "1.0.0",
+  "slot_id": "metabolic-idrs-v1",
+  "artifact_format": "deterministic-calibrated-formula",
+  "runtime_modes": {
+    "default": {
+      "mode": "offline-calibrated",
+      "runtime_version": "metabolic-baseline-v1",
+      "network": false,
+      "description": "Deterministic calibrated IDRS/ADA equation; zero external I/O."
+    }
+  },
+  "input_schema": {
+    "feature_count": 6,
+    "features": [
+      { "name": "Age", "type": "float", "unit": "years", "range": [18, 100], "default": 45.0 },
+      { "name": "BMI", "type": "float", "unit": "kg/m2", "range": [12.0, 60.0], "default": 24.0 },
+      { "name": "Waist_Circumference_cm", "type": "float", "unit": "cm", "range": [50.0, 160.0], "default": 85.0 },
+      { "name": "Fasting_Glucose_mg_dL", "type": "float", "unit": "mg/dL", "range": [50.0, 500.0], "default": 95.0 },
+      { "name": "Physical_Activity", "type": "int", "unit": "category (0=vigorous, 1=moderate, 2=sedentary)", "range": [0, 2], "default": 1 },
+      { "name": "Family_History_DM", "type": "int", "unit": "category (0=no, 1=one parent, 2=both)", "range": [0, 2], "default": 0 }
+    ],
+    "unknown_feature_behavior": "ignore unknown keys; use defaults for missing"
+  },
+  "safety_boundaries": {
+    "critical_threshold": {
+      "fasting_glucose_mg_dl": 350.0,
+      "veto_action": "escalate immediately to emergency clinician review"
+    },
+    "screening_only": true,
+    "clinician_review_required": true,
+    "forbidden_automations": ["diagnosis", "insulin prescription", "booking", "payment"]
+  },
+  "visualization": {
+    "scene_id": "metabolic.pancreas-liver",
+    "highlight_targets": ["PANCREAS", "LIVER", "VASCULAR_BED"],
+    "fallback_2d": "PancreasLiverDiagram"
+  },
+  "rollback_version": "metabolic-baseline-v1"
+}

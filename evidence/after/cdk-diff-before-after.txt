@@ -1,0 +1,584 @@
+﻿node.exe : Unknown option(s): --all. These will be ignored. Run 'cdk --help' to see available options.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unknown option(...ilable options.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+start: Building MediKioskVpcStack Template
+success: Built MediKioskVpcStack Template
+start: Publishing MediKioskVpcStack Template (368138022407-ap-southeast-2-1261036f)
+success: Published MediKioskVpcStack Template (368138022407-ap-southeast-2-1261036f)
+Hold on while we create a read-only change set to get a diff with accurate replacement information (use 
+--method=template to use a less accurate but faster template-only diff)
+
+Stack MediKioskVpcStack (aws://368138022407/ap-southeast-2)
+IAM Statement Changes
+┌───┬───────────────────────────┬────────┬─────────────────────────┬─────────────────────────────────────┬───────────┐
+│   │ Resource                  │ Effect │ Action                  │ Principal                           │ Condition │
+├───┼───────────────────────────┼────────┼─────────────────────────┼─────────────────────────────────────┼───────────┤
+│ + │ ${VpcFlowLogGroup.Arn}    │ Allow  │ logs:CreateLogStream    │ AWS:${VpcFlowLog/IAMRole}           │           │
+│   │                           │        │ logs:DescribeLogStreams │                                     │           │
+│   │                           │        │ logs:PutLogEvents       │                                     │           │
+├───┼───────────────────────────┼────────┼─────────────────────────┼─────────────────────────────────────┼───────────┤
+│ + │ ${VpcFlowLog/IAMRole.Arn} │ Allow  │ sts:AssumeRole          │ Service:vpc-flow-logs.amazonaws.com │           │
+└───┴───────────────────────────┴────────┴─────────────────────────┴─────────────────────────────────────┴───────────┘
+(NOTE: There may be security-related changes not in this list. See https://github.com/aws/aws-cdk/issues/1299)
+
+Resources
+[+] AWS::Logs::LogGroup VpcFlowLogGroup VpcFlowLogGroup86559C69
+[+] AWS::IAM::Role VpcFlowLog/IAMRole VpcFlowLogIAMRoleB4DCB624
+[+] AWS::IAM::Policy VpcFlowLog/IAMRole/DefaultPolicy VpcFlowLogIAMRoleDefaultPolicy7533133B
+[+] AWS::EC2::FlowLog VpcFlowLog/FlowLog VpcFlowLogF72230C7
+
+
+start: Building MediKioskSecretsStack Template
+success: Built MediKioskSecretsStack Template
+start: Publishing MediKioskSecretsStack Template (368138022407-ap-southeast-2-7df4f046)
+success: Published MediKioskSecretsStack Template (368138022407-ap-southeast-2-7df4f046)
+Hold on while we create a read-only change set to get a diff with accurate replacement information (use 
+--method=template to use a less accurate but faster template-only diff)
+
+Stack MediKioskSecretsStack (aws://368138022407/ap-southeast-2)
+Outputs
+[+] Output Exports/Output{"Ref":"ApiKeySecretF1B08E61"} ExportsOutputRefApiKeySecretF1B08E61F242DC81: {"Value":{"Ref":"
+ApiKeySecretF1B08E61"},"Export":{"Name":"MediKioskSecretsStack:ExportsOutputRefApiKeySecretF1B08E61F242DC81"}}
+[+] Output Exports/Output{"Ref":"JwtSecretB8834B39"} ExportsOutputRefJwtSecretB8834B392B9A9162: {"Value":{"Ref":"JwtSec
+retB8834B39"},"Export":{"Name":"MediKioskSecretsStack:ExportsOutputRefJwtSecretB8834B392B9A9162"}}
+
+
+start: Building MediKioskDatabaseStack Template
+success: Built MediKioskDatabaseStack Template
+start: Publishing MediKioskDatabaseStack Template (368138022407-ap-southeast-2-405fd501)
+success: Published MediKioskDatabaseStack Template (368138022407-ap-southeast-2-405fd501)
+Hold on while we create a read-only change set to get a diff with accurate replacement information (use 
+--method=template to use a less accurate but faster template-only diff)
+
+Stack MediKioskDatabaseStack (aws://368138022407/ap-southeast-2)
+Resources
+[+] AWS::RDS::DBParameterGroup MediKioskDbParameterGroup MediKioskDbParameterGroup1B1016EF
+[~] AWS::RDS::DBInstance MediKioskDb MediKioskDb98669317 may be replaced
+ ├─ [~] BackupRetentionPeriod (may cause replacement)
+ │   ├─ [-] 1
+ │   └─ [+] 7
+ ├─ [+] DBParameterGroupName (may cause replacement)
+ │   └─ {"Ref":"MediKioskDbParameterGroup1B1016EF"}
+ └─ [~] MultiAZ (may cause replacement)
+
+
+start: Building MediKioskStorageStack Template
+success: Built MediKioskStorageStack Template
+start: Publishing MediKioskStorageStack Template (368138022407-ap-southeast-2-12a244e1)
+success: Published MediKioskStorageStack Template (368138022407-ap-southeast-2-12a244e1)
+Hold on while we create a read-only change set to get a diff with accurate replacement information (use 
+--method=template to use a less accurate but faster template-only diff)
+
+Stack MediKioskStorageStack (aws://368138022407/ap-southeast-2)
+Resources
+[~] AWS::S3::Bucket DocBucket DocBucket01E283E8
+ ├─ [+] LifecycleConfiguration
+ │   └─ 
+{"Rules":[{"Id":"ExpireOldDocVersions","NoncurrentVersionExpiration":{"NoncurrentDays":30},"Status":"Enabled"}]}
+ └─ [+] VersioningConfiguration
+     └─ {"Status":"Enabled"}
+
+Outputs
+[+] Output Exports/Output{"Fn::GetAtt":["DocBucket01E283E8","Arn"]} ExportsOutputFnGetAttDocBucket01E283E8ArnC0FFCB4C: 
+{"Value":{"Fn::GetAtt":["DocBucket01E283E8","Arn"]},"Export":{"Name":"MediKioskStorageStack:ExportsOutputFnGetAttDocBuc
+ket01E283E8ArnC0FFCB4C"}}
+
+
+start: Building MediKioskEcrBuildStack Template
+success: Built MediKioskEcrBuildStack Template
+start: Publishing MediKioskEcrBuildStack Template (368138022407-ap-southeast-2-7581e271)
+success: Published MediKioskEcrBuildStack Template (368138022407-ap-southeast-2-7581e271)
+Hold on while we create a read-only change set to get a diff with accurate replacement information (use 
+--method=template to use a less accurate but faster template-only diff)
+
+Stack MediKioskEcrBuildStack (aws://368138022407/ap-southeast-2)
+There were no differences
+
+start: Building MediKioskEcsStack Template
+success: Built MediKioskEcsStack Template
+start: Publishing MediKioskEcsStack Template (368138022407-ap-southeast-2-83f592ea)
+success: Published MediKioskEcsStack Template (368138022407-ap-southeast-2-83f592ea)
+Hold on while we create a read-only change set to get a diff with accurate replacement information (use 
+--method=template to use a less accurate but faster template-only diff)
+
+Stack MediKioskEcsStack (aws://368138022407/ap-southeast-2)
+IAM Statement Changes
+┌───┬─────────────────────────────────────────────────────────────────────────────────────────────────┬────────┬───────
+────────────────────────┬────────────────────────────────────┬───────────┐
+│   │ Resource                                                                                        │ Effect │ 
+Action                        │ Principal                          │ Condition │
+├───┼─────────────────────────────────────────────────────────────────────────────────────────────────┼────────┼───────
+────────────────────────┼────────────────────────────────────┼───────────┤
+│ + │ {"Fn::ImportValue":"MediKioskSecretsStack:ExportsOutputRefApiKeySecretF1B08E61F242DC81"}        │ Allow  │ 
+secretsmanager:DescribeSecret │ AWS:${MediKioskTask/ExecutionRole} │           │
+│   │                                                                                                 │        │ 
+secretsmanager:GetSecretValue │                                    │           │
+├───┼─────────────────────────────────────────────────────────────────────────────────────────────────┼────────┼───────
+────────────────────────┼────────────────────────────────────┼───────────┤
+│ + │ {"Fn::ImportValue":"MediKioskSecretsStack:ExportsOutputRefApiKeySecretF1B08E61F242DC81"}        │ Allow  │ 
+secretsmanager:GetSecretValue │ AWS:${MediKioskTask/TaskRole}      │           │
+│   │ {"Fn::ImportValue":"MediKioskSecretsStack:ExportsOutputRefDbSecret685A0FA57881E1C6"}            │        │       
+                        │                                    │           │
+│   │ {"Fn::ImportValue":"MediKioskSecretsStack:ExportsOutputRefJwtSecretB8834B392B9A9162"}           │        │       
+                        │                                    │           │
+├───┼─────────────────────────────────────────────────────────────────────────────────────────────────┼────────┼───────
+────────────────────────┼────────────────────────────────────┼───────────┤
+│ + │ {"Fn::ImportValue":"MediKioskSecretsStack:ExportsOutputRefDbSecret685A0FA57881E1C6"}            │ Allow  │ 
+secretsmanager:DescribeSecret │ AWS:${MediKioskTask/ExecutionRole} │           │
+│   │                                                                                                 │        │ 
+secretsmanager:GetSecretValue │                                    │           │
+├───┼─────────────────────────────────────────────────────────────────────────────────────────────────┼────────┼───────
+────────────────────────┼────────────────────────────────────┼───────────┤
+│ + │ {"Fn::ImportValue":"MediKioskSecretsStack:ExportsOutputRefJwtSecretB8834B392B9A9162"}           │ Allow  │ 
+secretsmanager:DescribeSecret │ AWS:${MediKioskTask/ExecutionRole} │           │
+│   │                                                                                                 │        │ 
+secretsmanager:GetSecretValue │                                    │           │
+├───┼─────────────────────────────────────────────────────────────────────────────────────────────────┼────────┼───────
+────────────────────────┼────────────────────────────────────┼───────────┤
+│ + │ {"Fn::ImportValue":"MediKioskStorageStack:ExportsOutputFnGetAttDocBucket01E283E8ArnC0FFCB4C"}   │ Allow  │ 
+s3:ListBucket                 │ AWS:${MediKioskTask/TaskRole}      │           │
+├───┼─────────────────────────────────────────────────────────────────────────────────────────────────┼────────┼───────
+────────────────────────┼────────────────────────────────────┼───────────┤
+│ + │ {"Fn::ImportValue":"MediKioskStorageStack:ExportsOutputFnGetAttDocBucket01E283E8ArnC0FFCB4C"}/* │ Allow  │ 
+s3:DeleteObject               │ AWS:${MediKioskTask/TaskRole}      │           │
+│   │                                                                                                 │        │ 
+s3:GetObject                  │                                    │           │
+│   │                                                                                                 │        │ 
+s3:PutObject                  │                                    │           │
+└───┴─────────────────────────────────────────────────────────────────────────────────────────────────┴────────┴───────
+────────────────────────┴────────────────────────────────────┴───────────┘
+IAM Policy Changes
+┌───┬───────────────────────────┬─────────────────────────────────────────────────┐
+│   │ Resource                  │ Managed Policy ARN                              │
+├───┼───────────────────────────┼─────────────────────────────────────────────────┤
+│ - │ ${MediKioskTask/TaskRole} │ arn:aws:iam::aws:policy/AmazonS3FullAccess      │
+│ - │ ${MediKioskTask/TaskRole} │ arn:aws:iam::aws:policy/AmazonRDSFullAccess     │
+│ - │ ${MediKioskTask/TaskRole} │ arn:aws:iam::aws:policy/SecretsManagerReadWrite │
+└───┴───────────────────────────┴─────────────────────────────────────────────────┘
+(NOTE: There may be security-related changes not in this list. See https://github.com/aws/aws-cdk/issues/1299)
+
+Resources
+[+] AWS::IAM::Policy MediKioskTask/TaskRole/DefaultPolicy MediKioskTaskTaskRoleDefaultPolicy379A2C8F
+[+] AWS::ApplicationAutoScaling::ScalableTarget MediKioskService/TaskCount/Target 
+MediKioskServiceTaskCountTarget0003DE2C
+[+] AWS::ApplicationAutoScaling::ScalingPolicy MediKioskService/TaskCount/Target/CpuScaling 
+MediKioskServiceTaskCountTargetCpuScalingE6CB213E
+[~] AWS::ECS::Cluster MediKioskCluster MediKioskCluster38CDD99F
+ └─ [~] ClusterSettings
+     └─ @@ -1,6 +1,6 @@
+        [ ] [
+        [ ]   {
+        [ ]     "Name": "containerInsights",
+        [-]     "Value": "disabled"
+        [+]     "Value": "enabled"
+        [ ]   }
+        [ ] ]
+[~] AWS::IAM::Role MediKioskTask/TaskRole MediKioskTaskTaskRole056B5A79
+ └─ [-] ManagedPolicyArns
+     └─ ["arn:aws:iam::aws:policy/AmazonS3FullAccess","arn:aws:iam::aws:policy/AmazonRDSFullAccess","arn:aws:iam::aws:p
+olicy/SecretsManagerReadWrite"]
+[~] AWS::ECS::TaskDefinition MediKioskTask MediKioskTaskB887C44A replace
+ ├─ [~] ContainerDefinitions (requires replacement)
+ │   └─ @@ -7,7 +7,7 @@
+ │      [ ] },
+ │      [ ] {
+ │      [ ]   "Name": "CORS_ORIGINS",
+ │      [-]   "Value": "http://localhost:3000,http://localhost:5173"
+ │      [+]   "Value": "https://d1v58tddqe8107.cloudfront.net"
+ │      [ ] },
+ │      [ ] {
+ │      [ ]   "Name": "S3_BUCKET_NAME",
+ │      @@ -24,35 +24,24 @@
+ │      [ ]     "Value": "mock"
+ │      [ ]   },
+ │      [ ]   {
+ │      [-]     "Name": "DATABASE_URL",
+ │      [+]     "Name": "DATABASE_HOST",
+ │      [ ]     "Value": {
+ │      [-]       "Fn::Join": [
+ │      [-]         "",
+ │      [-]         [
+ │      [-]           "postgresql+asyncpg://medikiosk:{{resolve:secretsmanager:",
+ │      [-]           {
+ │      [-]             "Fn::ImportValue": "MediKioskSecretsStack:ExportsOutputRefDbSecret685A0FA57881E1C6"
+ │      [-]           },
+ │      [-]           ":SecretString:password::}}@",
+ │      [-]           {
+ │      [-]             "Fn::ImportValue": 
+"MediKioskDatabaseStack:ExportsOutputFnGetAttMediKioskDb98669317EndpointAddressDA7BC228"
+ │      [-]           },
+ │      [-]           ":",
+ │      [-]           {
+ │      [-]             "Fn::ImportValue": 
+"MediKioskDatabaseStack:ExportsOutputFnGetAttMediKioskDb98669317EndpointPort09236046"
+ │      [-]           },
+ │      [-]           "/medikiosk"
+ │      [-]         ]
+ │      [-]       ]
+ │      [+]       "Fn::ImportValue": 
+"MediKioskDatabaseStack:ExportsOutputFnGetAttMediKioskDb98669317EndpointAddressDA7BC228"
+ │      [ ]     }
+ │      [ ]   },
+ │      [ ]   {
+ │      [-]     "Name": "API_KEY",
+ │      [-]     "Value": "mk-phase1-baseline-kiosk-api-key-2026-48chars-min-001"
+ │      [+]     "Name": "DATABASE_PORT",
+ │      [+]     "Value": {
+ │      [+]       "Fn::ImportValue": 
+"MediKioskDatabaseStack:ExportsOutputFnGetAttMediKioskDb98669317EndpointPort09236046"
+ │      [+]     }
+ │      [ ]   },
+ │      [ ]   {
+ │      [-]     "Name": "JWT_SECRET_KEY",
+ │      [-]     "Value": "mk-phase1-baseline-jwt-signing-secret-2026-48chars-01"
+ │      [+]     "Name": "DATABASE_NAME",
+ │      [+]     "Value": "medikiosk"
+ │      [+]   },
+ │      [+]   {
+ │      [+]     "Name": "DB_SSL_REQUIRED",
+ │      [+]     "Value": "true"
+ │      [ ]   }
+ │      [ ] ],
+ │      [ ] "Essential": true,
+ │      @@ -125,6 +114,26 @@
+ │      [ ]         "ContainerPort": 8000,
+ │      [ ]         "Protocol": "tcp"
+ │      [ ]       }
+ │      [+]     ],
+ │      [+]     "Secrets": [
+ │      [+]       {
+ │      [+]         "Name": "DB_SECRET_JSON",
+ │      [+]         "ValueFrom": {
+ │      [+]           "Fn::ImportValue": "MediKioskSecretsStack:ExportsOutputRefDbSecret685A0FA57881E1C6"
+ │      [+]         }
+ │      [+]       },
+ │      [+]       {
+ │      [+]         "Name": "API_KEY",
+ │      [+]         "ValueFrom": {
+ │      [+]           "Fn::ImportValue": "MediKioskSecretsStack:ExportsOutputRefApiKeySecretF1B08E61F242DC81"
+ │      [+]         }
+ │      [+]       },
+ │      [+]       {
+ │      [+]         "Name": "JWT_SECRET_KEY",
+ │      [+]         "ValueFrom": {
+ │      [+]           "Fn::ImportValue": "MediKioskSecretsStack:ExportsOutputRefJwtSecretB8834B392B9A9162"
+ │      [+]         }
+ │      [+]       }
+ │      [ ]     ]
+ │      [ ]   }
+ │      [ ] ]
+ ├─ [~] ExecutionRoleArn (requires replacement)
+ │   ├─ [-] arn:aws:iam::368138022407:role/MediKioskEcsStack-MediKioskTaskExecutionRoleA30586F-WPoubTpJ8O1t
+ │   └─ [+] {{changeSet:KNOWN_AFTER_APPLY}}
+ └─ [~] TaskRoleArn (may cause replacement)
+     ├─ [-] arn:aws:iam::368138022407:role/MediKioskEcsStack-MediKioskTaskTaskRole056B5A79-z1SFmcKKc3Ly
+     └─ [+] {{changeSet:KNOWN_AFTER_APPLY}}
+[~] AWS::IAM::Policy MediKioskTask/ExecutionRole/DefaultPolicy MediKioskTaskExecutionRoleDefaultPolicy842AF4EB
+ ├─ [~] PolicyDocument
+ │   └─ [~] .Statement:
+ │       └─ @@ -27,5 +27,35 @@
+ │          [ ]         "Arn"
+ │          [ ]       ]
+ │          [ ]     }
+ │          [+]   },
+ │          [+]   {
+ │          [+]     "Action": [
+ │          [+]       "secretsmanager:GetSecretValue",
+ │          [+]       "secretsmanager:DescribeSecret"
+ │          [+]     ],
+ │          [+]     "Effect": "Allow",
+ │          [+]     "Resource": {
+ │          [+]       "Fn::ImportValue": "MediKioskSecretsStack:ExportsOutputRefDbSecret685A0FA57881E1C6"
+ │          [+]     }
+ │          [+]   },
+ │          [+]   {
+ │          [+]     "Action": [
+ │          [+]       "secretsmanager:GetSecretValue",
+ │          [+]       "secretsmanager:DescribeSecret"
+ │          [+]     ],
+ │          [+]     "Effect": "Allow",
+ │          [+]     "Resource": {
+ │          [+]       "Fn::ImportValue": "MediKioskSecretsStack:ExportsOutputRefApiKeySecretF1B08E61F242DC81"
+ │          [+]     }
+ │          [+]   },
+ │          [+]   {
+ │          [+]     "Action": [
+ │          [+]       "secretsmanager:GetSecretValue",
+ │          [+]       "secretsmanager:DescribeSecret"
+ │          [+]     ],
+ │          [+]     "Effect": "Allow",
+ │          [+]     "Resource": {
+ │          [+]       "Fn::ImportValue": "MediKioskSecretsStack:ExportsOutputRefJwtSecretB8834B392B9A9162"
+ │          [+]     }
+ │          [ ]   }
+ │          [ ] ]
+ └─ [~] Roles
+     ├─ [-] MediKioskEcsStack-MediKioskTaskExecutionRoleA30586F-WPoubTpJ8O1t
+     └─ [+] {{changeSet:KNOWN_AFTER_APPLY}}
+[~] AWS::ECS::Service MediKioskService/Service MediKioskService73B60233
+ ├─ [~] DesiredCount
+ │   ├─ [-] 1
+ │   └─ [+] 2
+ ├─ [~] TaskDefinition
+ │   ├─ [-] arn:aws:ecs:ap-southeast-2:368138022407:task-definition/MediKioskEcsStackMediKioskTaskFCA313F2:2
+ │   └─ [+] {{changeSet:KNOWN_AFTER_APPLY}}
+ └─ [~] DependsOn
+     └─ @@ -1,5 +1,6 @@
+        [ ] [
+        [ ]   "MediKioskNlbHttpListener998E019C",
+        [ ]   "MediKioskNlbHttpListenerEcsTargetGroup7A20AE2E",
+        [-]   "MediKioskTaskTaskRole056B5A79"
+        [+]   "MediKioskTaskTaskRole056B5A79",
+        [+]   "MediKioskTaskTaskRoleDefaultPolicy379A2C8F"
+        [ ] ]
+
+
+start: Building MediKioskApiGatewayStack Template
+success: Built MediKioskApiGatewayStack Template
+start: Publishing MediKioskApiGatewayStack Template (368138022407-ap-southeast-2-c279c554)
+success: Published MediKioskApiGatewayStack Template (368138022407-ap-southeast-2-c279c554)
+Hold on while we create a read-only change set to get a diff with accurate replacement information (use 
+--method=template to use a less accurate but faster template-only diff)
+
+Stack MediKioskApiGatewayStack (aws://368138022407/ap-southeast-2)
+Resources
+[~] AWS::ApiGateway::Stage MediKioskApi/DeploymentStage.prod MediKioskApiDeploymentStageprod360BF012
+ └─ [~] MethodSettings
+     └─ @@ -3,9 +3,9 @@
+        [ ]     "DataTraceEnabled": false,
+        [ ]     "HttpMethod": "*",
+        [ ]     "LoggingLevel": "INFO",
+        [-]     "MetricsEnabled": false,
+        [+]     "MetricsEnabled": true,
+        [ ]     "ResourcePath": "/*",
+        [-]     "ThrottlingBurstLimit": 2000,
+        [-]     "ThrottlingRateLimit": 1000
+        [+]     "ThrottlingBurstLimit": 100,
+        [+]     "ThrottlingRateLimit": 50
+        [ ]   }
+        [ ] ]
+
+
+start: Building MediKioskWafStack Template
+success: Built MediKioskWafStack Template
+start: Publishing MediKioskWafStack Template (368138022407-ap-southeast-2-9c7c7b4e)
+success: Published MediKioskWafStack Template (368138022407-ap-southeast-2-9c7c7b4e)
+Hold on while we create a read-only change set to get a diff with accurate replacement information (use 
+--method=template to use a less accurate but faster template-only diff)
+
+Stack MediKioskWafStack (aws://368138022407/ap-southeast-2)
+Resources
+[+] AWS::WAFv2::WebACLAssociation MediKioskWafAssociation MediKioskWafAssociation
+
+Outputs
+[~] Output WafAssociated WafAssociated: {"Description":"Whether the WAF WebACL is associated with the API Gateway 
+stage","Value":"false"} to {"Description":"Whether the WAF WebACL is associated with the API Gateway 
+stage","Value":"true"}
+
+
+start: Building MediKioskCdnStack Template
+success: Built MediKioskCdnStack Template
+start: Publishing MediKioskCdnStack Template (368138022407-ap-southeast-2-ed27b46d)
+success: Published MediKioskCdnStack Template (368138022407-ap-southeast-2-ed27b46d)
+Hold on while we create a read-only change set to get a diff with accurate replacement information (use 
+--method=template to use a less accurate but faster template-only diff)
+
+Stack MediKioskCdnStack (aws://368138022407/ap-southeast-2)
+There were no differences
+
+start: Building MediKioskMonitoringStack Template
+success: Built MediKioskMonitoringStack Template
+start: Publishing MediKioskMonitoringStack Template (368138022407-ap-southeast-2-6a45f2b3)
+success: Published MediKioskMonitoringStack Template (368138022407-ap-southeast-2-6a45f2b3)
+Hold on while we create a read-only change set to get a diff with accurate replacement information (use 
+--method=template to use a less accurate but faster template-only diff)
+
+Stack MediKioskMonitoringStack (aws://368138022407/ap-southeast-2)
+IAM Statement Changes
+┌───┬────────────────────────┬────────┬──────────────────────┬──────────────────────────────────────────────────┬──────
+─────────────────────────────────┐
+│   │ Resource               │ Effect │ Action               │ Principal                                        │ 
+Condition                             │
+├───┼────────────────────────┼────────┼──────────────────────┼──────────────────────────────────────────────────┼──────
+─────────────────────────────────┤
+│ + │ ${AlertTopicKey.Arn}   │ Allow  │ kms:*                │ AWS:arn:${AWS::Partition}:iam::368138022407:root │      
+                                 │
+│ + │ ${AlertTopicKey.Arn}   │ Allow  │ kms:Decrypt          │ Service:cloudwatch.amazonaws.com                 │ 
+"StringEquals": {                     │
+│   │                        │        │ kms:GenerateDataKey* │                                                  │   
+"aws:SourceAccount": "368138022407" │
+│   │                        │        │                      │                                                  │ }    
+                                 │
+├───┼────────────────────────┼────────┼──────────────────────┼──────────────────────────────────────────────────┼──────
+─────────────────────────────────┤
+│ + │ ${MediKioskAlertTopic} │ Deny   │ sns:Publish          │ *                                                │ 
+"Bool": {                             │
+│   │                        │        │                      │                                                  │   
+"aws:SecureTransport": "false"      │
+│   │                        │        │                      │                                                  │ }    
+                                 │
+└───┴────────────────────────┴────────┴──────────────────────┴──────────────────────────────────────────────────┴──────
+─────────────────────────────────┘
+(NOTE: There may be security-related changes not in this list. See https://github.com/aws/aws-cdk/issues/1299)
+
+Resources
+[+] AWS::KMS::Key AlertTopicKey AlertTopicKey6D3B1DB0
+[+] AWS::KMS::Alias AlertTopicKey/Alias AlertTopicKeyAlias9F101B2C
+[+] AWS::SNS::Topic MediKioskAlertTopic MediKioskAlertTopic2F3F0EE1
+[+] AWS::SNS::TopicPolicy MediKioskAlertTopic/Policy MediKioskAlertTopicPolicy46176A0A
+[+] AWS::CloudWatch::Alarm NlbUnhealthyHostsAlarm NlbUnhealthyHostsAlarmB8ABDDC1
+[+] AWS::CloudWatch::Alarm RdsHighCpuAlarm RdsHighCpuAlarmA9E4AEEA
+[+] AWS::CloudWatch::Alarm ApiGateway5xxAlarm ApiGateway5xxAlarm4F808175
+[+] AWS::CloudWatch::Alarm EcsRunningTasksAlarm EcsRunningTasksAlarmA921A9EE
+[~] AWS::CloudWatch::Dashboard MediKioskDashboard MediKioskDashboard29C18AB7
+ └─ [~] DashboardBody
+     └─ [~] .Fn::Join:
+         └─ @@ -1,10 +1,82 @@
+            [ ] [
+            [ ]   "",
+            [ ]   [
+            [-]     "{\"start\":\"-PT8H\",\"periodOverride\":\"inherit\",\"widgets\":[{\"type\":\"text\",\"width\":24,\
+"height\":1,\"x\":0,\"y\":0,\"properties\":{\"markdown\":\"# MediKiosk 2.0 ? Clinical Screening & Edge Observability\",
+\"background\":\"transparent\"}},{\"type\":\"text\",\"width\":24,\"height\":2,\"x\":0,\"y\":1,\"properties\":{\"markdow
+n\":\"**Baseline Mode:** CloudWatch alarms and SNS alerting are disabled (`monitoringAlarmsEnabled=false`).\",\"backgro
+und\":\"transparent\"}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":0,\"y\":3,\"properties\":{\"view\":\"timeS
+eries\",\"title\":\"ECS Fargate CPU & Memory Utilization (%)\",\"region\":\"",
+            [+]     "{\"start\":\"-PT8H\",\"periodOverride\":\"inherit\",\"widgets\":[{\"type\":\"text\",\"width\":24,\
+"height\":1,\"x\":0,\"y\":0,\"properties\":{\"markdown\":\"# MediKiosk 2.0 — Clinical Screening & Edge Observability\",
+\"background\":\"transparent\"}},{\"type\":\"alarm\",\"width\":24,\"height\":3,\"x\":0,\"y\":1,\"properties\":{\"title\
+":\"Operational Alarm Status\",\"alarms\":[\"",
+            [ ]     {
+            [+]       "Fn::GetAtt": [
+            [+]         "NlbUnhealthyHostsAlarmB8ABDDC1",
+            [+]         "Arn"
+            [+]       ]
+            [+]     },
+            [+]     "\",\"",
+            [+]     {
+            [+]       "Fn::GetAtt": [
+            [+]         "RdsHighCpuAlarmA9E4AEEA",
+            [+]         "Arn"
+            [+]       ]
+            [+]     },
+            [+]     "\",\"",
+            [+]     {
+            [+]       "Fn::GetAtt": [
+            [+]         "ApiGateway5xxAlarm4F808175",
+            [+]         "Arn"
+            [+]       ]
+            [+]     },
+            [+]     "\",\"",
+            [+]     {
+            [+]       "Fn::GetAtt": [
+            [+]         "EcsRunningTasksAlarmA921A9EE",
+            [+]         "Arn"
+            [+]       ]
+            [+]     },
+            [+]     "\"]}},{\"type\":\"metric\",\"width\":6,\"height\":6,\"x\":0,\"y\":4,\"properties\":{\"view\":\"tim
+eSeries\",\"title\":\"NLB Unhealthy Hosts\",\"region\":\"",
+            [+]     {
+            [ ]       "Ref": "AWS::Region"
+            [ ]     },
+            [+]     "\",\"annotations\":{\"alarms\":[\"",
+            [+]     {
+            [+]       "Fn::GetAtt": [
+            [+]         "NlbUnhealthyHostsAlarmB8ABDDC1",
+            [+]         "Arn"
+            [+]       ]
+            [+]     },
+            [+]     "\"]},\"yAxis\":{}}},{\"type\":\"metric\",\"width\":6,\"height\":6,\"x\":6,\"y\":4,\"properties\":{
+\"view\":\"timeSeries\",\"title\":\"RDS CPU Utilization (%)\",\"region\":\"",
+            [+]     {
+            [+]       "Ref": "AWS::Region"
+            [+]     },
+            [+]     "\",\"annotations\":{\"alarms\":[\"",
+            [+]     {
+            [+]       "Fn::GetAtt": [
+            [+]         "RdsHighCpuAlarmA9E4AEEA",
+            [+]         "Arn"
+            [+]       ]
+            [+]     },
+            [+]     "\"]},\"yAxis\":{}}},{\"type\":\"metric\",\"width\":6,\"height\":6,\"x\":12,\"y\":4,\"properties\":
+{\"view\":\"timeSeries\",\"title\":\"API Gateway 5XX Errors\",\"region\":\"",
+            [+]     {
+            [+]       "Ref": "AWS::Region"
+            [+]     },
+            [+]     "\",\"annotations\":{\"alarms\":[\"",
+            [+]     {
+            [+]       "Fn::GetAtt": [
+            [+]         "ApiGateway5xxAlarm4F808175",
+            [+]         "Arn"
+            [+]       ]
+            [+]     },
+            [+]     "\"]},\"yAxis\":{}}},{\"type\":\"metric\",\"width\":6,\"height\":6,\"x\":18,\"y\":4,\"properties\":
+{\"view\":\"timeSeries\",\"title\":\"ECS Running Tasks\",\"region\":\"",
+            [+]     {
+            [+]       "Ref": "AWS::Region"
+            [+]     },
+            [+]     "\",\"annotations\":{\"alarms\":[\"",
+            [+]     {
+            [+]       "Fn::GetAtt": [
+            [+]         "EcsRunningTasksAlarmA921A9EE",
+            [+]         "Arn"
+            [+]       ]
+            [+]     },
+            [+]     "\"]},\"yAxis\":{}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":0,\"y\":10,\"properties\"
+:{\"view\":\"timeSeries\",\"title\":\"ECS Fargate CPU & Memory Utilization (%)\",\"region\":\"",
+            [+]     {
+            [+]       "Ref": "AWS::Region"
+            [+]     },
+            [ ]     "\",\"metrics\":[[\"AWS/ECS\",\"CPUUtilization\",\"ClusterName\",\"",
+            [ ]     {
+            [ ]       "Fn::ImportValue": "MediKioskEcsStack:ExportsOutputRefMediKioskCluster38CDD99F715E6C31"
+            @@ -21,7 +93,7 @@
+            [ ] {
+            [ ]   "Fn::ImportValue": "MediKioskEcsStack:ExportsOutputFnGetAttMediKioskService73B60233Name1D600E42"
+            [ ] },
+            [-] "\",{\"period\":60}]],\"yAxis\":{}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":12,\"y\":3,\"
+properties\":{\"view\":\"timeSeries\",\"title\":\"RDS PostgreSQL CPU (%) & Connections\",\"region\":\"",
+            [+] "\",{\"period\":60}]],\"yAxis\":{}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":12,\"y\":10,\
+"properties\":{\"view\":\"timeSeries\",\"title\":\"RDS PostgreSQL CPU (%) & Connections\",\"region\":\"",
+            [ ] {
+            [ ]   "Ref": "AWS::Region"
+            [ ] },
+            @@ -33,11 +105,11 @@
+            [ ] {
+            [ ]   "Fn::ImportValue": "MediKioskDatabaseStack:ExportsOutputRefMediKioskDb98669317B66FD8A4"
+            [ ] },
+            [-] "\",{\"period\":60,\"yAxis\":\"right\"}]],\"yAxis\":{}}},{\"type\":\"metric\",\"width\":12,\"height\":6
+,\"x\":0,\"y\":9,\"properties\":{\"view\":\"timeSeries\",\"title\":\"API Gateway Requests & Error 
+Counts\",\"region\":\"",
+            [+] "\",{\"period\":60,\"yAxis\":\"right\"}]],\"yAxis\":{}}},{\"type\":\"metric\",\"width\":12,\"height\":6
+,\"x\":0,\"y\":16,\"properties\":{\"view\":\"timeSeries\",\"title\":\"API Gateway Requests & Error 
+Counts\",\"region\":\"",
+            [ ] {
+            [ ]   "Ref": "AWS::Region"
+            [ ] },
+            [-] "\",\"metrics\":[[\"AWS/ApiGateway\",\"Count\",\"ApiName\",\"MediKiosk 
+API\",{\"period\":60,\"stat\":\"Sum\"}],[\"AWS/ApiGateway\",\"4XXError\",\"ApiName\",\"MediKiosk 
+API\",{\"period\":60,\"stat\":\"Sum\",\"yAxis\":\"right\"}],[\"AWS/ApiGateway\",\"5XXError\",\"ApiName\",\"MediKiosk AP
+I\",{\"period\":60,\"stat\":\"Sum\",\"yAxis\":\"right\"}]],\"yAxis\":{}}},{\"type\":\"metric\",\"width\":12,\"height\":
+6,\"x\":12,\"y\":9,\"properties\":{\"view\":\"timeSeries\",\"title\":\"API Gateway P99 Latency (ms) & NLB Target 
+Health\",\"region\":\"",
+            [+] "\",\"metrics\":[[\"AWS/ApiGateway\",\"Count\",\"ApiName\",\"MediKiosk 
+API\",{\"period\":60,\"stat\":\"Sum\"}],[\"AWS/ApiGateway\",\"4XXError\",\"ApiName\",\"MediKiosk 
+API\",{\"period\":60,\"stat\":\"Sum\",\"yAxis\":\"right\"}],[\"AWS/ApiGateway\",\"5XXError\",\"ApiName\",\"MediKiosk AP
+I\",{\"period\":60,\"stat\":\"Sum\",\"yAxis\":\"right\"}]],\"yAxis\":{}}},{\"type\":\"metric\",\"width\":12,\"height\":
+6,\"x\":12,\"y\":16,\"properties\":{\"view\":\"timeSeries\",\"title\":\"API Gateway P99 Latency (ms) & NLB Target 
+Health\",\"region\":\"",
+            [ ] {
+            [ ]   "Ref": "AWS::Region"
+            [ ] },
+
+Outputs
+[+] Output AlertTopicArn AlertTopicArn: {"Description":"SNS topic ARN for CloudWatch operational 
+alarms","Value":{"Ref":"MediKioskAlertTopic2F3F0EE1"}}
+
+
+
+✨  Number of stacks with differences: 8
+

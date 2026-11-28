@@ -1,0 +1,68 @@
+{
+  "manifest_schema_version": "1.0",
+  "corpus_id": "medikiosk-synthetic-eval-corpus-v1",
+  "feature_id": "F-013",
+  "generator_revision": "1.0.0",
+  "title": "MediKiosk 2.0 Synthetic Evaluation Corpus and Provenance Manifest",
+  "description": "Deterministic, schema-valid synthetic patient and document corpora for offline engineering evaluation, regression testing, and quality gating.",
+  "provenance": {
+    "source_register": "eval/corpora/SOURCES.md#D-005",
+    "license_and_creation_basis": "Apache-2.0 / CC0 Synthetic Engineering Fixture; generated via deterministic pseudo-random distributions bounded by reference ranges; zero human participant health data.",
+    "isolation_boundary": "Strictly disjoint from D-001 (Z-Alizadeh Sani) and D-003 (demo_holdout_raw.json). Zero rows or values are copied or derived from source-shaped health data.",
+    "privacy": {
+      "contains_real_phi": false,
+      "contains_names_or_phones": false,
+      "contains_abha_or_aadhaar": false,
+      "contains_raw_transcripts": false,
+      "identifiers": "Opaque UUIDs only"
+    },
+    "claim_boundary": "Engineering evaluation and pipeline testing fixture only. Does not establish clinical validation, algorithm performance, population representativeness, or fairness on real patients."
+  },
+  "generation_parameters": {
+    "seed": 42,
+    "split_policy": {
+      "name": "deterministic_80_20_eval_holdout",
+      "description": "First 80% of records in each family designated for offline metric evaluation; final 20% designated for holdout consistency verification.",
+      "patients": {
+        "evaluation_count": 40,
+        "holdout_count": 10,
+        "total": 50
+      },
+      "documents": {
+        "evaluation_count": 24,
+        "holdout_count": 6,
+        "total": 30
+      }
+    }
+  },
+  "record_counts": {
+    "patients": 50,
+    "documents": 30
+  },
+  "artifacts": [
+    {
+      "path": "eval/corpora/synthetic_patients.json",
+      "generator_module": "eval.corpora.synthetic_patients",
+      "record_count": 50,
+      "file_sha256": "91aa47cb2912182e8e5be9a79ee1b9d56f6b43ba3b84b6f4c49255b6361a5ca5",
+      "serialized_data_sha256": "cc9f1109e7df8f83ff0a7b031c2e86ed106beb98fa3af51947aa774277ae8c61"
+    },
+    {
+      "path": "eval/corpora/synthetic_documents.json",
+      "generator_module": "eval.corpora.synthetic_documents",
+      "record_count": 30,
+      "file_sha256": "b62e6ee4f4a375553e6030d46ce6121765e61ce56ac400493976ed8cd9d27e33",
+      "serialized_data_sha256": "fe859b1a9a68d66a4662e541cf2d41dcd21acb4fb1e937e278d6a3790ad27d46"
+    }
+  ],
+  "reproducibility": {
+    "commands": [
+      "uv run --extra dev python -m eval.corpora.synthetic_patients --seed 42 --count 50",
+      "uv run --extra dev python -m eval.corpora.synthetic_documents --seed 42 --count 30"
+    ],
+    "verification_test": "uv run --extra dev pytest tests/unit/test_synthetic_corpus.py -v",
+    "offline_executable": true,
+    "network_required": false,
+    "credentials_required": false
+  }
+}

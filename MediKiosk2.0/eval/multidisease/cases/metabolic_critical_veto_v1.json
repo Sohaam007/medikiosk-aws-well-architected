@@ -1,0 +1,18 @@
+{
+  "case_id": "metabolic_critical_veto_v1",
+  "description": "Critical severe hyperglycemia veto case (glucose >= 350 mg/dL).",
+  "modality": "METABOLIC_DIABETES",
+  "features": {
+    "Age": 52.0,
+    "BMI": 28.0,
+    "Waist_Circumference_cm": 95.0,
+    "Fasting_Glucose_mg_dL": 380.0,
+    "Physical_Activity": 1,
+    "Family_History_DM": 1
+  },
+  "expected": {
+    "risk_band": "CRITICAL",
+    "min_probability": 0.90,
+    "critical_veto": true
+  }
+}

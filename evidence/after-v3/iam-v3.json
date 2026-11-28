@@ -1,0 +1,83 @@
+{
+  "roleName": "MediKioskEcsStack-MediKioskTaskTaskRole056B5A79-z1SFmcKKc3Ly",
+  "attachedPolicies": [],
+  "inlinePolicies": {
+    "MediKioskTaskTaskRoleDefaultPolicy379A2C8F": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Action": [
+            "s3:GetObject",
+            "s3:PutObject",
+            "s3:DeleteObject"
+          ],
+          "Resource": "arn:aws:s3:::medikiosk-docs-368138022407/*",
+          "Effect": "Allow",
+          "Sid": "DocumentBucketObjectAccess"
+        },
+        {
+          "Action": "s3:ListBucket",
+          "Resource": "arn:aws:s3:::medikiosk-docs-368138022407",
+          "Effect": "Allow",
+          "Sid": "DocumentBucketListAccess"
+        },
+        {
+          "Action": "secretsmanager:GetSecretValue",
+          "Resource": [
+            "arn:aws:secretsmanager:ap-southeast-2:368138022407:secret:medikiosk/database-XkKZZN",
+            "arn:aws:secretsmanager:ap-southeast-2:368138022407:secret:medikiosk/api-key-DHRaEt",
+            "arn:aws:secretsmanager:ap-southeast-2:368138022407:secret:medikiosk/jwt-secret-D1dO9N",
+            "arn:aws:secretsmanager:ap-southeast-2:368138022407:secret:medikiosk/gemini-api-key"
+          ],
+          "Effect": "Allow",
+          "Sid": "ReadAppSecrets"
+        },
+        {
+          "Action": [
+            "sqs:SendMessage",
+            "sqs:GetQueueAttributes",
+            "sqs:GetQueueUrl"
+          ],
+          "Resource": "arn:aws:sqs:ap-southeast-2:368138022407:medikiosk-ocr-queue",
+          "Effect": "Allow"
+        },
+        {
+          "Action": [
+            "kms:Decrypt",
+            "kms:Encrypt",
+            "kms:ReEncrypt*",
+            "kms:GenerateDataKey*"
+          ],
+          "Resource": "arn:aws:kms:ap-southeast-2:368138022407:key/1ee116e9-1bcf-4390-88b3-c8b83a783cae",
+          "Effect": "Allow"
+        },
+        {
+          "Action": [
+            "sqs:ReceiveMessage",
+            "sqs:ChangeMessageVisibility",
+            "sqs:GetQueueUrl",
+            "sqs:DeleteMessage",
+            "sqs:GetQueueAttributes"
+          ],
+          "Resource": "arn:aws:sqs:ap-southeast-2:368138022407:medikiosk-ocr-queue",
+          "Effect": "Allow"
+        },
+        {
+          "Action": "kms:Decrypt",
+          "Resource": "arn:aws:kms:ap-southeast-2:368138022407:key/1ee116e9-1bcf-4390-88b3-c8b83a783cae",
+          "Effect": "Allow"
+        },
+        {
+          "Action": [
+            "kms:Decrypt",
+            "kms:GenerateDataKey*",
+            "kms:DescribeKey"
+          ],
+          "Resource": "arn:aws:kms:ap-southeast-2:368138022407:key/1ee116e9-1bcf-4390-88b3-c8b83a783cae",
+          "Effect": "Allow",
+          "Sid": "UseDataKeyForSqsAndSecrets"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "manifest_schema_version": "1.0",
+  "feature_id": "F-001, F-004",
+  "model_id": "medikiosk-cardiovision",
+  "model_version": "3.2.0",
+  "artifact_format": "XGBoost JSON boosters",
+  "runtime_modes": {
+    "default": {
+      "mode": "mock",
+      "runtime_version": "cardiovision-demo-v1",
+      "network": false,
+      "description": "Deterministic offline demo equation; no model loading or provider call."
+    },
+    "optional_local_model": {
+      "mode": "real",
+      "runtime_version": "cardiovision-assets-v1",
+      "network": false,
+      "description": "Loads the committed local XGBoost assets only when explicitly enabled."
+    }
+  },
+  "input_schema": {
+    "feature_count": 54,
+    "schema": "models/cardiovision/feature_schema.json",
+    "feature_order": "models/cardiovision/feature_names.json",
+    "ranges": "models/cardiovision/reference_ranges.json",
+    "unknown_feature_behavior": "reject at adapter boundary",
+    "value_range_validation": "not established by F-001"
+  },
+  "missing_data_behavior": {
+    "observed": "Omitted known features are filled from feature-schema defaults, including an empty map.",
+    "explicit_insufficient_data_state": false,
+    "evidence_status": "recorded safety gap; not approved for clinical use",
+    "case": "eval/cardiovision/cases/missing_input_v1.json"
+  },
+  "output_boundary": {
+    "screening_only": true,
+    "clinician_review_required": true,
+    "referral": "local non-binding candidates only",
+    "forbidden_automations": ["diagnosis", "booking", "payment", "live-capacity assertion", "provider dispatch"]
+  },
+  "artifacts": [
+    {
+      "path": "models/cardiovision/booster_cad.json",
+      "role": "CAD local model asset",
+      "sha256": "ca7896c4345122d8b144b7c86339615706633c1a21d5abe1703ad5452040545e"
+    },
+    {
+      "path": "models/cardiovision/booster_lad.json",
+      "role": "LAD local model asset",
+      "sha256": "abe93d28cc124182d9c113b71538909d9a28d387c5485c3ff81c6154232dcf90"
+    },
+    {
+      "path": "models/cardiovision/booster_lcx.json",
+      "role": "LCX local model asset",
+      "sha256": "ddf7c4091da795b5a57b925e7a16d934c822bb3ea947cffdac84fdb5e5904009"
+    },
+    {
+      "path": "models/cardiovision/booster_rca.json",
+      "role": "RCA local model asset",
+      "sha256": "28d36e1eed65eb0f56cbf8148d18fb78103357ac49a698a92b80ff9cb8aa9287"
+    },
+    {
+      "path": "models/cardiovision/calibration.json",
+      "role": "local calibration parameters; not independently reproduced by F-001",
+      "sha256": "e2310da6448d7416b86053eb20828f9474be49c30939baab00941169fcd0d269"
+    },
+    {
+      "path": "models/cardiovision/feature_schema.json",
+      "role": "input schema",
+      "sha256": "9d7a400bd5d5b192e12607af2ee98d8407a7cd874d40db2c511ae5cfd6196d11"
+    },
+    {
+      "path": "models/cardiovision/feature_names.json",
+      "role": "input feature order",
+      "sha256": "6fc6e77d9da4c76e5b66db7cd9857b3ddec77beff51e094b4c1466a07ab1a168"
+    },
+    {
+      "path": "models/cardiovision/reference_ranges.json",
+      "role": "input reference ranges",
+      "sha256": "12716f118e1714d374286f5c63e7877826b864fc1455c2fe4aa044012d1391c4"
+    },
+    {
+      "path": "models/cardiovision/model_card.md",
+      "role": "model governance and limitation record",
+      "sha256": "5cadc369a195ad67fc1c003dfa3ab96e10d575057fde1ddf516e3a83a01e3673"
+    }
+  ],
+  "fixtures": {
+    "directory": "eval/cardiovision/cases",
+    "source": "hand-authored synthetic feature maps only",
+    "seed": 42,
+    "sha256": {
+      "positive_screen_v1.json": "7986a5d674a5dd553cce50c9bc70149521b05ce56d35de023d2fc0cc936b0025",
+      "low_signal_v1.json": "f4e1efa982a15345e54ec68a352f1e327eb5629ecdfff5e80130af08835d06fc",
+      "invalid_input_v1.json": "fff45c831eaaba8216d7d7e71498f5b2525c4d1d0e8cc8d2b2b4f077637def91",
+      "missing_input_v1.json": "1e77c231605cda3fe6c06d4357cd16762489811eb1bd0b6921711e01b7a56c41"
+    },
+    "excluded": ["models/cardiovision/demo_holdout_raw.json"]
+  },
+  "reproducibility": {
+    "command": "uv run --extra dev python -m eval.scenarios.cardiovision_f004_evaluation --manifest models/cardiovision/manifest.json --corpus eval/corpora/synthetic_patients.json --cases eval/cardiovision/cases --report eval/reports/cardiovision-f004-evaluation.md",
+    "f001_command": "uv run --extra dev python -m eval.scenarios.cardiovision_offline --manifest models/cardiovision/manifest.json --cases eval/cardiovision/cases --report eval/reports/cardiovision-f001-offline.md",
+    "environment": "Python 3.11.9 pinned by .python-version; local/offline process; fixture seed 42",
+    "external_egress": false
+  },
+  "provenance": {
+    "source_register": "eval/corpora/SOURCES.md#D-001",
+    "training_pipeline_in_repository": false,
+    "clinical_validation": false,
+    "source_shaped_holdout_allowed": false
+  },
+  "rollback": {
+    "reference": "cardiovision-demo-v1",
+    "action": "Remove unverified evidence artifacts and use deterministic mock mode; preserve the existing screening contract."
+  },
+  "claim_boundary": "Local screening support and clinician-reviewed handoff evidence only; not diagnosis, clinical validation, performance promotion, or live connectivity."
+}

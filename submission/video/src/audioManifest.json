@@ -1,0 +1,96 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "transitionFrames": 18,
+  "totalFrames": 5100,
+  "totalDurationSec": 170.0,
+  "voice": "en-US-AndrewNeural",
+  "musicFile": "audio/bg_music.wav",
+  "sfx": {
+    "whoosh": "audio/sfx_whoosh.wav",
+    "popup": "audio/sfx_popup.wav",
+    "alert": "audio/sfx_alert.wav",
+    "success": "audio/sfx_success.wav",
+    "tick": "audio/sfx_tick.wav"
+  },
+  "acts": [
+    {
+      "id": "act0_welcome",
+      "title": "Welcome \u00b7 Builder Intro",
+      "audioFile": "audio/act0_welcome.wav",
+      "voDurationSec": 18.744,
+      "durationSec": 19.967,
+      "durationFrames": 599,
+      "voStartOffsetFrames": 14,
+      "text": "Welcome to MediKiosk 2.0: Let the Agent Review You! I am Soham Paul, AWS Student Builder Group Leader at Heritage Institute of Technology. Let's walk through the family crisis behind this offline-first PWA, its live clinical modules, and our honest one-hundred-fifteen-check review on live AWS.",
+      "startFrame": 0
+    },
+    {
+      "id": "act1_story",
+      "title": "HITK Origin \u00b7 Vishwakarma Puja",
+      "audioFile": "audio/act1_story.wav",
+      "voDurationSec": 18.12,
+      "durationSec": 19.333,
+      "durationFrames": 580,
+      "voStartOffsetFrames": 14,
+      "text": "Just one day after my September Builder Group onboarding call\u2014on Vishwakarma Puja\u2014my father fell seriously ill in our village. Referring him town-to-town into Kolkata exposed painful gaps: hidden hospital costs, conflicting advice, and scattered paper records. That crisis sparked MediKiosk 2.0.",
+      "startFrame": 581
+    },
+    {
+      "id": "act2_kiosk",
+      "title": "Patient Kiosk \u00b7 Community Hub",
+      "audioFile": "audio/act2_kiosk.wav",
+      "voDurationSec": 28.104,
+      "durationSec": 29.333,
+      "durationFrames": 880,
+      "voStartOffsetFrames": 14,
+      "text": "Here it is live on Amazon CloudFront. In the patient kiosk, families tap an anatomical body diagram across thirteen Indian languages with AyushSathi guidance and instant NEWS2 chest-pain vetoes. In our Verified Community Hub, they compare Bengal hospitals on Swasthya Sathi coverage with anti-bot checks, PII scrubbing, and Gemini synthesis with deterministic fallback\u2014flowing into CardioVision mock-and-XGBoost scoring, our WebGPU heart, and live Postgres triage.",
+      "startFrame": 1143
+    },
+    {
+      "id": "act3_aws_baseline",
+      "title": "Baseline Audit \u00b7 2.0 / 5",
+      "audioFile": "audio/act3_aws_baseline.wav",
+      "voDurationSec": 23.736,
+      "durationSec": 24.967,
+      "durationFrames": 749,
+      "voStartOffsetFrames": 14,
+      "text": "Before claiming readiness, I deployed ten CDK stacks directly to live AWS Sydney\u2014zero emulators\u2014and mapped five hundred forty-eight files into Graphify. Auditing all one hundred fifteen live Security and Reliability checks scored two point zero out of five\u2014catching plaintext secrets, FullAccess IAM, an unbound WAF, open token minting, and a misleading 200 health endpoint.",
+      "startFrame": 2005
+    },
+    {
+      "id": "act4_hardening",
+      "title": "V3 AWS Console Hardening",
+      "audioFile": "audio/act4_hardening.wav",
+      "voDurationSec": 38.856,
+      "durationSec": 40.067,
+      "durationFrames": 1202,
+      "voStartOffsetFrames": 14,
+      "text": "Here is the V3 transformation verified in the AWS Console. TaskRole IAM was stripped to zero FullAccess policies, backed by rotating KMS keys, thirty-day Secrets Manager rotation, and Multi-AZ Postgres sixteen with forced SSL and Performance Insights. Next, HMAC checks, a Cognito Authorizer, and active WAFv2 rules block probes with verified 401 and 403 receipts. Finally, eleven plus one stacks run across dual NAT Gateways, two-AZ Fargate, SQS OCR queues, CloudWatch PII masking, CloudTrail, AWS Backup, and four Compliant Config rules.",
+      "startFrame": 2736
+    },
+    {
+      "id": "act5_delta_finops",
+      "title": "Independent 115-BP Score & FinOps",
+      "audioFile": "audio/act5_delta_finops.wav",
+      "voDurationSec": 24.552,
+      "durationSec": 25.767,
+      "durationFrames": 773,
+      "voStartOffsetFrames": 14,
+      "text": "An independent one-hundred-fifteen-check re-review verified every fix: Critical risks fell to zero, implemented practices quadrupled from six to twenty-four, and maturity reached an honest three point three out of five\u2014retaining nine disclosed Free Tier High gaps rather than inflating scores. With healthy CloudWatch alarms, one hundred fifty-eight dollars in credits remaining, and one-click pause scripts, student spend stays safe.",
+      "startFrame": 3920
+    },
+    {
+      "id": "act6_live_close",
+      "title": "Live CloudFront Proof & Vision",
+      "audioFile": "audio/act6_live_close.wav",
+      "voDurationSec": 12.96,
+      "durationSec": 14.167,
+      "durationFrames": 425,
+      "voStartOffsetFrames": 14,
+      "text": "Backed by live Sydney CloudFront endpoints and seven hundred thirty-two passing tests, MediKiosk 2.0 delivers auditable healthcare reliability from day one. Let the agent review you before production does\u2014thank you for watching!",
+      "startFrame": 4675
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "StackSummaries": [
+    {
+      "StackId": "arn:aws:cloudformation:ap-southeast-2:368138022407:stack/MediKioskCdnStack/d5b16130-eb0d-11f1-bebd-02ffe8d014df",
+      "StackName": "MediKioskCdnStack",
+      "CreationTime": "2026-11-28T09:26:47.930000+00:00",
+      "LastUpdatedTime": "2026-11-28T09:26:58.256000+00:00",
+      "StackStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackDriftStatus": "NOT_CHECKED"
+      },
+      "LastOperations": [
+        {
+          "OperationType": "CREATE_STACK",
+          "OperationId": "523ae95a-a57f-4da4-baa6-49bf7d47e2ea"
+        }
+      ]
+    },
+    {
+      "StackId": "arn:aws:cloudformation:ap-southeast-2:368138022407:stack/MediKioskApiGatewayStack/de86b0e0-eb0c-11f1-af0f-02fff434cd33",
+      "StackName": "MediKioskApiGatewayStack",
+      "CreationTime": "2026-11-28T09:19:53.229000+00:00",
+      "LastUpdatedTime": "2026-11-28T09:20:04.255000+00:00",
+      "StackStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackDriftStatus": "NOT_CHECKED"
+      },
+      "LastOperations": [
+        {
+          "OperationType": "CREATE_STACK",
+          "OperationId": "4e0c6a03-ba9b-4bfd-9112-ebea1bcc72a0"
+        }
+      ]
+    },
+    {
+      "StackId": "arn:aws:cloudformation:ap-southeast-2:368138022407:stack/MediKioskMonitoringStack/cd1ed1c0-eb0c-11f1-a331-0affd374904b",
+      "StackName": "MediKioskMonitoringStack",
+      "CreationTime": "2026-11-28T09:19:24.036000+00:00",
+      "LastUpdatedTime": "2026-11-28T09:19:35.514000+00:00",
+      "StackStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackDriftStatus": "NOT_CHECKED"
+      },
+      "LastOperations": [
+        {
+          "OperationType": "CREATE_STACK",
+          "OperationId": "07ca283a-bef3-4bea-a635-a1b6f1dfc150"
+        }
+      ]
+    },
+    {
+      "StackId": "arn:aws:cloudformation:ap-southeast-2:368138022407:stack/MediKioskEcsStack/25f73950-eb0c-11f1-95c4-06ffd13b5957",
+      "StackName": "MediKioskEcsStack",
+      "CreationTime": "2026-11-28T09:14:43.632000+00:00",
+      "LastUpdatedTime": "2026-11-28T09:14:55.269000+00:00",
+      "StackStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackDriftStatus": "NOT_CHECKED"
+      },
+      "LastOperations": [
+        {
+          "OperationType": "CREATE_STACK",
+          "OperationId": "d9a1483e-b7e8-43de-ad34-212dd5879605"
+        }
+      ]
+    },
+    {
+      "StackId": "arn:aws:cloudformation:ap-southeast-2:368138022407:stack/MediKioskWafStack/4d0d0d10-eb09-11f1-b0b8-0affdca7899d",
+      "StackName": "MediKioskWafStack",
+      "CreationTime": "2026-11-28T08:54:20.676000+00:00",
+      "LastUpdatedTime": "2026-11-28T08:54:32.849000+00:00",
+      "StackStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackDriftStatus": "NOT_CHECKED"
+      },
+      "LastOperations": [
+        {
+          "OperationType": "CREATE_STACK",
+          "OperationId": "a494166d-ef21-4f8d-85d7-35a294bdcc58"
+        }
+      ]
+    },
+    {
+      "StackId": "arn:aws:cloudformation:ap-southeast-2:368138022407:stack/MediKioskDatabaseStack/8b613a10-eaae-11f1-a099-0affe3b8b3b7",
+      "StackName": "MediKioskDatabaseStack",
+      "CreationTime": "2026-11-27T22:04:41.037000+00:00",
+      "LastUpdatedTime": "2026-11-27T22:04:51.421000+00:00",
+      "StackStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackDriftStatus": "NOT_CHECKED"
+      },
+      "LastOperations": [
+        {
+          "OperationType": "CREATE_STACK",
+          "OperationId": "b7a70852-fb74-42fd-b7a7-44a9ad64c35e"
+        }
+      ]
+    },
+    {
+      "StackId": "arn:aws:cloudformation:ap-southeast-2:368138022407:stack/MediKioskEcrBuildStack/5b3adf30-eaae-11f1-84d7-02ffc9d19611",
+      "StackName": "MediKioskEcrBuildStack",
+      "CreationTime": "2026-11-27T22:03:20.317000+00:00",
+      "LastUpdatedTime": "2026-11-27T22:03:31.318000+00:00",
+      "StackStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackDriftStatus": "NOT_CHECKED"
+      },
+      "LastOperations": [
+        {
+          "OperationType": "CREATE_STACK",
+          "OperationId": "6872b09f-8f7e-4421-880d-4e1ede4f5ac8"
+        }
+      ]
+    },
+    {
+      "StackId": "arn:aws:cloudformation:ap-southeast-2:368138022407:stack/MediKioskStorageStack/3cf256c0-eaae-11f1-9c00-06ffe173b525",
+      "StackName": "MediKioskStorageStack",
+      "CreationTime": "2026-11-27T22:02:29.467000+00:00",
+      "LastUpdatedTime": "2026-11-27T22:02:39.999000+00:00",
+      "StackStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackDriftStatus": "NOT_CHECKED"
+      },
+      "LastOperations": [
+        {
+          "OperationType": "CREATE_STACK",
+          "OperationId": "7f18f92d-56a4-4e01-8cef-d044122ed24d"
+        }
+      ]
+    },
+    {
+      "StackId": "arn:aws:cloudformation:ap-southeast-2:368138022407:stack/MediKioskSecretsStack/2ce2b4a0-eaae-11f1-a3e8-06ffd3fe5051",
+      "StackName": "MediKioskSecretsStack",
+      "CreationTime": "2026-11-27T22:02:02.517000+00:00",
+      "LastUpdatedTime": "2026-11-27T22:02:12.881000+00:00",
+      "StackStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackDriftStatus": "NOT_CHECKED"
+      },
+      "LastOperations": [
+        {
+          "OperationType": "CREATE_STACK",
+          "OperationId": "d520b76b-78df-4525-ac6a-b6cb00582f7f"
+        }
+      ]
+    },
+    {
+      "StackId": "arn:aws:cloudformation:ap-southeast-2:368138022407:stack/MediKioskVpcStack/d16a4340-eaad-11f1-990f-06ffed9175ff",
+      "StackName": "MediKioskVpcStack",
+      "CreationTime": "2026-11-27T21:59:29.104000+00:00",
+      "LastUpdatedTime": "2026-11-27T21:59:41.062000+00:00",
+      "StackStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackDriftStatus": "NOT_CHECKED"
+      },
+      "LastOperations": [
+        {
+          "OperationType": "CREATE_STACK",
+          "OperationId": "da4a8294-dada-4ffd-b38c-b9ab98732bed"
+        }
+      ]
+    },
+    {
+      "StackId": "arn:aws:cloudformation:ap-southeast-2:368138022407:stack/CDKToolkit/8e1fda50-eaad-11f1-9201-02ffcf5aff81",
+      "StackName": "CDKToolkit",
+      "TemplateDescription": "This stack includes resources needed to deploy AWS CDK apps into this environment",
+      "CreationTime": "2026-11-27T21:57:36.118000+00:00",
+      "LastUpdatedTime": "2026-11-27T21:57:44.994000+00:00",
+      "StackStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackDriftStatus": "NOT_CHECKED"
+      },
+      "LastOperations": [
+        {
+          "OperationType": "CREATE_STACK",
+          "OperationId": "ef441d0f-c2ec-47f2-8a2a-419fcb32acb3"
+        }
+      ]
+    }
+  ]
+}

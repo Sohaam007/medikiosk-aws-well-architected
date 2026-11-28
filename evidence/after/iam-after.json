@@ -1,0 +1,38 @@
+{
+  "taskRoleArn": "arn:aws:iam::368138022407:role/MediKioskEcsStack-MediKioskTaskTaskRole056B5A79-z1SFmcKKc3Ly",
+  "roleName": "MediKioskEcsStack-MediKioskTaskTaskRole056B5A79-z1SFmcKKc3Ly",
+  "attachedPolicies": [],
+  "inlinePolicies": {
+    "MediKioskTaskTaskRoleDefaultPolicy379A2C8F": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Action": [
+            "s3:GetObject",
+            "s3:PutObject",
+            "s3:DeleteObject"
+          ],
+          "Resource": "arn:aws:s3:::medikiosk-docs-368138022407/*",
+          "Effect": "Allow",
+          "Sid": "DocumentBucketObjectAccess"
+        },
+        {
+          "Action": "s3:ListBucket",
+          "Resource": "arn:aws:s3:::medikiosk-docs-368138022407",
+          "Effect": "Allow",
+          "Sid": "DocumentBucketListAccess"
+        },
+        {
+          "Action": "secretsmanager:GetSecretValue",
+          "Resource": [
+            "arn:aws:secretsmanager:ap-southeast-2:368138022407:secret:medikiosk/database-XkKZZN",
+            "arn:aws:secretsmanager:ap-southeast-2:368138022407:secret:medikiosk/api-key-DHRaEt",
+            "arn:aws:secretsmanager:ap-southeast-2:368138022407:secret:medikiosk/jwt-secret-D1dO9N"
+          ],
+          "Effect": "Allow",
+          "Sid": "ReadAppSecrets"
+        }
+      ]
+    }
+  }
+}

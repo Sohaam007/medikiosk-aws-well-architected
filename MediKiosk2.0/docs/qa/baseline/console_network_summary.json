@@ -1,0 +1,191 @@
+{
+  "consoleLogs": [
+    {
+      "type": "debug",
+      "args": [
+        "[vite] connecting..."
+      ]
+    },
+    {
+      "type": "debug",
+      "args": [
+        "[vite] connected."
+      ]
+    },
+    {
+      "type": "info",
+      "args": [
+        "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools",
+        "font-weight:bold"
+      ]
+    },
+    {
+      "type": "log",
+      "args": [
+        "MediKiosk ServiceWorker active, scope:",
+        "http://127.0.0.1:5173/"
+      ]
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "type": "warning",
+      "args": [
+        "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+      ]
+    },
+    {
+      "type": "warning",
+      "args": [
+        "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+      ]
+    },
+    {
+      "level": "warning",
+      "text": "Allow attribute will take precedence over 'allowfullscreen'."
+    },
+    {
+      "type": "warning",
+      "args": [
+        "THREE.Material: parameter 'roughnessMap' has value of undefined."
+      ]
+    },
+    {
+      "type": "warning",
+      "args": [
+        "THREE.Material: parameter 'roughnessMap' has value of undefined."
+      ]
+    },
+    {
+      "type": "warning",
+      "args": [
+        "THREE.Material: parameter 'roughnessMap' has value of undefined."
+      ]
+    },
+    {
+      "type": "warning",
+      "args": [
+        "THREE.Material: parameter 'roughnessMap' has value of undefined."
+      ]
+    },
+    {
+      "type": "warning",
+      "args": [
+        "THREE.Material: parameter 'roughnessMap' has value of undefined."
+      ]
+    },
+    {
+      "type": "warning",
+      "args": [
+        "THREE.Material: parameter 'roughnessMap' has value of undefined."
+      ]
+    },
+    {
+      "type": "warning",
+      "args": [
+        "THREE.Material: parameter 'roughnessMap' has value of undefined."
+      ]
+    },
+    {
+      "type": "warning",
+      "args": [
+        "THREE.Material: parameter 'roughnessMap' has value of undefined."
+      ]
+    },
+    {
+      "type": "warning",
+      "args": [
+        "THREE.Material: parameter 'roughnessMap' has value of undefined."
+      ]
+    },
+    {
+      "type": "warning",
+      "args": [
+        "THREE.Material: parameter 'roughnessMap' has value of undefined."
+      ]
+    },
+    {
+      "type": "warning",
+      "args": [
+        "THREE.Material: parameter 'roughnessMap' has value of undefined."
+      ]
+    },
+    {
+      "type": "warning",
+      "args": [
+        "THREE.Material: parameter 'roughnessMap' has value of undefined."
+      ]
+    },
+    {
+      "type": "warning",
+      "args": [
+        "THREE.Material: parameter 'roughnessMap' has value of undefined."
+      ]
+    },
+    {
+      "type": "warning",
+      "args": [
+        "THREE.Material: parameter 'roughnessMap' has value of undefined."
+      ]
+    },
+    {
+      "type": "warning",
+      "args": [
+        "THREE.Material: parameter 'roughnessMap' has value of undefined."
+      ]
+    },
+    {
+      "type": "warning",
+      "args": [
+        "THREE.Material: parameter 'roughnessMap' has value of undefined."
+      ]
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+    }
+  ],
+  "networkErrors": []
+}

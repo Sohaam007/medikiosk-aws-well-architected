@@ -1,0 +1,100 @@
+{
+  "clusterName": "medikiosk",
+  "serviceName": "MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo",
+  "status": "ACTIVE",
+  "desiredCount": 1,
+  "runningCount": 1,
+  "pendingCount": 0,
+  "taskDefinitionArn": "arn:aws:ecs:ap-southeast-2:368138022407:task-definition/MediKioskEcsStackMediKioskTaskFCA313F2:2",
+  "taskDefinition": {
+    "family": "MediKioskEcsStackMediKioskTaskFCA313F2",
+    "revision": 2,
+    "taskRoleArn": "arn:aws:iam::368138022407:role/MediKioskEcsStack-MediKioskTaskTaskRole056B5A79-z1SFmcKKc3Ly",
+    "executionRoleArn": "arn:aws:iam::368138022407:role/MediKioskEcsStack-MediKioskTaskExecutionRoleA30586F-WPoubTpJ8O1t",
+    "cpu": "256",
+    "memory": "512",
+    "containerDefinitions": [
+      {
+        "name": "medikiosk",
+        "image": "368138022407.dkr.ecr.ap-southeast-2.amazonaws.com/medikiosk-app:latest",
+        "cpu": 0,
+        "links": [],
+        "portMappings": [
+          {
+            "containerPort": 8000,
+            "hostPort": 8000,
+            "protocol": "tcp"
+          }
+        ],
+        "essential": true,
+        "entryPoint": [],
+        "command": [],
+        "environment": [
+          {
+            "name": "API_KEY",
+            "value": "<REDACTED_PLAINTEXT_ENV_VAR_LEN_53>"
+          },
+          {
+            "name": "DATABASE_URL",
+            "value": "postgresql+asyncpg://medikiosk:<REDACTED>@medikioskdatabasestack-medikioskdb98669317-hwa0bcaxtfkn.cxm0o88229gd.ap-southeast-2.rds.amazonaws.com:5432/medikiosk"
+          },
+          {
+            "name": "ENVIRONMENT",
+            "value": "production"
+          },
+          {
+            "name": "CARDIOVISION_MODE",
+            "value": "mock"
+          },
+          {
+            "name": "CORS_ORIGINS",
+            "value": "http://localhost:3000,http://localhost:5173"
+          },
+          {
+            "name": "S3_BUCKET_NAME",
+            "value": "medikiosk-docs-368138022407"
+          },
+          {
+            "name": "LOG_LEVEL",
+            "value": "INFO"
+          },
+          {
+            "name": "JWT_SECRET_KEY",
+            "value": "<REDACTED_PLAINTEXT_ENV_VAR_LEN_53>"
+          }
+        ],
+        "environmentFiles": [],
+        "mountPoints": [],
+        "volumesFrom": [],
+        "secrets": [],
+        "dnsServers": [],
+        "dnsSearchDomains": [],
+        "extraHosts": [],
+        "dockerSecurityOptions": [],
+        "dockerLabels": {},
+        "ulimits": [],
+        "logConfiguration": {
+          "logDriver": "awslogs",
+          "options": {
+            "awslogs-group": "/ecs/medikiosk",
+            "awslogs-region": "ap-southeast-2",
+            "awslogs-stream-prefix": "medikiosk"
+          },
+          "secretOptions": []
+        },
+        "healthCheck": {
+          "command": [
+            "CMD-SHELL",
+            "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')\" || exit 1"
+          ],
+          "interval": 30,
+          "timeout": 5,
+          "retries": 3,
+          "startPeriod": 60
+        },
+        "systemControls": [],
+        "credentialSpecs": []
+      }
+    ]
+  }
+}

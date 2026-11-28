@@ -1,0 +1,1241 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2026-11-08",
+  "disclaimer": "Informational and clinical navigation tool only. Not a diagnostic system. Does not provide medical diagnoses, treatment plans, or drug dosages. All abnormal lab values and symptoms must be evaluated by a licensed clinician.",
+  "organs": [
+    {
+      "id": "brain",
+      "mesh_name": "Brain",
+      "system": "Nervous System",
+      "modelQuality": "real",
+      "names": {
+        "en": "Brain and Spinal Cord",
+        "hi": "मस्तिष्क और रीढ़ की हड्डी",
+        "bn": "মস্তিষ্ক ও মেরুদণ্ড",
+        "te": "మెదడు మరియు వెన్నుపాము",
+        "ta": "மூளை மற்றும் தண்டுவடம்",
+        "mr": "मेंदू आणि मणका",
+        "gu": "મગજ અને કરોડરજ્જુ",
+        "kn": "ಮೆದುಳು ಮತ್ತು ಬೆನ್ನುಹುರಿ",
+        "ml": "തലച്ചോറും സുഷുമ്നാനാഡിയും",
+        "pa": "ਦਿਮਾਗ ਅਤੇ ਰੀੜ੍ਹ ਦੀ ਹੱਡੀ",
+        "or": "ମସ୍ତିଷ୍କ ଏବଂ ମେରୁଦଣ୍ଡ"
+      },
+      "native_review_status": "needs native-speaker review",
+      "function_summary": "Controls thought, memory, emotion, touch, motor skills, vision, breathing, temperature, and hunger, coordinating central nervous responses.",
+      "related_symptoms": [
+        "Severe sudden headache",
+        "Dizziness or vertigo",
+        "Facial drooping or numbness",
+        "Confusion or altered mental state",
+        "Seizures or tremors",
+        "Vision loss or double vision",
+        "Loss of balance or coordination"
+      ],
+      "associated_lab_tests": [
+        {
+          "test_name": "Serum Sodium",
+          "loinc": "2951-2",
+          "standard_unit": "mEq/L",
+          "reference_range": {
+            "min": 135.0,
+            "max": 145.0
+          },
+          "red_flag": {
+            "critical_low": 120.0,
+            "critical_high": 160.0,
+            "alert_message": "Severe dysnatremia risk of cerebral edema or central pontine myelinolysis. Immediate medical evaluation needed."
+          },
+          "source": "Tietz Clinical Guide to Laboratory Tests, 4th Edition; Adrogué HJ, Madias NE. NEJM 2000."
+        },
+        {
+          "test_name": "Serum Glucose (Neuroglycopenia check)",
+          "loinc": "1558-6",
+          "standard_unit": "mg/dL",
+          "reference_range": {
+            "min": 70.0,
+            "max": 99.0
+          },
+          "red_flag": {
+            "critical_low": 54.0,
+            "critical_high": 400.0,
+            "alert_message": "Severe hypoglycemia with neuroglycopenic risk or severe hyperosmolar state. Urgent care required."
+          },
+          "source": "ADA Standards of Care in Diabetes 2024; Endocrine Society Hypoglycemia Guidelines."
+        }
+      ],
+      "red_flags": [
+        "FAST signs: Face droop, Arm weakness, Speech difficulty",
+        "Sudden 'thunderclap' headache with neck stiffness",
+        "Loss of consciousness or acute unresponsiveness"
+      ],
+      "specialist_routing": "Neurologist / Emergency Medicine",
+      "camera_focus": {
+        "center": [
+          0.0,
+          1.62,
+          0.0
+        ],
+        "bounding_radius": 0.12
+      }
+    },
+    {
+      "id": "thyroid",
+      "mesh_name": "Thyroid",
+      "system": "Endocrine System",
+      "modelQuality": "real",
+      "names": {
+        "en": "Thyroid Gland",
+        "hi": "थायराइड ग्रंथि",
+        "bn": "থাইরয়েড গ্রন্থি",
+        "te": "థైరాయిడ్ గ్రంథి",
+        "ta": "தைராய்டு சுரப்பி",
+        "mr": "थायरॉईड ग्रंथी",
+        "gu": "થાઇરોઇડ ગ્રંથિ",
+        "kn": "ಥೈರಾಯ್ಡ್ ಗ್ರಂಥಿ",
+        "ml": "തൈറോയ്ഡ് ഗ്രന്ഥി",
+        "pa": "ਥਾਇਰਾਇਡ ਗਲੈਂਡ",
+        "or": "ଥାଇରଏଡ୍ ଗ୍ରନ୍ଥି"
+      },
+      "native_review_status": "needs native-speaker review",
+      "function_summary": "Secretes triiodothyronine (T3) and thyroxine (T4) regulating metabolic rate, heart rate, protein synthesis, and systemic energy consumption.",
+      "related_symptoms": [
+        "Unexplained weight gain or weight loss",
+        "Extreme fatigue or lethargy",
+        "Heat or cold intolerance",
+        "Neck swelling (goiter) or swallowing discomfort",
+        "Heart palpitations or tremors",
+        "Dry skin or hair thinning"
+      ],
+      "associated_lab_tests": [
+        {
+          "test_name": "Thyroid Stimulating Hormone (TSH)",
+          "loinc": "3016-3",
+          "standard_unit": "mIU/L",
+          "reference_range": {
+            "min": 0.4,
+            "max": 4.5
+          },
+          "red_flag": {
+            "critical_low": 0.01,
+            "critical_high": 20.0,
+            "alert_message": "Extreme TSH derangement (thyrotoxic storm or myxedema coma risk). Prompt clinical evaluation required."
+          },
+          "source": "Garber JR et al. Clinical Practice Guidelines for Hypothyroidism. Endocr Pract. 2012; ATA/AACE."
+        },
+        {
+          "test_name": "Free Thyroxine (FT4)",
+          "loinc": "3024-7",
+          "standard_unit": "ng/dL",
+          "reference_range": {
+            "min": 0.8,
+            "max": 1.8
+          },
+          "red_flag": {
+            "critical_low": 0.3,
+            "critical_high": 3.5,
+            "alert_message": "Severe thyroid hormone imbalance. Consult endocrinologist promptly."
+          },
+          "source": "American Thyroid Association (ATA) Taskforce on Thyroid Function Tests, 2014."
+        }
+      ],
+      "red_flags": [
+        "Rapidly enlarging thyroid nodule with voice hoarseness",
+        "Severe tachycardia with high fever and agitation (thyrotoxic storm)"
+      ],
+      "specialist_routing": "Endocrinologist",
+      "camera_focus": {
+        "center": [
+          0.0,
+          1.48,
+          0.03
+        ],
+        "bounding_radius": 0.06
+      }
+    },
+    {
+      "id": "heart",
+      "mesh_name": "Heart",
+      "system": "Cardiovascular System",
+      "modelQuality": "real",
+      "names": {
+        "en": "Heart & Coronary Vessels",
+        "hi": "हृदय और कोरोनरी वाहिकाएं",
+        "bn": "হৃদযন্ত্র ও করোনারি রক্তনালী",
+        "te": "గుండె మరియు కరోనరీ రక్తనాళాలు",
+        "ta": "இதயம் மற்றும் கரோனரி இரத்த நாளங்கள்",
+        "mr": "हृदय आणि कोरोनरी वाहिन्या",
+        "gu": "હૃદય અને કોરોનરી નળીઓ",
+        "kn": "ಹೃದಯ ಮತ್ತು ಪರಿಧಮನಿಯ ರಕ್ತನಾಳಗಳು",
+        "ml": "ഹൃദയവും കൊറോണറി രക്തക്കുഴലുകളും",
+        "pa": "ਦਿਲ ਅਤੇ ਕੋਰੋਨਰੀ ਨਾੜੀਆਂ",
+        "or": "ହୃଦୟ ଏବଂ କରୋନାରୀ ରକ୍ତନାଳୀ"
+      },
+      "native_review_status": "needs native-speaker review",
+      "function_summary": "Pumps deoxygenated blood to the lungs and delivers oxygenated, nutrient-rich blood throughout the body via systemic circulation.",
+      "related_symptoms": [
+        "Retrosternal chest pressure, tightness, or pain",
+        "Pain radiating to left arm, neck, jaw, or back",
+        "Shortness of breath on exertion or rest",
+        "Palpitations or irregular heart beats",
+        "Ankle or leg swelling (edema)",
+        "Syncope (fainting) or near-fainting"
+      ],
+      "associated_lab_tests": [
+        {
+          "test_name": "High-Sensitivity Cardiac Troponin I (hs-cTnI)",
+          "loinc": "89579-7",
+          "standard_unit": "ng/L",
+          "reference_range": {
+            "min": 0.0,
+            "max": 14.0
+          },
+          "red_flag": {
+            "critical_high": 52.0,
+            "alert_message": "Significantly elevated cardiac troponin indicating myocardial injury / suspected Acute Coronary Syndrome (ACS). Seek immediate emergency medical attention."
+          },
+          "source": "2023 ESC Guidelines for the management of acute coronary syndromes; Fourth Universal Definition of Myocardial Infarction (Thygesen et al., Circulation 2018)."
+        },
+        {
+          "test_name": "B-Type Natriuretic Peptide (BNP)",
+          "loinc": "30934-4",
+          "standard_unit": "pg/mL",
+          "reference_range": {
+            "min": 0.0,
+            "max": 100.0
+          },
+          "red_flag": {
+            "critical_high": 400.0,
+            "alert_message": "Markedly elevated BNP consistent with acute hemodynamic cardiac stress or decompensated heart failure."
+          },
+          "source": "2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure (Heidenreich PA et al., Circulation 2022)."
+        },
+        {
+          "test_name": "N-Terminal proBNP (NT-proBNP)",
+          "loinc": "33762-6",
+          "standard_unit": "pg/mL",
+          "reference_range": {
+            "min": 0.0,
+            "max": 125.0
+          },
+          "red_flag": {
+            "critical_high": 900.0,
+            "alert_message": "NT-proBNP above acute cut-off threshold indicating high likelihood of acute decompensated heart failure."
+          },
+          "source": "Januzzi JL et al. NT-proBNP testing in heart failure. Am J Cardiol 2008."
+        }
+      ],
+      "red_flags": [
+        "Crushing chest pain radiating to jaw or left arm with diaphoresis",
+        "Acute pulmonary edema with pink frothy sputum and air hunger",
+        "Sudden cardiac arrest or sustained ventricular arrhythmia"
+      ],
+      "specialist_routing": "Cardiologist",
+      "camera_focus": {
+        "center": [
+          0.02,
+          1.28,
+          0.05
+        ],
+        "bounding_radius": 0.11
+      }
+    },
+    {
+      "id": "lungs",
+      "mesh_name": "Lungs",
+      "system": "Respiratory System",
+      "modelQuality": "real",
+      "names": {
+        "en": "Lungs & Airways",
+        "hi": "फेफड़े और श्वसन मार्ग",
+        "bn": "ফুসফুস ও শ্বাসনালী",
+        "te": "ఊపిరితిత్తులు మరియు శ్వాసనాళాలు",
+        "ta": "நுரையீரல் மற்றும் காற்றுப்பாதைகள்",
+        "mr": "फुफ्फुसे आणि श्वसनमार्ग",
+        "gu": "ફેફસાં અને શ્વાસનળી",
+        "kn": "ಶ್ವಾಸಕೋಶಗಳು ಮತ್ತು ವಾಯುಮಾರ್ಗಗಳು",
+        "ml": "ശ്വാസകോശവും ശ്വാസനാളങ്ങളും",
+        "pa": "ਫੇਫੜੇ ਅਤੇ ਸਾਹ ਨਾਲੀਆਂ",
+        "or": "ଫୁସଫୁସ୍ ଏବଂ ଶ୍ୱାସନଳୀ"
+      },
+      "native_review_status": "needs native-speaker review",
+      "function_summary": "Facilitates gas exchange: oxygen diffusion from alveolar air into pulmonary capillaries and excretion of carbon dioxide waste into expired air.",
+      "related_symptoms": [
+        "Persistent cough (>2 weeks) or hemoptysis (coughing blood)",
+        "Wheezing or audible stridor",
+        "Shortness of breath on mild exertion",
+        "Pleuritic sharp chest pain worsened by deep breathing",
+        "Excessive sputum or chronic phlegm production"
+      ],
+      "associated_lab_tests": [
+        {
+          "test_name": "Peripheral Oxygen Saturation (SpO2)",
+          "loinc": "59408-5",
+          "standard_unit": "%",
+          "reference_range": {
+            "min": 95.0,
+            "max": 100.0
+          },
+          "red_flag": {
+            "critical_low": 90.0,
+            "alert_message": "Hypoxemia (SpO2 < 90%). High risk of respiratory compromise; supplemental oxygen and urgent evaluation required."
+          },
+          "source": "WHO Pulse Oximetry Training Manual; British Thoracic Society (BTS) Guideline for oxygen use in adult patients (O'Driscoll BR et al., Thorax 2017)."
+        },
+        {
+          "test_name": "D-Dimer",
+          "loinc": "48065-7",
+          "standard_unit": "ng/mL FEU",
+          "reference_range": {
+            "min": 0.0,
+            "max": 500.0
+          },
+          "red_flag": {
+            "critical_high": 2000.0,
+            "alert_message": "Markedly elevated D-Dimer with respiratory symptoms raises suspicion for pulmonary embolism. Immediate imaging needed."
+          },
+          "source": "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism (Konstantinides SV et al., Eur Heart J 2020)."
+        }
+      ],
+      "red_flags": [
+        "Severe respiratory distress with intercostal retractions and cyanosis",
+        "Sudden pleuritic chest pain and breathlessness (suspected pulmonary embolism or pneumothorax)",
+        "Massive hemoptysis"
+      ],
+      "specialist_routing": "Pulmonologist",
+      "camera_focus": {
+        "center": [
+          0.0,
+          1.29,
+          0.0
+        ],
+        "bounding_radius": 0.18
+      }
+    },
+    {
+      "id": "liver",
+      "mesh_name": "Liver",
+      "system": "Digestive & Hepatobiliary System",
+      "modelQuality": "real",
+      "names": {
+        "en": "Liver",
+        "hi": "यकृत / लिवर",
+        "bn": "যকৃৎ / লিভার",
+        "te": "కాలేయం",
+        "ta": "கல்லீரல்",
+        "mr": "यकृत",
+        "gu": "યકૃત / લીવર",
+        "kn": "ಯಕೃತ್ತು",
+        "ml": "കരൾ",
+        "pa": "ਜਿਗਰ",
+        "or": "ଯକୃତ"
+      },
+      "native_review_status": "needs native-speaker review",
+      "function_summary": "Metabolizes nutrients, detoxifies drugs and xenobiotics, synthesizes albumin and clotting factors, and secretes bile for lipid digestion.",
+      "related_symptoms": [
+        "Jaundice (yellowing of eyes and skin)",
+        "Right upper quadrant abdominal pain or fullness",
+        "Dark amber urine and pale/clay-colored stools",
+        "Pruritus (generalized skin itching)",
+        "Easy bruising or spontaneous bleeding",
+        "Abdominal distension (ascites)"
+      ],
+      "associated_lab_tests": [
+        {
+          "test_name": "Alanine Aminotransferase (ALT/SGPT)",
+          "loinc": "1742-6",
+          "standard_unit": "U/L",
+          "reference_range": {
+            "min": 7.0,
+            "max": 55.0
+          },
+          "red_flag": {
+            "critical_high": 500.0,
+            "alert_message": "Severe acute hepatocellular necrosis (viral, ischemic, or toxic hepatitis). Urgent hepatology assessment needed."
+          },
+          "source": "ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries (Kwo PY et al., Am J Gastroenterol 2017)."
+        },
+        {
+          "test_name": "Aspartate Aminotransferase (AST/SGOT)",
+          "loinc": "1920-8",
+          "standard_unit": "U/L",
+          "reference_range": {
+            "min": 8.0,
+            "max": 48.0
+          },
+          "red_flag": {
+            "critical_high": 500.0,
+            "alert_message": "Markedly elevated AST indicating active hepatic injury or systemic shock state."
+          },
+          "source": "ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries 2017."
+        },
+        {
+          "test_name": "Total Bilirubin",
+          "loinc": "1975-2",
+          "standard_unit": "mg/dL",
+          "reference_range": {
+            "min": 0.2,
+            "max": 1.2
+          },
+          "red_flag": {
+            "critical_high": 5.0,
+            "alert_message": "Severe hyperbilirubinemia. Investigate acute cholestasis, biliary obstruction, or acute-on-chronic liver failure."
+          },
+          "source": "Tietz Textbook of Clinical Chemistry and Molecular Diagnostics, 6th ed."
+        },
+        {
+          "test_name": "Serum Albumin",
+          "loinc": "1751-7",
+          "standard_unit": "g/dL",
+          "reference_range": {
+            "min": 3.5,
+            "max": 5.0
+          },
+          "red_flag": {
+            "critical_low": 2.0,
+            "alert_message": "Severe hypoalbuminemia indicating advanced chronic hepatic insufficiency, nephrotic loss, or severe malnutrition."
+          },
+          "source": "EASL Clinical Practice Guidelines on the management of ascites and liver cirrhosis, 2018."
+        }
+      ],
+      "red_flags": [
+        "Hepatic encephalopathy (asterixis, acute confusion)",
+        "Hematemesis (vomiting blood from esophageal varices)",
+        "Spontaneous bacterial peritonitis signs with tense ascites"
+      ],
+      "specialist_routing": "Hepatologist / Gastroenterologist",
+      "camera_focus": {
+        "center": [
+          -0.07,
+          1.15,
+          0.03
+        ],
+        "bounding_radius": 0.14
+      }
+    },
+    {
+      "id": "gallbladder",
+      "mesh_name": "Gallbladder",
+      "system": "Digestive & Hepatobiliary System",
+      "modelQuality": "real",
+      "names": {
+        "en": "Gallbladder",
+        "hi": "पित्ताशय",
+        "bn": "পিত্তথলি",
+        "te": "పిత్తాశయం",
+        "ta": "பித்தப்பை",
+        "mr": "पित्ताशय",
+        "gu": "પિત્તાશય",
+        "kn": "ಪಿತ್ತಕೋಶ",
+        "ml": "പിത്താശയം",
+        "pa": "ਪਿੱਤਾ",
+        "or": "ପିତ୍ତକୋଷ"
+      },
+      "native_review_status": "needs native-speaker review",
+      "function_summary": "Stores and concentrates bile produced by hepatocytes, releasing it via the cystic and common bile duct upon cholecystokinin stimulation.",
+      "related_symptoms": [
+        "Right upper quadrant colic pain after fatty meals",
+        "Pain radiating to right infrascapular region",
+        "Nausea and vomiting during episodic colic",
+        "Positive Murphy's sign (pain on inspiration under right costal margin)"
+      ],
+      "associated_lab_tests": [
+        {
+          "test_name": "Alkaline Phosphatase (ALP)",
+          "loinc": "6768-6",
+          "standard_unit": "U/L",
+          "reference_range": {
+            "min": 44.0,
+            "max": 147.0
+          },
+          "red_flag": {
+            "critical_high": 400.0,
+            "alert_message": "Markedly elevated alkaline phosphatase suggesting biliary obstruction, choledocholithiasis, or cholangitis."
+          },
+          "source": "ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries, 2017."
+        },
+        {
+          "test_name": "Gamma-Glutamyl Transferase (GGT)",
+          "loinc": "2324-2",
+          "standard_unit": "U/L",
+          "reference_range": {
+            "min": 9.0,
+            "max": 48.0
+          },
+          "red_flag": {
+            "critical_high": 250.0,
+            "alert_message": "Confirms hepatobiliary origin of elevated ALP. Prompt biliary ultrasonography recommended."
+          },
+          "source": "Tietz Textbook of Clinical Chemistry, 6th ed."
+        }
+      ],
+      "red_flags": [
+        "Charcot's triad: Fever, jaundice, and right upper quadrant pain (acute ascending cholangitis - surgical emergency)",
+        "Reynold's pentad: Charcot's triad plus hypotension and mental confusion"
+      ],
+      "specialist_routing": "Gastroenterologist / Gastrointestinal Surgeon",
+      "camera_focus": {
+        "center": [
+          -0.05,
+          1.12,
+          0.06
+        ],
+        "bounding_radius": 0.05
+      }
+    },
+    {
+      "id": "stomach",
+      "mesh_name": "Stomach",
+      "system": "Digestive System",
+      "modelQuality": "real",
+      "names": {
+        "en": "Stomach",
+        "hi": "आमाशय / पेट",
+        "bn": "পাকস্থলী",
+        "te": "జీర్ణాశయం",
+        "ta": "இரைப்பை",
+        "mr": "जठर",
+        "gu": "જઠર",
+        "kn": "ಜಠರ",
+        "ml": "ആമാശയം",
+        "pa": "ਮਿਹਦਾ",
+        "or": "ପାକସ୍ଥଳୀ"
+      },
+      "native_review_status": "needs native-speaker review",
+      "function_summary": "Secretes hydrochloric acid and pepsinogen to begin chemical digestion of proteins, churning ingesta into chyme before duodenal transit.",
+      "related_symptoms": [
+        "Epigastric burning pain or dyspepsia",
+        "Early satiety or postprandial fullness",
+        "Persistent nausea or recurrent vomiting",
+        "Melena (dark, tarry stools from upper GI bleed)",
+        "Unintentional significant weight loss"
+      ],
+      "associated_lab_tests": [
+        {
+          "test_name": "Hemoglobin (Anemia screen)",
+          "loinc": "718-7",
+          "standard_unit": "g/dL",
+          "reference_range": {
+            "min": 12.0,
+            "max": 17.5
+          },
+          "red_flag": {
+            "critical_low": 7.0,
+            "alert_message": "Severe acute anemia (Hb < 7.0 g/dL). High risk of active peptic ulcer hemorrhage or occult GI loss. Urgent transfusion protocol."
+          },
+          "source": "WHO Haemoglobin concentrations for the diagnosis of anaemia; Carson JL et al. Clinical Practice Guidelines for Red Blood Cell Transfusion (JAMA 2023)."
+        },
+        {
+          "test_name": "Fecal Occult Blood / FIT",
+          "loinc": "58453-2",
+          "standard_unit": "ug/g",
+          "reference_range": {
+            "min": 0.0,
+            "max": 20.0
+          },
+          "red_flag": {
+            "critical_high": 100.0,
+            "alert_message": "Positive occult blood in stool indicating active gastrointestinal mucosal ulceration or neoplastic lesion."
+          },
+          "source": "US Preventive Services Task Force (USPSTF) Colorectal and Upper GI Screening Recommendations, 2021."
+        }
+      ],
+      "red_flags": [
+        "Hematemesis (coffee-ground emesis or bright red blood)",
+        "Board-like abdominal rigidity with sudden severe pain (gastric perforation)",
+        "Persistent vomiting with metabolic alkalosis and dehydration"
+      ],
+      "specialist_routing": "Gastroenterologist",
+      "camera_focus": {
+        "center": [
+          0.06,
+          1.15,
+          0.04
+        ],
+        "bounding_radius": 0.09
+      }
+    },
+    {
+      "id": "pancreas",
+      "mesh_name": "Pancreas",
+      "system": "Digestive & Endocrine System",
+      "modelQuality": "real",
+      "names": {
+        "en": "Pancreas",
+        "hi": "अग्न्याशय",
+        "bn": "অগ্ন্যাশয়",
+        "te": "క్లోమం",
+        "ta": "கணையம்",
+        "mr": "स्वादुपिंड",
+        "gu": "સ્વાદુપિંડ",
+        "kn": "ಮೇದೋಜೀರಕ ಗ್ರಂಥಿ",
+        "ml": "ആഗ്നേയഗ്രന്ഥി",
+        "pa": "ਲਬਲਬਾ",
+        "or": "ଅଗ୍ନାଶୟ"
+      },
+      "native_review_status": "needs native-speaker review",
+      "function_summary": "Exocrine acinar cells secrete amylase, lipase, and trypsinogen for macronutrient digestion; endocrine islets of Langerhans secrete insulin and glucagon for glycemic regulation.",
+      "related_symptoms": [
+        "Severe epigastric pain radiating directly to mid-back",
+        "Relief of abdominal pain when leaning forward",
+        "Oily, foul-smelling, floating stools (steatorrhea)",
+        "Polyuria, polydipsia, and unexplained weight loss"
+      ],
+      "associated_lab_tests": [
+        {
+          "test_name": "Serum Lipase",
+          "loinc": "3040-3",
+          "standard_unit": "U/L",
+          "reference_range": {
+            "min": 10.0,
+            "max": 140.0
+          },
+          "red_flag": {
+            "critical_high": 420.0,
+            "alert_message": "Serum lipase >= 3x upper limit of normal diagnostic of acute pancreatitis. Immediate hospital admission required."
+          },
+          "source": "Revised Atlanta Classification of Acute Pancreatitis (Banks PA et al., Gut 2013); ACG Guidelines for the Management of Acute Pancreatitis (Tenner S et al., Am J Gastroenterol 2013)."
+        },
+        {
+          "test_name": "Glycated Hemoglobin (HbA1c)",
+          "loinc": "4548-4",
+          "standard_unit": "%",
+          "reference_range": {
+            "min": 4.0,
+            "max": 5.6
+          },
+          "red_flag": {
+            "critical_high": 10.0,
+            "alert_message": "Severely uncontrolled hyperglycemia (HbA1c > 10%). Risk of diabetic ketoacidosis (DKA) or hyperosmolar hyperglycemic state (HHS)."
+          },
+          "source": "American Diabetes Association (ADA) Standards of Care in Diabetes, 2024."
+        },
+        {
+          "test_name": "Fasting Plasma Glucose",
+          "loinc": "1558-6",
+          "standard_unit": "mg/dL",
+          "reference_range": {
+            "min": 70.0,
+            "max": 99.0
+          },
+          "red_flag": {
+            "critical_low": 50.0,
+            "critical_high": 350.0,
+            "alert_message": "Extreme acute glycemic excursions. Urgent medical stabilization needed."
+          },
+          "source": "ADA Standards of Care 2024."
+        },
+        {
+          "test_name": "Serum Amylase",
+          "loinc": "1798-8",
+          "standard_unit": "U/L",
+          "reference_range": {
+            "min": 28.0,
+            "max": 100.0
+          },
+          "red_flag": {
+            "critical_high": 300.0,
+            "alert_message": "Marked elevation >3x ULN indicating acute pancreatitis, pancreatic pseudocyst, or acute pancreatic duct obstruction."
+          },
+          "source": "ACG Guidelines: Management of Acute Pancreatitis 2013/2024; Tietz Textbook of Clinical Chemistry, 6th ed."
+        }
+      ],
+      "red_flags": [
+        "Severe acute necrotizing pancreatitis with Cullen's sign (periumbilical bruising) or Grey Turner's sign (flank bruising)",
+        "Diabetic ketoacidosis (Kussmaul breathing, acetone fruity breath odor, ketonuria)"
+      ],
+      "specialist_routing": "Gastroenterologist / Endocrinologist",
+      "camera_focus": {
+        "center": [
+          0.01,
+          1.13,
+          -0.01
+        ],
+        "bounding_radius": 0.08
+      }
+    },
+    {
+      "id": "spleen",
+      "mesh_name": "Spleen",
+      "system": "Lymphatic & Reticuloendothelial System",
+      "modelQuality": "real",
+      "names": {
+        "en": "Spleen",
+        "hi": "प्लीहा / तिल्ली",
+        "bn": "প্লীহা",
+        "te": "ప్లీహం",
+        "ta": "மண்ணீரல்",
+        "mr": "प्लीहा",
+        "gu": "બરોળ",
+        "kn": "ಪ್ಲೀಹ",
+        "ml": "പ്ലീഹ",
+        "pa": "ਤਿੱਲੀ",
+        "or": "ପ୍ଲୀହା"
+      },
+      "native_review_status": "needs native-speaker review",
+      "function_summary": "Filters senescent red blood cells, reserves platelets and monocytes, and produces antibodies in white pulp follicles as part of immune surveillance.",
+      "related_symptoms": [
+        "Left upper quadrant abdominal tenderness or fullness",
+        "Early satiety due to gastric compression by enlarged spleen",
+        "Frequent recurrent infections",
+        "Petechiae, purpura, or spontaneous mucosal bleeding"
+      ],
+      "associated_lab_tests": [
+        {
+          "test_name": "Platelet Count",
+          "loinc": "777-3",
+          "standard_unit": "10*3/uL",
+          "reference_range": {
+            "min": 150.0,
+            "max": 450.0
+          },
+          "red_flag": {
+            "critical_low": 20.0,
+            "critical_high": 1000.0,
+            "alert_message": "Severe thrombocytopenia (<20 x 10^3/uL) with high spontaneous intracranial or GI bleeding risk, or extreme thrombocytosis."
+          },
+          "source": "Harrison's Principles of Internal Medicine, 21st Edition; American Society of Hematology (ASH) Guidelines."
+        },
+        {
+          "test_name": "Complete Blood Count - White Blood Cells (WBC)",
+          "loinc": "6690-2",
+          "standard_unit": "10*3/uL",
+          "reference_range": {
+            "min": 4.5,
+            "max": 11.0
+          },
+          "red_flag": {
+            "critical_low": 1.0,
+            "critical_high": 30.0,
+            "alert_message": "Severe neutropenia with high septic risk, or extreme leukocytosis requiring hematologic evaluation."
+          },
+          "source": "Tietz Textbook of Clinical Chemistry, 6th ed."
+        }
+      ],
+      "red_flags": [
+        "Kehr's sign: Acute left shoulder pain secondary to splenic rupture / hemoperitoneum following abdominal trauma",
+        "Severe overwhelming post-splenectomy sepsis (OPSS) presentation"
+      ],
+      "specialist_routing": "Hematologist / General Surgeon",
+      "camera_focus": {
+        "center": [
+          0.11,
+          1.16,
+          -0.02
+        ],
+        "bounding_radius": 0.07
+      }
+    },
+    {
+      "id": "kidneys",
+      "mesh_name": "Kidneys",
+      "system": "Urinary System",
+      "modelQuality": "real",
+      "names": {
+        "en": "Kidneys (Left & Right)",
+        "hi": "गुर्दे (दायां और बायां)",
+        "bn": "বৃক্ক / কিডনি",
+        "te": "మూత్రపిండాలు",
+        "ta": "சிறுநீரகங்கள்",
+        "mr": "मूत्रपिंड",
+        "gu": "કિડની / મૂત્રપિંડ",
+        "kn": "ಮೂತ್ರಪಿಂಡಗಳು",
+        "ml": "വൃക്കകൾ",
+        "pa": "ਗੁਰਦੇ",
+        "or": "ବୃକ୍‌କ"
+      },
+      "native_review_status": "needs native-speaker review",
+      "function_summary": "Filters metabolic waste (urea, creatinine, uric acid), regulates arterial blood pressure via renin-angiotensin-aldosterone axis, controls electrolyte/acid-base homeostasis, and produces erythropoietin.",
+      "related_symptoms": [
+        "Flank or lower back pain (costovertebral angle tenderness)",
+        "Oliguria (decreased urine output) or anuria",
+        "Gross hematuria (red or cola-colored urine)",
+        "Bilateral lower extremity edema or periorbital morning puffiness",
+        "Refractory hypertension"
+      ],
+      "associated_lab_tests": [
+        {
+          "test_name": "Serum Creatinine",
+          "loinc": "2160-0",
+          "standard_unit": "mg/dL",
+          "reference_range": {
+            "min": 0.6,
+            "max": 1.2
+          },
+          "red_flag": {
+            "critical_high": 4.0,
+            "alert_message": "Severe acute kidney injury (AKI stage 3) or advanced renal decompensation. Urgent nephrology consultation and electrolyte monitoring required."
+          },
+          "source": "KDIGO Clinical Practice Guideline for Acute Kidney Injury (Kidney Int Suppl 2012); KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease."
+        },
+        {
+          "test_name": "Estimated Glomerular Filtration Rate (eGFR)",
+          "loinc": "33914-3",
+          "standard_unit": "mL/min/1.73m2",
+          "reference_range": {
+            "min": 90.0,
+            "max": 120.0
+          },
+          "red_flag": {
+            "critical_low": 15.0,
+            "alert_message": "eGFR < 15 mL/min/1.73m2 consistent with Kidney Failure (CKD Stage G5). Urgent nephrology review for renal replacement therapy."
+          },
+          "source": "KDIGO 2024 CKD Guidelines; Inker LA et al. CKD-EPI 2021 equations. NEJM 2021."
+        },
+        {
+          "test_name": "Blood Urea Nitrogen (BUN)",
+          "loinc": "3094-0",
+          "standard_unit": "mg/dL",
+          "reference_range": {
+            "min": 7.0,
+            "max": 20.0
+          },
+          "red_flag": {
+            "critical_high": 80.0,
+            "alert_message": "Severe azotemia with risk of uremic encephalopathy, pericarditis, and platelet dysfunction."
+          },
+          "source": "Tietz Textbook of Clinical Chemistry, 6th ed."
+        },
+        {
+          "test_name": "Serum Potassium",
+          "loinc": "2823-3",
+          "standard_unit": "mEq/L",
+          "reference_range": {
+            "min": 3.5,
+            "max": 5.1
+          },
+          "red_flag": {
+            "critical_low": 2.8,
+            "critical_high": 6.2,
+            "alert_message": "Severe hyperkalemia (>6.2 mEq/L) carries imminent cardiac arrhythmia and asystole risk. Urgent ECG and calcium gluconate/stabilization protocol."
+          },
+          "source": "Palmer BF et al. Evaluation and Management of Hyperkalemia. NEJM 2020."
+        }
+      ],
+      "red_flags": [
+        "Anuria (<100 mL/24h) with fluid overload and pulmonary crackles",
+        "Severe hyperkalemia with peaked T-waves or sine wave on ECG",
+        "Uremic friction rub on cardiac auscultation"
+      ],
+      "specialist_routing": "Nephrologist",
+      "camera_focus": {
+        "center": [
+          0.0,
+          1.08,
+          -0.04
+        ],
+        "bounding_radius": 0.12
+      }
+    },
+    {
+      "id": "small_intestine",
+      "mesh_name": "Small_Intestine",
+      "system": "Digestive System",
+      "modelQuality": "real",
+      "names": {
+        "en": "Small Intestine",
+        "hi": "छोटी आंत",
+        "bn": "ক্ষুদ্রান্ত্র",
+        "te": "చిన్న ప్రేగు",
+        "ta": "சிறுகுடல்",
+        "mr": "लहान आतडे",
+        "gu": "નાનું આંતરડું",
+        "kn": "ಸಣ್ಣ ಕರುಳು",
+        "ml": "ചെറുകുടൽ",
+        "pa": "ਛੋਟੀ ਅੰਤੜੀ",
+        "or": "କ୍ଷୁଦ୍ରାନ୍ତ୍ର"
+      },
+      "native_review_status": "needs native-speaker review",
+      "function_summary": "Major site of enzymatic digestion and micronutrient/macronutrient absorption across duodenum, jejunum, and ileum mucosal brush borders.",
+      "related_symptoms": [
+        "Periumbilical cramping or intermittent colicky pain",
+        "Persistent watery diarrhea leading to dehydration",
+        "Abdominal bloating and borborygmi (hyperactive bowel sounds)",
+        "Nutritional deficiencies (B12, iron, folate deficiency anemia)"
+      ],
+      "associated_lab_tests": [
+        {
+          "test_name": "Serum Electrolytes (Potassium / Bicarbonate)",
+          "loinc": "2823-3",
+          "standard_unit": "mEq/L",
+          "reference_range": {
+            "min": 3.5,
+            "max": 5.1
+          },
+          "red_flag": {
+            "critical_low": 2.5,
+            "alert_message": "Severe hypokalemia and metabolic acidosis due to high-volume enteric fluid loss."
+          },
+          "source": "Tietz Clinical Guide to Laboratory Tests; WHO Diarrhoea Management Guidelines."
+        },
+        {
+          "test_name": "Anti-Tissue Transglutaminase IgA (tTG-IgA)",
+          "loinc": "46128-5",
+          "standard_unit": "U/mL",
+          "reference_range": {
+            "min": 0.0,
+            "max": 10.0
+          },
+          "red_flag": {
+            "critical_high": 100.0,
+            "alert_message": "Significantly elevated tTG-IgA (>10x ULN) indicative of active celiac enteropathy."
+          },
+          "source": "ACG Clinical Guidelines: Diagnosis and Management of Celiac Disease (Rubio-Tapia A et al., Am J Gastroenterol 2023)."
+        }
+      ],
+      "red_flags": [
+        "Mechanical small bowel obstruction: Bilious vomiting, severe obstipation, and tinkling sounds",
+        "Acute mesenteric ischemia: Severe abdominal pain out of proportion to physical exam findings"
+      ],
+      "specialist_routing": "Gastroenterologist / General Surgeon",
+      "camera_focus": {
+        "center": [
+          0.0,
+          0.98,
+          0.03
+        ],
+        "bounding_radius": 0.12
+      }
+    },
+    {
+      "id": "large_intestine",
+      "mesh_name": "Large_Intestine",
+      "system": "Digestive System",
+      "modelQuality": "real",
+      "names": {
+        "en": "Large Intestine (Colon & Rectum)",
+        "hi": "बड़ी आंत (कोलन और मलाशय)",
+        "bn": "বৃহদন্ত্র (কোলন ও মলদ্বার)",
+        "te": "పెద్ద ప్రేగు",
+        "ta": "பெருங்குடல்",
+        "mr": "मोठे आतडे",
+        "gu": "મોટું આંતરડું",
+        "kn": "ದೊಡ್ಡ ಕರುಳು",
+        "ml": "വൻകുടൽ",
+        "pa": "ਵੱਡੀ ਅੰਤੜੀ",
+        "or": "ବୃହଦନ୍ତ୍ର"
+      },
+      "native_review_status": "needs native-speaker review",
+      "function_summary": "Reabsorbs water and electrolytes, ferments indigestible carbohydrates via commensal microbiota, and propels formed feces to the rectum.",
+      "related_symptoms": [
+        "Persistent alteration in bowel habits (alternating diarrhea/constipation)",
+        "Hematochezia (fresh red blood coating stool)",
+        "Lower quadrant abdominal cramping or tenesmus",
+        "Unexplained iron-deficiency anemia in adults over 45"
+      ],
+      "associated_lab_tests": [
+        {
+          "test_name": "Fecal Calprotectin",
+          "loinc": "38445-3",
+          "standard_unit": "ug/g",
+          "reference_range": {
+            "min": 0.0,
+            "max": 50.0
+          },
+          "red_flag": {
+            "critical_high": 250.0,
+            "alert_message": "Markedly elevated fecal calprotectin indicates severe active intestinal mucosal inflammation (Crohn's disease or Ulcerative Colitis flare)."
+          },
+          "source": "AGA Clinical Practice Guideline on the Role of Biomarkers for the Management of Ulcerative Colitis (Rubin DT et al., Gastroenterology 2023)."
+        },
+        {
+          "test_name": "C-Reactive Protein (CRP)",
+          "loinc": "1988-5",
+          "standard_unit": "mg/L",
+          "reference_range": {
+            "min": 0.0,
+            "max": 5.0
+          },
+          "red_flag": {
+            "critical_high": 50.0,
+            "alert_message": "High systemic inflammatory burden. Evaluate for toxic megacolon, deep abscess, or severe colitis."
+          },
+          "source": "Tietz Textbook of Clinical Chemistry, 6th ed."
+        }
+      ],
+      "red_flags": [
+        "Toxic megacolon: High fever, tachycardia, profound abdominal distension, and transverse colon dilation >6cm",
+        "Massive lower gastrointestinal hemorrhage with hemodynamic instability"
+      ],
+      "specialist_routing": "Gastroenterologist / Colorectal Surgeon",
+      "camera_focus": {
+        "center": [
+          0.0,
+          0.96,
+          0.04
+        ],
+        "bounding_radius": 0.15
+      }
+    },
+    {
+      "id": "bladder",
+      "mesh_name": "Bladder",
+      "system": "Urinary System",
+      "modelQuality": "real",
+      "names": {
+        "en": "Urinary Bladder",
+        "hi": "मूत्राशय",
+        "bn": "মূত্রথলি",
+        "te": "మూత్రాశయం",
+        "ta": "சிறுநீர்ப்பை",
+        "mr": "मूत्राशय",
+        "gu": "મૂત્રાશય",
+        "kn": "ಮೂತ್ರಕೋಶ",
+        "ml": "മൂത്രാശയം",
+        "pa": "ਮਸਾਨਾ",
+        "or": "ମୂତ୍ରାଶୟ"
+      },
+      "native_review_status": "needs native-speaker review",
+      "function_summary": "Distensible muscular reservoir storing urine transported from renal pelvises via ureters until micturition through the urethra.",
+      "related_symptoms": [
+        "Dysuria (burning sensation during urination)",
+        "Urinary frequency, urgency, or nocturia",
+        "Suprapubic aching or fullness",
+        "Hematuria (blood in urine)",
+        "Urinary retention or incomplete voiding"
+      ],
+      "associated_lab_tests": [
+        {
+          "test_name": "Urinalysis - Leukocyte Esterase",
+          "loinc": "5799-2",
+          "standard_unit": "qualitative",
+          "reference_range": {
+            "normal_value": "Negative"
+          },
+          "red_flag": {
+            "alert_condition": "Positive (3+) with high fever",
+            "alert_message": "Significant pyuria with systemic symptoms indicates complicated urinary tract infection or ascending pyelonephritis."
+          },
+          "source": "European Association of Urology (EAU) Guidelines on Urological Infections, 2023."
+        },
+        {
+          "test_name": "Urinalysis - Nitrite",
+          "loinc": "5802-4",
+          "standard_unit": "qualitative",
+          "reference_range": {
+            "normal_value": "Negative"
+          },
+          "red_flag": {
+            "alert_condition": "Positive with flank pain",
+            "alert_message": "Bacteriuria caused by nitrate-reducing Enterobacteriaceae. Requires urine culture and targeted antimicrobial therapy."
+          },
+          "source": "EAU Guidelines on Urological Infections, 2023."
+        },
+        {
+          "test_name": "Urine Red Blood Cells (RBC)",
+          "loinc": "5779-4",
+          "standard_unit": "/hpf",
+          "reference_range": {
+            "min": 0.0,
+            "max": 3.0
+          },
+          "red_flag": {
+            "critical_high": 30.0,
+            "alert_message": "Gross or significant microscopic hematuria (>30 RBC/hpf) requires urologic evaluation (cystoscopy/CT urography) to exclude urothelial malignancy or calculus."
+          },
+          "source": "American Urological Association (AUA) Guideline: Microhematuria (Barocas DA et al., J Urol 2020)."
+        }
+      ],
+      "red_flags": [
+        "Painless gross hematuria in adults (high suspicion for urothelial carcinoma)",
+        "Acute painful urinary retention with palpable suprapubic bladder globe",
+        "Urosepsis: High fever, rigors, and hypotension secondary to urinary tract obstruction"
+      ],
+      "specialist_routing": "Urologist",
+      "camera_focus": {
+        "center": [
+          0.0,
+          0.82,
+          0.05
+        ],
+        "bounding_radius": 0.06
+      }
+    }
+  ],
+  "analyte_to_organ_map": {
+    "ALT": {
+      "primary_organ": "liver",
+      "system": "Digestive & Hepatobiliary System",
+      "loinc": "1742-6",
+      "source": "ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries 2017"
+    },
+    "AST": {
+      "primary_organ": "liver",
+      "secondary_organ": "heart",
+      "system": "Hepatobiliary / Cardiac",
+      "loinc": "1920-8",
+      "source": "ACG Clinical Guideline 2017; Tietz Clinical Chemistry 6th ed"
+    },
+    "BILIRUBIN_TOTAL": {
+      "primary_organ": "liver",
+      "secondary_organ": "gallbladder",
+      "system": "Hepatobiliary System",
+      "loinc": "1975-2",
+      "source": "Tietz Textbook of Clinical Chemistry 6th ed"
+    },
+    "ALKALINE_PHOSPHATASE": {
+      "primary_organ": "gallbladder",
+      "secondary_organ": "liver",
+      "system": "Hepatobiliary System",
+      "loinc": "6768-6",
+      "source": "ACG Clinical Guideline 2017"
+    },
+    "CREATININE": {
+      "primary_organ": "kidneys",
+      "system": "Urinary System",
+      "loinc": "2160-0",
+      "source": "KDIGO 2024 CKD Guidelines"
+    },
+    "EGFR": {
+      "primary_organ": "kidneys",
+      "system": "Urinary System",
+      "loinc": "33914-3",
+      "source": "KDIGO 2024 CKD Guidelines"
+    },
+    "BUN": {
+      "primary_organ": "kidneys",
+      "system": "Urinary System",
+      "loinc": "3094-0",
+      "source": "KDIGO AKI Guideline 2012"
+    },
+    "TROPONIN_I": {
+      "primary_organ": "heart",
+      "system": "Cardiovascular System",
+      "loinc": "89579-7",
+      "source": "Fourth Universal Definition of Myocardial Infarction, Circulation 2018"
+    },
+    "BNP": {
+      "primary_organ": "heart",
+      "system": "Cardiovascular System",
+      "loinc": "30934-4",
+      "source": "2022 AHA/ACC/HFSA Heart Failure Guideline"
+    },
+    "NT_PROBNP": {
+      "primary_organ": "heart",
+      "system": "Cardiovascular System",
+      "loinc": "33762-6",
+      "source": "Januzzi JL et al. Am J Cardiol 2008"
+    },
+    "HBA1C": {
+      "primary_organ": "pancreas",
+      "system": "Endocrine System",
+      "loinc": "4548-4",
+      "source": "ADA Standards of Care in Diabetes 2024"
+    },
+    "GLUCOSE_FASTING": {
+      "primary_organ": "pancreas",
+      "secondary_organ": "brain",
+      "system": "Endocrine / Central Nervous System",
+      "loinc": "1558-6",
+      "source": "ADA Standards of Care 2024"
+    },
+    "LIPASE": {
+      "primary_organ": "pancreas",
+      "system": "Digestive System",
+      "loinc": "3040-3",
+      "source": "ACG Acute Pancreatitis Guideline, Am J Gastroenterol 2013"
+    },
+    "TSH": {
+      "primary_organ": "thyroid",
+      "system": "Endocrine System",
+      "loinc": "3016-3",
+      "source": "ATA/AACE Guidelines for Hypothyroidism in Adults 2012"
+    },
+    "FREE_T4": {
+      "primary_organ": "thyroid",
+      "system": "Endocrine System",
+      "loinc": "3024-7",
+      "source": "American Thyroid Association Guidelines 2014"
+    },
+    "SPO2": {
+      "primary_organ": "lungs",
+      "secondary_organ": "heart",
+      "system": "Respiratory / Cardiovascular",
+      "loinc": "59408-5",
+      "source": "WHO Pulse Oximetry Manual; BTS Oxygen Guidelines"
+    },
+    "D_DIMER": {
+      "primary_organ": "lungs",
+      "secondary_organ": "heart",
+      "system": "Pulmonary Vascular / Coagulation",
+      "loinc": "48065-7",
+      "source": "2019 ESC Pulmonary Embolism Guidelines"
+    },
+    "PLATELETS": {
+      "primary_organ": "spleen",
+      "system": "Hematologic / Reticuloendothelial",
+      "loinc": "777-3",
+      "source": "Harrison's Principles of Internal Medicine 21st ed"
+    },
+    "HEMOGLOBIN": {
+      "primary_organ": "stomach",
+      "secondary_organ": "kidneys",
+      "system": "Hematologic / GI / Renal",
+      "loinc": "718-7",
+      "source": "WHO Haemoglobin Concentrations; Carson JL et al. JAMA 2023"
+    },
+    "URINE_LEUKOCYTES": {
+      "primary_organ": "bladder",
+      "secondary_organ": "kidneys",
+      "system": "Urinary Tract",
+      "loinc": "5799-2",
+      "source": "EAU Guidelines on Urological Infections 2023"
+    },
+    "URINE_RBC": {
+      "primary_organ": "bladder",
+      "secondary_organ": "kidneys",
+      "system": "Urinary Tract",
+      "loinc": "5779-4",
+      "source": "AUA Microhematuria Guideline 2020"
+    },
+    "GGT": {
+      "primary_organ": "gallbladder",
+      "secondary_organ": "liver",
+      "system": "Digestive & Hepatobiliary System",
+      "loinc": "2324-2",
+      "source": "ACG Clinical Guideline 2017; EASL Cholestatic Liver Diseases Guidelines 2009"
+    },
+    "ALBUMIN": {
+      "primary_organ": "liver",
+      "secondary_organ": "kidneys",
+      "system": "Digestive & Hepatobiliary System",
+      "loinc": "1751-7",
+      "source": "AASLD Practice Guideline: Ascites and Cirrhosis 2021; Tietz Clinical Guide to Laboratory Tests, 4th ed"
+    },
+    "POTASSIUM": {
+      "primary_organ": "kidneys",
+      "secondary_organ": "heart",
+      "system": "Urinary System",
+      "loinc": "2823-3",
+      "source": "KDIGO 2024; AHA 2020 CPR and ECC Guidelines; Palmer BF, Clegg DJ. NEJM 2018"
+    },
+    "SODIUM": {
+      "primary_organ": "kidneys",
+      "secondary_organ": "brain",
+      "system": "Urinary System",
+      "loinc": "2951-2",
+      "source": "Adrogue HJ, Madias NE. NEJM 2000; European Clinical Practice Guideline on Hyponatraemia 2014"
+    },
+    "AMYLASE": {
+      "primary_organ": "pancreas",
+      "secondary_organ": null,
+      "system": "Digestive & Endocrine System",
+      "loinc": "1798-8",
+      "source": "ACG Guidelines: Management of Acute Pancreatitis 2013/2024; Tietz Clinical Chemistry 6th ed"
+    },
+    "WBC": {
+      "primary_organ": "spleen",
+      "secondary_organ": null,
+      "system": "Lymphatic & Reticuloendothelial System",
+      "loinc": "6690-2",
+      "source": "Harrison's Principles of Internal Medicine 21st ed; Surviving Sepsis Campaign 2021"
+    },
+    "URINE_NITRITE": {
+      "primary_organ": "bladder",
+      "secondary_organ": "kidneys",
+      "system": "Urinary System",
+      "loinc": "5802-4",
+      "source": "EAU Guidelines on Urological Infections 2023"
+    }
+  }
+}

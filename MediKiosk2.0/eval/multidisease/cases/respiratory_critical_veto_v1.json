@@ -1,0 +1,18 @@
+{
+  "case_id": "respiratory_critical_veto_v1",
+  "description": "Emergency acute hypoxemia critical veto (SpO2 < 90%).",
+  "modality": "RESPIRATORY",
+  "features": {
+    "Age": 55.0,
+    "Smoking_Pack_Years": 20.0,
+    "Dyspnea_mMRC": 3.0,
+    "Cough_Chronic": 1,
+    "Sputum_Production": 1,
+    "SpO2": 86.0
+  },
+  "expected": {
+    "risk_band": "CRITICAL",
+    "min_probability": 0.90,
+    "critical_veto": true
+  }
+}

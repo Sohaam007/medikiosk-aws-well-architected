@@ -1,0 +1,75 @@
+{
+  "MediKioskVpcStack": {
+    "ExportsOutputRefMediKioskVpc227C5E3740DDC503": "vpc-0f5246f538de9900a",
+    "VpcId": "vpc-0f5246f538de9900a",
+    "ExportsOutputRefMediKioskVpcIsolatedSubnet1Subnet5338EE1661F22913": "subnet-0c47fb190fc978bf4",
+    "ExportsOutputRefMediKioskVpcIsolatedSubnet2Subnet077F5A053CE9BF71": "subnet-0329b775877b93766",
+    "ExportsOutputRefMediKioskVpcPrivateSubnet1Subnet076B3F44B6008531": "subnet-0e61deb0b9bd4db95",
+    "ExportsOutputRefMediKioskVpcPrivateSubnet2Subnet4C6DF7A5DA6BDC79": "subnet-05a810f93d4dafb6e",
+    "ExportsOutputFnGetAttEcsSecurityGroup44008BF1GroupIdDE2CA5C5": "sg-04a323941f03a2d08",
+    "ExportsOutputFnGetAttDbSecurityGroupE9D701ADGroupId7A7C114A": "sg-0fe00a1bd12067466",
+    "ExportsOutputFnGetAttNlbSecurityGroup08F7DC4BGroupId23339436": "sg-0bae0fff577c95c3e",
+    "ExportsOutputFnGetAttCodeBuildSecurityGroupABF52930GroupId637AAB3C": "sg-06872f17202cdecbe"
+  },
+  "MediKioskSecretsStack": {
+    "ExportsOutputRefJwtSecretB8834B392B9A9162": "arn:aws:secretsmanager:ap-southeast-2:368138022407:secret:medikiosk/jwt-secret-D1dO9N",
+    "ExportsOutputRefApiKeySecretF1B08E61F242DC81": "arn:aws:secretsmanager:ap-southeast-2:368138022407:secret:medikiosk/api-key-DHRaEt",
+    "DbSecretArn": "arn:aws:secretsmanager:ap-southeast-2:368138022407:secret:medikiosk/database-XkKZZN",
+    "JwtSecretArn": "arn:aws:secretsmanager:ap-southeast-2:368138022407:secret:medikiosk/jwt-secret-D1dO9N",
+    "ExportsOutputRefDbSecret685A0FA57881E1C6": "arn:aws:secretsmanager:ap-southeast-2:368138022407:secret:medikiosk/database-XkKZZN",
+    "ApiKeySecretArn": "arn:aws:secretsmanager:ap-southeast-2:368138022407:secret:medikiosk/api-key-DHRaEt"
+  },
+  "MediKioskStorageStack": {
+    "DocumentBucketName": "medikiosk-docs-368138022407",
+    "FrontendBucketName": "medikiosk-frontend-368138022407",
+    "ExportsOutputRefDocBucket01E283E8BF780D85": "medikiosk-docs-368138022407",
+    "ExportsOutputFnGetAttFrontendBucketEFE2E19CRegionalDomainName2E4000DF": "medikiosk-frontend-368138022407.s3.ap-southeast-2.amazonaws.com",
+    "ExportsOutputFnGetAttDocBucket01E283E8ArnC0FFCB4C": "arn:aws:s3:::medikiosk-docs-368138022407"
+  },
+  "MediKioskEcrBuildStack": {
+    "CodeBuildProjectName": "medikiosk-build",
+    "EcrRepositoryUri": "368138022407.dkr.ecr.ap-southeast-2.amazonaws.com/medikiosk-app",
+    "ExportsOutputFnGetAttMediKioskRepoC9D1A61CArn9F7559A1": "arn:aws:ecr:ap-southeast-2:368138022407:repository/medikiosk-app",
+    "BuildSourceBucketName": "medikiosk-build-source-368138022407",
+    "ExportsOutputRefMediKioskRepoC9D1A61CD9B1D964": "medikiosk-app"
+  },
+  "MediKioskDatabaseStack": {
+    "DbEndpoint": "medikioskdatabasestack-medikioskdb98669317-hwa0bcaxtfkn.cxm0o88229gd.ap-southeast-2.rds.amazonaws.com",
+    "ExportsOutputFnGetAttMediKioskDb98669317EndpointAddressDA7BC228": "medikioskdatabasestack-medikioskdb98669317-hwa0bcaxtfkn.cxm0o88229gd.ap-southeast-2.rds.amazonaws.com",
+    "ExportsOutputRefMediKioskDb98669317B66FD8A4": "medikioskdatabasestack-medikioskdb98669317-hwa0bcaxtfkn",
+    "DbPort": "5432",
+    "ExportsOutputFnGetAttMediKioskDb98669317EndpointPort09236046": "5432"
+  },
+  "MediKioskEcsStack": {
+    "ExportsOutputFnGetAttMediKioskNlb24619EF6LoadBalancerFullName9E9E1279": "net/MediKi-MediK-Kq3EmdQ5EKGh/1bb9ce0335ada9ad",
+    "ExportsOutputFnGetAttMediKioskNlbHttpListenerEcsTargetGroup7A20AE2ETargetGroupFullNameC3BE2F69": "targetgroup/MediKi-MediK-PZ8A7627XRNW/a40a7d310993b7a7",
+    "ServiceName": "MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo",
+    "ExportsOutputFnGetAttMediKioskNlb24619EF6DNSNameB2EAB45E": "MediKi-MediK-Kq3EmdQ5EKGh-1bb9ce0335ada9ad.elb.ap-southeast-2.amazonaws.com",
+    "NlbDnsName": "MediKi-MediK-Kq3EmdQ5EKGh-1bb9ce0335ada9ad.elb.ap-southeast-2.amazonaws.com",
+    "ClusterName": "medikiosk",
+    "ExportsOutputRefMediKioskNlbHttpListener998E019C7A77CB4B": "arn:aws:elasticloadbalancing:ap-southeast-2:368138022407:listener/net/MediKi-MediK-Kq3EmdQ5EKGh/1bb9ce0335ada9ad/d02fb867b87366f3",
+    "ExportsOutputRefMediKioskCluster38CDD99F715E6C31": "medikiosk",
+    "ExportsOutputRefMediKioskNlb24619EF6FE60EE0B": "arn:aws:elasticloadbalancing:ap-southeast-2:368138022407:loadbalancer/net/MediKi-MediK-Kq3EmdQ5EKGh/1bb9ce0335ada9ad",
+    "ExportsOutputFnGetAttMediKioskService73B60233Name1D600E42": "MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo"
+  },
+  "MediKioskApiGatewayStack": {
+    "ApiStageArn": "arn:aws:apigateway:ap-southeast-2::/restapis/r1idqeaape/stages/prod",
+    "ExportsOutputRefMediKioskApi9F59DB1B6F591C6D": "r1idqeaape",
+    "MediKioskApiEndpoint1EA3303D": "https://r1idqeaape.execute-api.ap-southeast-2.amazonaws.com/prod/",
+    "RestApiId": "r1idqeaape",
+    "ExportsOutputRefMediKioskApiDeploymentStageprod360BF012E1FB1A0A": "prod"
+  },
+  "MediKioskMonitoringStack": {
+    "DashboardName": "MediKiosk-Overview",
+    "AlertTopicArn": "arn:aws:sns:ap-southeast-2:368138022407:medikiosk-operational-alerts"
+  },
+  "MediKioskWafStack": {
+    "WafAssociated": "true",
+    "WebAclArn": "arn:aws:wafv2:ap-southeast-2:368138022407:regional/webacl/medikiosk-api-waf/8eedd4a4-e087-4697-ac4e-df3dd9e11055"
+  },
+  "MediKioskCdnStack": {
+    "DistributionUrl": "https://d1v58tddqe8107.cloudfront.net",
+    "DistributionId": "EW8J00DG3I69P",
+    "DistributionDomainName": "d1v58tddqe8107.cloudfront.net"
+  }
+}

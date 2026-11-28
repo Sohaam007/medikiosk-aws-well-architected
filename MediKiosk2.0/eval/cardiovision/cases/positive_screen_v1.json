@@ -1,0 +1,17 @@
+{
+  "case_id": "positive_screen_v1",
+  "case_type": "positive_screen_signal",
+  "fixture_source": "hand-authored synthetic feature map; no patient record",
+  "seed": 42,
+  "features": {
+    "Age": 72,
+    "HTN": 1,
+    "Typical Chest Pain": 1
+  },
+  "expected": {
+    "mode": "mock",
+    "requires_clinician_review": true,
+    "referral_reason_code": "CARDIO_SCREEN_REVIEW",
+    "referral_is_non_binding": true
+  }
+}

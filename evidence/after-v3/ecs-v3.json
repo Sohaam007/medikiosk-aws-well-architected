@@ -1,0 +1,459 @@
+{
+  "service": {
+    "serviceArn": "arn:aws:ecs:ap-southeast-2:368138022407:service/medikiosk/MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo",
+    "serviceName": "MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo",
+    "clusterArn": "arn:aws:ecs:ap-southeast-2:368138022407:cluster/medikiosk",
+    "loadBalancers": [
+      {
+        "targetGroupArn": "arn:aws:elasticloadbalancing:ap-southeast-2:368138022407:targetgroup/MediKi-MediK-PZ8A7627XRNW/a40a7d310993b7a7",
+        "containerName": "medikiosk",
+        "containerPort": 8000
+      }
+    ],
+    "serviceRegistries": [],
+    "status": "ACTIVE",
+    "desiredCount": 2,
+    "runningCount": 2,
+    "pendingCount": 0,
+    "launchType": "FARGATE",
+    "platformVersion": "LATEST",
+    "platformFamily": "Linux",
+    "taskDefinition": "arn:aws:ecs:ap-southeast-2:368138022407:task-definition/MediKioskEcsStackMediKioskTaskFCA313F2:4",
+    "deploymentConfiguration": {
+      "deploymentCircuitBreaker": {
+        "enable": true,
+        "rollback": true,
+        "resetOnHealthyTask": true,
+        "thresholdConfiguration": {
+          "type": "BOUNDED_PERCENT",
+          "value": 50
+        }
+      },
+      "maximumPercent": 200,
+      "minimumHealthyPercent": 100,
+      "alarms": {
+        "alarmNames": [],
+        "rollback": false,
+        "enable": false
+      },
+      "strategy": "ROLLING",
+      "bakeTimeInMinutes": 0
+    },
+    "deployments": [
+      {
+        "id": "ecs-svc/1215534190104760586",
+        "status": "PRIMARY",
+        "taskDefinition": "arn:aws:ecs:ap-southeast-2:368138022407:task-definition/MediKioskEcsStackMediKioskTaskFCA313F2:4",
+        "desiredCount": 2,
+        "pendingCount": 0,
+        "runningCount": 2,
+        "failedTasks": 0,
+        "createdAt": "2026-11-28T22:48:33.229000+05:30",
+        "updatedAt": "2026-11-28T22:51:46.624000+05:30",
+        "launchType": "FARGATE",
+        "platformVersion": "1.4.0",
+        "platformFamily": "Linux",
+        "networkConfiguration": {
+          "awsvpcConfiguration": {
+            "subnets": [
+              "subnet-0e61deb0b9bd4db95",
+              "subnet-05a810f93d4dafb6e"
+            ],
+            "securityGroups": [
+              "sg-04a323941f03a2d08"
+            ],
+            "assignPublicIp": "DISABLED"
+          }
+        },
+        "rolloutState": "COMPLETED",
+        "rolloutStateReason": "ECS deployment ecs-svc/1215534190104760586 completed."
+      }
+    ],
+    "roleArn": "arn:aws:iam::368138022407:role/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS",
+    "events": [
+      {
+        "id": "c84adf61-08f8-4b06-be1b-ed85cf4ddebd",
+        "createdAt": "2026-11-28T22:51:46.685000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) has reached a steady state."
+      },
+      {
+        "id": "e2328b00-8aa6-4284-8fa2-14150368dab8",
+        "createdAt": "2026-11-28T22:51:46.684000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) (deployment ecs-svc/1215534190104760586) deployment completed."
+      },
+      {
+        "id": "7e72371a-df0a-465a-a168-e48f5e2566fe",
+        "createdAt": "2026-11-28T22:50:53.002000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo, taskSet ecs-svc/9395223159821875005) has begun draining connections on 1 tasks."
+      },
+      {
+        "id": "bc2202f5-6d00-4c8f-82c9-229c564c0299",
+        "createdAt": "2026-11-28T22:50:52.998000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:368138022407:targetgroup/MediKi-MediK-PZ8A7627XRNW/a40a7d310993b7a7)"
+      },
+      {
+        "id": "d8354e58-9cec-4648-ac48-689d03a5ade3",
+        "createdAt": "2026-11-28T22:50:42.336000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) has stopped 1 running tasks: (task 15534e70690e48ff9126851de9dd7293)."
+      },
+      {
+        "id": "4cd5028e-a6b8-4cce-b20e-01d5f661d358",
+        "createdAt": "2026-11-28T22:50:20.984000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo, taskSet ecs-svc/9395223159821875005) has begun draining connections on 1 tasks."
+      },
+      {
+        "id": "1a238b35-7552-4b90-b957-ab763e9c1626",
+        "createdAt": "2026-11-28T22:50:20.980000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:368138022407:targetgroup/MediKi-MediK-PZ8A7627XRNW/a40a7d310993b7a7)"
+      },
+      {
+        "id": "c118ca1d-9abc-4efa-b25a-64b71785811e",
+        "createdAt": "2026-11-28T22:50:11.073000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) has stopped 1 running tasks: (task 2f9c42b5ff3d48e197b24d06928d5f0a)."
+      },
+      {
+        "id": "06f1ae3b-8eb3-481c-997a-4fa9caac81c9",
+        "createdAt": "2026-11-28T22:49:28.963000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:368138022407:targetgroup/MediKi-MediK-PZ8A7627XRNW/a40a7d310993b7a7)"
+      },
+      {
+        "id": "a2d29aa4-f236-4853-ba9b-1a5a74c12aab",
+        "createdAt": "2026-11-28T22:49:18.220000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) has started 1 tasks: (task bf2d4af233074a25b25354db37339049)."
+      },
+      {
+        "id": "7b09340b-ba48-4b27-8b0a-38d6a932596c",
+        "createdAt": "2026-11-28T22:48:46.880000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) has started 1 tasks: (task bf5a6f47c1234380b208eb16f6e65b29)."
+      },
+      {
+        "id": "cdb42121-3369-4da1-a4d7-f01e28e232f3",
+        "createdAt": "2026-11-28T21:59:03.222000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) has reached a steady state."
+      },
+      {
+        "id": "ce434eaf-68d2-4be0-bbe6-7c13d0d884ff",
+        "createdAt": "2026-11-28T15:58:53.424000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) has reached a steady state."
+      },
+      {
+        "id": "ae52d887-603e-4420-96b4-6a45f24db9a6",
+        "createdAt": "2026-11-28T15:58:53.423000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) (deployment ecs-svc/9395223159821875005) deployment completed."
+      },
+      {
+        "id": "1134444a-ab7e-485d-85fb-0e71ebfe31c3",
+        "createdAt": "2026-11-28T15:57:59.432000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo, taskSet ecs-svc/9008035072257662380) has begun draining connections on 1 tasks."
+      },
+      {
+        "id": "69352893-6606-484d-82cc-2bccf155d530",
+        "createdAt": "2026-11-28T15:57:59.428000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:368138022407:targetgroup/MediKi-MediK-PZ8A7627XRNW/a40a7d310993b7a7)"
+      },
+      {
+        "id": "2e45d419-6702-41bf-98cc-f884f0afdf4a",
+        "createdAt": "2026-11-28T15:57:49.763000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) has stopped 1 running tasks: (task 5af8bc46a5c74e2eaffc6ee4b64ce51f)."
+      },
+      {
+        "id": "b410a777-6c3b-4e30-bd64-4c4a26a1a814",
+        "createdAt": "2026-11-28T15:57:28.233000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo, taskSet ecs-svc/9008035072257662380) has begun draining connections on 1 tasks."
+      },
+      {
+        "id": "63d27026-f711-48aa-b86d-7915e1a11332",
+        "createdAt": "2026-11-28T15:57:28.228000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:368138022407:targetgroup/MediKi-MediK-PZ8A7627XRNW/a40a7d310993b7a7)"
+      },
+      {
+        "id": "32b0e53e-f858-4f88-83c0-c828da58c667",
+        "createdAt": "2026-11-28T15:57:18.626000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) has stopped 1 running tasks: (task 868cec88ba804692a807879c7e33527b)."
+      },
+      {
+        "id": "d12f1d12-779b-4da4-b011-b606b67c3d68",
+        "createdAt": "2026-11-28T15:56:35.191000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:368138022407:targetgroup/MediKi-MediK-PZ8A7627XRNW/a40a7d310993b7a7)"
+      },
+      {
+        "id": "88408c87-0d4f-48fb-96f0-ce03bb949093",
+        "createdAt": "2026-11-28T15:56:26.141000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) has started 1 tasks: (task 2f9c42b5ff3d48e197b24d06928d5f0a)."
+      },
+      {
+        "id": "15f8e679-321e-4bf5-ae18-4a34983ff7b0",
+        "createdAt": "2026-11-28T15:56:25.647000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:368138022407:targetgroup/MediKi-MediK-PZ8A7627XRNW/a40a7d310993b7a7)"
+      },
+      {
+        "id": "97f348bf-edf0-463e-ac10-c3ff27c85a7b",
+        "createdAt": "2026-11-28T15:55:54.822000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) has started 1 tasks: (task 15534e70690e48ff9126851de9dd7293)."
+      },
+      {
+        "id": "02f48b97-bafa-45c5-85a4-84ffa2a7adfc",
+        "createdAt": "2026-11-28T15:55:44.701000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) has started 1 tasks: (task 5af8bc46a5c74e2eaffc6ee4b64ce51f)."
+      },
+      {
+        "id": "da7a5337-c52f-446b-aa2b-4fe0ecd2882b",
+        "createdAt": "2026-11-28T14:48:49.798000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) has reached a steady state."
+      },
+      {
+        "id": "33634dc8-f14d-4a25-9fa6-254ddfb4b168",
+        "createdAt": "2026-11-28T14:48:49.797000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) (deployment ecs-svc/9008035072257662380) deployment completed."
+      },
+      {
+        "id": "e7ab9271-13ff-42bc-9ecc-14511fdeb4f2",
+        "createdAt": "2026-11-28T14:48:07.894000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:368138022407:targetgroup/MediKi-MediK-PZ8A7627XRNW/a40a7d310993b7a7)"
+      },
+      {
+        "id": "27bc26d5-65a2-4fa4-9ea0-c69bbcafbdc0",
+        "createdAt": "2026-11-28T14:47:25.270000+05:30",
+        "message": "(service MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo) has started 1 tasks: (task 868cec88ba804692a807879c7e33527b)."
+      }
+    ],
+    "createdAt": "2026-11-28T14:47:06.078000+05:30",
+    "currentServiceRevisions": [
+      {
+        "arn": "arn:aws:ecs:ap-southeast-2:368138022407:service-revision/medikiosk/MediKioskEcsStack-MediKioskService73B60233-WvmsLdLaynKo/1215534190104760586",
+        "requestedTaskCount": 2,
+        "runningTaskCount": 2,
+        "pendingTaskCount": 0
+      }
+    ],
+    "placementConstraints": [],
+    "placementStrategy": [],
+    "networkConfiguration": {
+      "awsvpcConfiguration": {
+        "subnets": [
+          "subnet-0e61deb0b9bd4db95",
+          "subnet-05a810f93d4dafb6e"
+        ],
+        "securityGroups": [
+          "sg-04a323941f03a2d08"
+        ],
+        "assignPublicIp": "DISABLED"
+      }
+    },
+    "healthCheckGracePeriodSeconds": 120,
+    "schedulingStrategy": "REPLICA",
+    "deploymentController": {
+      "type": "ECS"
+    },
+    "createdBy": "arn:aws:iam::368138022407:role/cdk-hnb659fds-cfn-exec-role-368138022407-ap-southeast-2",
+    "enableECSManagedTags": false,
+    "propagateTags": "NONE",
+    "enableExecuteCommand": false,
+    "availabilityZoneRebalancing": "ENABLED",
+    "resourceManagementType": "CUSTOMER"
+  },
+  "taskDefinition": {
+    "taskDefinitionArn": "arn:aws:ecs:ap-southeast-2:368138022407:task-definition/MediKioskEcsStackMediKioskTaskFCA313F2:4",
+    "containerDefinitions": [
+      {
+        "name": "medikiosk",
+        "image": "368138022407.dkr.ecr.ap-southeast-2.amazonaws.com/medikiosk-app:build-4",
+        "cpu": 0,
+        "links": [],
+        "portMappings": [
+          {
+            "containerPort": 8000,
+            "hostPort": 8000,
+            "protocol": "tcp"
+          }
+        ],
+        "essential": true,
+        "entryPoint": [],
+        "command": [],
+        "environment": [
+          {
+            "name": "DATABASE_NAME",
+            "value": "medikiosk"
+          },
+          {
+            "name": "DATABASE_HOST",
+            "value": "medikioskdatabasestack-medikioskdb98669317-hwa0bcaxtfkn.cxm0o88229gd.ap-southeast-2.rds.amazonaws.com"
+          },
+          {
+            "name": "ENVIRONMENT",
+            "value": "production"
+          },
+          {
+            "name": "DATABASE_PORT",
+            "value": "5432"
+          },
+          {
+            "name": "COGNITO_APP_CLIENT_ID",
+            "value": "7np6hhgl79eun661lqfnt9edkl"
+          },
+          {
+            "name": "CARDIOVISION_MODE",
+            "value": "mock"
+          },
+          {
+            "name": "S3_BUCKET_NAME",
+            "value": "medikiosk-docs-368138022407"
+          },
+          {
+            "name": "CORS_ORIGINS",
+            "value": "https://d1v58tddqe8107.cloudfront.net,http://localhost:5173"
+          },
+          {
+            "name": "COGNITO_USER_POOL_ID",
+            "value": "ap-southeast-2_31q5lHZUM"
+          },
+          {
+            "name": "LOG_LEVEL",
+            "value": "INFO"
+          },
+          {
+            "name": "DB_SSL_REQUIRED",
+            "value": "true"
+          },
+          {
+            "name": "SQS_OCR_QUEUE_URL",
+            "value": "https://sqs.ap-southeast-2.amazonaws.com/368138022407/medikiosk-ocr-queue"
+          }
+        ],
+        "environmentFiles": [],
+        "mountPoints": [],
+        "volumesFrom": [],
+        "secrets": [
+          {
+            "name": "DB_SECRET_JSON",
+            "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:368138022407:secret:medikiosk/database-XkKZZN"
+          },
+          {
+            "name": "API_KEY",
+            "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:368138022407:secret:medikiosk/api-key-DHRaEt"
+          },
+          {
+            "name": "JWT_SECRET_KEY",
+            "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:368138022407:secret:medikiosk/jwt-secret-D1dO9N"
+          },
+          {
+            "name": "GEMINI_API_KEY",
+            "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:368138022407:secret:medikiosk/gemini-api-key"
+          }
+        ],
+        "dnsServers": [],
+        "dnsSearchDomains": [],
+        "extraHosts": [],
+        "dockerSecurityOptions": [],
+        "dockerLabels": {},
+        "ulimits": [],
+        "logConfiguration": {
+          "logDriver": "awslogs",
+          "options": {
+            "awslogs-group": "/ecs/medikiosk",
+            "awslogs-region": "ap-southeast-2",
+            "awslogs-stream-prefix": "medikiosk"
+          },
+          "secretOptions": []
+        },
+        "healthCheck": {
+          "command": [
+            "CMD-SHELL",
+            "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')\" || exit 1"
+          ],
+          "interval": 30,
+          "timeout": 5,
+          "retries": 3,
+          "startPeriod": 60
+        },
+        "systemControls": [],
+        "credentialSpecs": []
+      }
+    ],
+    "family": "MediKioskEcsStackMediKioskTaskFCA313F2",
+    "taskRoleArn": "arn:aws:iam::368138022407:role/MediKioskEcsStack-MediKioskTaskTaskRole056B5A79-z1SFmcKKc3Ly",
+    "executionRoleArn": "arn:aws:iam::368138022407:role/MediKioskEcsStack-MediKioskTaskExecutionRoleA30586F-WPoubTpJ8O1t",
+    "networkMode": "awsvpc",
+    "revision": 4,
+    "volumes": [],
+    "status": "ACTIVE",
+    "requiresAttributes": [
+      {
+        "name": "ecs.capability.execution-role-awslogs"
+      },
+      {
+        "name": "com.amazonaws.ecs.capability.ecr-auth"
+      },
+      {
+        "name": "com.amazonaws.ecs.capability.docker-remote-api.1.17"
+      },
+      {
+        "name": "com.amazonaws.ecs.capability.task-iam-role"
+      },
+      {
+        "name": "ecs.capability.container-health-check"
+      },
+      {
+        "name": "ecs.capability.execution-role-ecr-pull"
+      },
+      {
+        "name": "com.amazonaws.ecs.capability.docker-remote-api.1.18"
+      },
+      {
+        "name": "ecs.capability.task-eni"
+      },
+      {
+        "name": "com.amazonaws.ecs.capability.docker-remote-api.1.29"
+      },
+      {
+        "name": "com.amazonaws.ecs.capability.logging-driver.awslogs"
+      },
+      {
+        "name": "com.amazonaws.ecs.capability.docker-remote-api.1.19"
+      },
+      {
+        "name": "ecs.capability.secrets.asm.environment-variables"
+      }
+    ],
+    "placementConstraints": [],
+    "compatibilities": [
+      "EC2",
+      "FARGATE",
+      "MANAGED_INSTANCES"
+    ],
+    "runtimePlatform": {
+      "cpuArchitecture": "X86_64",
+      "operatingSystemFamily": "LINUX"
+    },
+    "requiresCompatibilities": [
+      "FARGATE"
+    ],
+    "cpu": "256",
+    "memory": "512",
+    "registeredAt": "2026-11-28T22:48:18.124000+05:30",
+    "registeredBy": "arn:aws:sts::368138022407:assumed-role/cdk-hnb659fds-cfn-exec-role-368138022407-ap-southeast-2/AWSCloudFormation"
+  },
+  "logGroup": {
+    "logGroups": [
+      {
+        "logGroupName": "/ecs/medikiosk",
+        "creationTime": 1795857299134,
+        "retentionInDays": 90,
+        "metricFilterCount": 0,
+        "arn": "arn:aws:logs:ap-southeast-2:368138022407:log-group:/ecs/medikiosk:*",
+        "storedBytes": 0,
+        "kmsKeyId": "arn:aws:kms:ap-southeast-2:368138022407:key/1ee116e9-1bcf-4390-88b3-c8b83a783cae",
+        "dataProtectionStatus": "ACTIVATED",
+        "logGroupClass": "STANDARD",
+        "logGroupArn": "arn:aws:logs:ap-southeast-2:368138022407:log-group:/ecs/medikiosk",
+        "deletionProtectionEnabled": false,
+        "bearerTokenAuthenticationEnabled": false
+      }
+    ]
+  },
+  "dataProtectionPolicy": {
+    "logGroupIdentifier": "/ecs/medikiosk",
+    "policyDocument": "{\"Description\":\"Detect and mask email addresses, credit card numbers, and IP addresses in ECS logs\",\"Configuration\":{\"CustomDataIdentifier\":[]},\"Version\":\"2021-06-01\",\"Statement\":[{\"DataIdentifier\":[\"arn:aws:dataprotection::aws:data-identifier/EmailAddress\",\"arn:aws:dataprotection::aws:data-identifier/CreditCardNumber\",\"arn:aws:dataprotection::aws:data-identifier/IpAddress\"],\"Operation\":{\"Audit\":{\"FindingsDestination\":{}}},\"Sid\":\"audit-statement-cdk\"},{\"DataIdentifier\":[\"arn:aws:dataprotection::aws:data-identifier/EmailAddress\",\"arn:aws:dataprotection::aws:data-identifier/CreditCardNumber\",\"arn:aws:dataprotection::aws:data-identifier/IpAddress\"],\"Operation\":{\"Deidentify\":{\"MaskConfig\":{}}},\"Sid\":\"redact-statement-cdk\"}],\"Name\":\"medikiosk-ecs-pii-phi-masking\"}",
+    "lastUpdatedTime": 1795886169615
+  }
+}

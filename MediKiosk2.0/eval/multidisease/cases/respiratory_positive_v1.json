@@ -1,0 +1,19 @@
+{
+  "case_id": "respiratory_positive_v1",
+  "description": "High-risk chronic smoker with dyspnea and cough.",
+  "modality": "RESPIRATORY",
+  "features": {
+    "Age": 64.0,
+    "Smoking_Pack_Years": 35.0,
+    "Dyspnea_mMRC": 3.0,
+    "Cough_Chronic": 1,
+    "Sputum_Production": 1,
+    "SpO2": 93.0
+  },
+  "expected": {
+    "risk_band": "CRITICAL",
+    "min_probability": 0.80,
+    "critical_veto": false,
+    "top_factor": "Smoking_Pack_Years"
+  }
+}

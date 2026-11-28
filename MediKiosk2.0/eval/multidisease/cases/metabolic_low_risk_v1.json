@@ -1,0 +1,18 @@
+{
+  "case_id": "metabolic_low_risk_v1",
+  "description": "Low-risk young active adult with normal BMI and glucose.",
+  "modality": "METABOLIC_DIABETES",
+  "features": {
+    "Age": 28.0,
+    "BMI": 21.0,
+    "Waist_Circumference_cm": 74.0,
+    "Fasting_Glucose_mg_dL": 84.0,
+    "Physical_Activity": 0,
+    "Family_History_DM": 0
+  },
+  "expected": {
+    "risk_band": "LOW",
+    "max_probability": 0.20,
+    "critical_veto": false
+  }
+}

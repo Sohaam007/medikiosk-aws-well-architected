@@ -1,0 +1,229 @@
+{
+  "webACL": {
+    "WebACL": {
+      "Name": "medikiosk-api-waf",
+      "Id": "8eedd4a4-e087-4697-ac4e-df3dd9e11055",
+      "ARN": "arn:aws:wafv2:ap-southeast-2:368138022407:regional/webacl/medikiosk-api-waf/8eedd4a4-e087-4697-ac4e-df3dd9e11055",
+      "DefaultAction": {
+        "Allow": {}
+      },
+      "Description": "Regional WAFv2 WebACL protecting MediKiosk healthcare REST API",
+      "Rules": [
+        {
+          "Name": "AWSManagedRulesCommonRuleSet",
+          "Priority": 10,
+          "Statement": {
+            "ManagedRuleGroupStatement": {
+              "VendorName": "AWS",
+              "Name": "AWSManagedRulesCommonRuleSet",
+              "RuleActionOverrides": [
+                {
+                  "Name": "SizeRestrictions_BODY",
+                  "ActionToUse": {
+                    "Count": {}
+                  }
+                }
+              ]
+            }
+          },
+          "OverrideAction": {
+            "None": {}
+          },
+          "VisibilityConfig": {
+            "SampledRequestsEnabled": true,
+            "CloudWatchMetricsEnabled": true,
+            "MetricName": "AWSManagedRulesCommonRuleSet"
+          }
+        },
+        {
+          "Name": "EnforceApiMaxBodySize8KB",
+          "Priority": 15,
+          "Statement": {
+            "AndStatement": {
+              "Statements": [
+                {
+                  "SizeConstraintStatement": {
+                    "FieldToMatch": {
+                      "Body": {
+                        "OversizeHandling": "MATCH"
+                      }
+                    },
+                    "ComparisonOperator": "GT",
+                    "Size": 8192,
+                    "TextTransformations": [
+                      {
+                        "Priority": 0,
+                        "Type": "NONE"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "NotStatement": {
+                    "Statement": {
+                      "OrStatement": {
+                        "Statements": [
+                          {
+                            "ByteMatchStatement": {
+                              "SearchString": "L2FwaS9kb2N1bWVudHMvdXBsb2Fk",
+                              "FieldToMatch": {
+                                "UriPath": {}
+                              },
+                              "TextTransformations": [
+                                {
+                                  "Priority": 0,
+                                  "Type": "LOWERCASE"
+                                }
+                              ],
+                              "PositionalConstraint": "STARTS_WITH"
+                            }
+                          },
+                          {
+                            "ByteMatchStatement": {
+                              "SearchString": "L3Byb2QvYXBpL2RvY3VtZW50cy91cGxvYWQ=",
+                              "FieldToMatch": {
+                                "UriPath": {}
+                              },
+                              "TextTransformations": [
+                                {
+                                  "Priority": 0,
+                                  "Type": "LOWERCASE"
+                                }
+                              ],
+                              "PositionalConstraint": "STARTS_WITH"
+                            }
+                          },
+                          {
+                            "ByteMatchStatement": {
+                              "SearchString": "L2FwaS9zcGVlY2gvdHJhbnNjcmliZQ==",
+                              "FieldToMatch": {
+                                "UriPath": {}
+                              },
+                              "TextTransformations": [
+                                {
+                                  "Priority": 0,
+                                  "Type": "LOWERCASE"
+                                }
+                              ],
+                              "PositionalConstraint": "STARTS_WITH"
+                            }
+                          },
+                          {
+                            "ByteMatchStatement": {
+                              "SearchString": "L3Byb2QvYXBpL3NwZWVjaC90cmFuc2NyaWJl",
+                              "FieldToMatch": {
+                                "UriPath": {}
+                              },
+                              "TextTransformations": [
+                                {
+                                  "Priority": 0,
+                                  "Type": "LOWERCASE"
+                                }
+                              ],
+                              "PositionalConstraint": "STARTS_WITH"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "Action": {
+            "Block": {}
+          },
+          "VisibilityConfig": {
+            "SampledRequestsEnabled": true,
+            "CloudWatchMetricsEnabled": true,
+            "MetricName": "EnforceApiMaxBodySize8KB"
+          }
+        },
+        {
+          "Name": "AWSManagedRulesSQLiRuleSet",
+          "Priority": 20,
+          "Statement": {
+            "ManagedRuleGroupStatement": {
+              "VendorName": "AWS",
+              "Name": "AWSManagedRulesSQLiRuleSet"
+            }
+          },
+          "OverrideAction": {
+            "None": {}
+          },
+          "VisibilityConfig": {
+            "SampledRequestsEnabled": true,
+            "CloudWatchMetricsEnabled": true,
+            "MetricName": "AWSManagedRulesSQLiRuleSet"
+          }
+        },
+        {
+          "Name": "RateLimitPerIp",
+          "Priority": 30,
+          "Statement": {
+            "RateBasedStatement": {
+              "Limit": 2000,
+              "EvaluationWindowSec": 300,
+              "AggregateKeyType": "IP"
+            }
+          },
+          "Action": {
+            "Block": {}
+          },
+          "VisibilityConfig": {
+            "SampledRequestsEnabled": true,
+            "CloudWatchMetricsEnabled": true,
+            "MetricName": "RateLimitPerIp"
+          }
+        }
+      ],
+      "VisibilityConfig": {
+        "SampledRequestsEnabled": true,
+        "CloudWatchMetricsEnabled": true,
+        "MetricName": "MediKioskWaf"
+      },
+      "Capacity": 921,
+      "ManagedByFirewallManager": false,
+      "LabelNamespace": "awswaf:368138022407:webacl:medikiosk-api-waf:",
+      "RetrofittedByFirewallManager": false,
+      "OnSourceDDoSProtectionConfig": {
+        "ALBLowReputationMode": "ACTIVE_UNDER_DDOS"
+      }
+    },
+    "LockToken": "c20f6b9d-d496-4e98-99ed-3eeebc06d053"
+  },
+  "loggingConfiguration": {
+    "LoggingConfiguration": {
+      "ResourceArn": "arn:aws:wafv2:ap-southeast-2:368138022407:regional/webacl/medikiosk-api-waf/8eedd4a4-e087-4697-ac4e-df3dd9e11055",
+      "LogDestinationConfigs": [
+        "arn:aws:logs:ap-southeast-2:368138022407:log-group:aws-waf-logs-medikiosk"
+      ],
+      "RedactedFields": [
+        {
+          "SingleHeader": {
+            "Name": "authorization"
+          }
+        },
+        {
+          "SingleHeader": {
+            "Name": "cookie"
+          }
+        },
+        {
+          "SingleHeader": {
+            "Name": "x-api-key"
+          }
+        }
+      ],
+      "ManagedByFirewallManager": false,
+      "LogType": "WAF_LOGS",
+      "LogScope": "CUSTOMER"
+    }
+  },
+  "recentBlockedEvents": {
+    "events": [],
+    "searchedLogStreams": [],
+    "nextToken": "Bxkq6kVGFtq2y_MoigeqscPOdhXVbhiVtLoAmXb5jCpVNtEQaipoxlgpqTCI9K4ODrBqYiEzIuHx0qSWrDXxrqR6-QuPDdxy9gKKNl6SR2crmZQ4fnqTeeMA3LfrRPBSfeDVbF2_3AypVC8MIuth2mHMg7ZW-ZyyIXOStk4nVcn74OAsHDialMffdNxCpq1Lma1vnDLalFCihXppdOJXYbkf_CgkVwjwz1B9PW-XqlaLQ8pmmtRsO7CoNkZA1fWcEvWTXyxwvi5nR2heAEVlXa9JeaI4qCXw_ZxkqK159ZFO8mU6QyNX--Y7JbHvU_fgdURBOhQ_pM0vfhZuIgPTsA"
+  }
+}

@@ -1,0 +1,20 @@
+CloudFront Base URL: https://d1v58tddqe8107.cloudfront.net
+API Gateway Base URL: https://r1idqeaape.execute-api.ap-southeast-2.amazonaws.com/prod
+1) GET https://d1v58tddqe8107.cloudfront.net/ -> HTTP 200, content-type=text/html, title_match=True
+2) GET https://d1v58tddqe8107.cloudfront.net/community -> HTTP 200, content-type=text/html, title_match=True
+3) GET https://d1v58tddqe8107.cloudfront.net/kiosk -> HTTP 200, content-type=text/html, title_match=True
+4) GET https://d1v58tddqe8107.cloudfront.net/queue -> HTTP 200, content-type=text/html, title_match=True
+5) GET https://d1v58tddqe8107.cloudfront.net/demo -> HTTP 200, content-type=text/html, title_match=True
+6) GET https://d1v58tddqe8107.cloudfront.net/demo/medikiosk-remotion-walkthrough.mp4 (Range: 0-1023) -> HTTP 206, bytes=1024, content-range=bytes 0-1023/17584360
+7) GET https://d1v58tddqe8107.cloudfront.net/api/health -> HTTP 200, body={"status":"ok","version":"0.2.0","database":"ok"}
+8) POST https://d1v58tddqe8107.cloudfront.net/api/auth/token (NO X-API-Key) -> HTTP 401, body={"detail":"Valid X-API-Key header required in production"}
+9) GET https://r1idqeaape.execute-api.ap-southeast-2.amazonaws.com/prod/api/admin/audit (NO Cognito Token) -> HTTP 401, body={"message":"Unauthorized"}
+10) GET https://d1v58tddqe8107.cloudfront.net/api/doctors?id=1'%20OR%20'1'='1 (WAF SQLi probe) -> HTTP 403, body={"message":"Forbidden"}
+11) POST https://d1v58tddqe8107.cloudfront.net/api/intake/start (>9KB WAF Body Guard) -> HTTP 403, body={"message":"Forbidden"}
+12) POST https://d1v58tddqe8107.cloudfront.net/api/auth/kiosk-session -> HTTP 200, role=Kiosk_Device, expires_in=1800, token=<REDACTED>
+13) POST https://d1v58tddqe8107.cloudfront.net/api/screening/cardiovascular -> HTTP 200, cad_prob=0.7099, lad=0.6671, meta_mode=mock
+14) GET https://d1v58tddqe8107.cloudfront.net/api/community/hospitals -> HTTP 200, count=8, districts=['Bankura', 'Darjeeling', 'Kolkata', 'North 24 Parganas', 'Purba Bardhaman']
+15) GET /api/community/corridor/compare -> HTTP 200, len=1520
+16) POST /api/community/hospitals/ipgmer-sskm-kolkata/synthesize -> HTTP 200, model=None, source=None, headline=IPGME&R & SSKM Hospital (PG Hospital) (Kolkata): Trust 4.5/5, Transparency 4.5/5
+17) POST /api/intake/start -> HTTP 201, body={"session_id":"2a619b05-fcb7-4802-8d2c-6e7665418716","status":"active","intake_progress":0.0,"message":"Session started. Please provide your chief complaint."}
+18) GET /api/audit/events (Kiosk_Device role RBAC check) -> HTTP 404, body={"detail":"Not Found"}

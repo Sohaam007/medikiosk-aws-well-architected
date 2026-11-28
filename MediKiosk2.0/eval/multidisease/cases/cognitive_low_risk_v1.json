@@ -1,0 +1,18 @@
+{
+  "case_id": "cognitive_low_risk_v1",
+  "description": "Low-risk cognitive performance with intact recall, orientation, and clock drawing.",
+  "modality": "COGNITIVE",
+  "features": {
+    "Age": 62.0,
+    "Education_Years": 16.0,
+    "Three_Word_Recall_Score": 3.0,
+    "Clock_Drawing_Score": 2.0,
+    "Orientation_Score": 5.0,
+    "Memory_Complaint_Duration_Months": 0.0
+  },
+  "expected": {
+    "risk_band": "LOW",
+    "max_probability": 0.20,
+    "critical_veto": false
+  }
+}

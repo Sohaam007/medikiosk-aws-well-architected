@@ -1,0 +1,87 @@
+{
+  "manifest_version": "1.0.0",
+  "generated_at": "2026-11-04T10:00:00+00:00",
+  "purpose": "SEVA 2026 MediKiosk 2.0 Track A Demo Baseline",
+  "invariants": {
+    "zero_phi": true,
+    "no_live_external_connectivity": true,
+    "screening_is_not_diagnosis": true,
+    "referrals_are_non_binding": true
+  },
+  "sessions": [
+    {
+      "session_id": "00000000-0000-0000-0000-000000000204",
+      "token_number": "SYN-0204",
+      "language": "en",
+      "triage_priority": "medium",
+      "status": "completed",
+      "has_referral_outcomes": true,
+      "has_document": true
+    },
+    {
+      "session_id": "00000000-0000-0000-0000-000000000101",
+      "token_number": "SYN-0101",
+      "language": "hi",
+      "triage_priority": "high",
+      "status": "active",
+      "has_referral_outcomes": false,
+      "has_document": false
+    },
+    {
+      "session_id": "00000000-0000-0000-0000-000000000305",
+      "token_number": "SYN-0305",
+      "language": "hi",
+      "triage_priority": "low",
+      "status": "completed",
+      "has_referral_outcomes": true,
+      "has_document": false
+    }
+  ],
+  "failure_matrix": [
+    {
+      "integration": "PM-JAY eligibility",
+      "fixture_id": "PMJAY-TIMEOUT-DEMO",
+      "status_label": "Mock / Simulated",
+      "behavior": "Fails closed with InsuranceGatewayError; does not claim successful coverage."
+    },
+    {
+      "integration": "WhatsApp notifications",
+      "fixture_id": "WHATSAPP-FAIL-CLOSED",
+      "status_label": "Mock / Simulated",
+      "behavior": "Zero-PHI operational logging only; returns delivery boolean without external egress."
+    },
+    {
+      "integration": "Gemini LLM Vision / Extraction",
+      "fixture_id": "LLM-NO-KEY-FALLBACK",
+      "status_label": "Provider-capable (unverified)",
+      "behavior": "Fails closed with LLMError when unconfigured; prompt and PHI never logged."
+    },
+    {
+      "integration": "OCR document validation",
+      "fixture_id": "OCR-INVALID-MIME",
+      "status_label": "Local",
+      "behavior": "Rejects disallowed MIME types and empty files before storage or inference."
+    },
+    {
+      "integration": "CardioVision screening",
+      "fixture_id": "CARDIOVISION-UNKNOWN-FEATURE",
+      "status_label": "Local",
+      "behavior": "Rejects unvalidated features with ValidationError; retains deterministic mock fallback."
+    },
+    {
+      "integration": "Casualty / Veto engine",
+      "fixture_id": "VETO-CRITICAL-CHEST-PAIN",
+      "status_label": "Local",
+      "behavior": "Deterministic clinical veto bypasses package selection, booking, and routine routing."
+    }
+  ],
+  "integration_status_summary": {
+    "cardiovision": "Local",
+    "pmjay": "Mock / Simulated",
+    "whatsapp": "Mock / Simulated",
+    "abdm": "Local / Simulated",
+    "llm_vision": "Provider-capable (unverified)",
+    "external_egress": "None in local baseline"
+  },
+  "checksum_sha256": "5803ab783e563f01774f1fd99195d09a1205612e727122d84fd163a2fa9912f8"
+}

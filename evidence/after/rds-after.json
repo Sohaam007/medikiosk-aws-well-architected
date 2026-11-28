@@ -1,0 +1,32 @@
+{
+  "DBInstanceIdentifier": "medikioskdatabasestack-medikioskdb98669317-hwa0bcaxtfkn",
+  "DBInstanceStatus": "available",
+  "Engine": "postgres",
+  "EngineVersion": "16.13",
+  "DBInstanceClass": "db.t4g.micro",
+  "MultiAZ": true,
+  "SecondaryAvailabilityZone": "ap-southeast-2b",
+  "StorageEncrypted": true,
+  "PubliclyAccessible": false,
+  "DeletionProtection": false,
+  "BackupRetentionPeriod": 1,
+  "DBParameterGroups": [
+    {
+      "DBParameterGroupName": "medikioskdatabasestack-medikioskdbparametergroup1b1016ef-bnmpex49rtrw",
+      "ParameterApplyStatus": "in-sync"
+    }
+  ],
+  "rdsForceSslParameter": [
+    {
+      "ParameterName": "rds.force_ssl",
+      "ParameterValue": "1",
+      "Description": "Force SSL connections.",
+      "Source": "system",
+      "ApplyType": "dynamic",
+      "DataType": "boolean",
+      "AllowedValues": "0,1",
+      "IsModifiable": true,
+      "ApplyMethod": "pending-reboot"
+    }
+  ]
+}

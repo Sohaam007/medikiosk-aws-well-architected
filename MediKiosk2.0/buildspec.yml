@@ -1,0 +1,48 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - set -eu
+      - |
+        if ! docker info >/dev/null 2>&1; then
+          nohup /usr/local/bin/dockerd --host=unix:///var/run/docker.sock >/dev/null 2>&1 &
+          timeout 15 sh -c 'until docker info >/dev/null 2>&1; do sleep 1; done'
+        fi
+      - test -n "${REPOSITORY_URI:-}"
+      - REGION="${AWS_DEFAULT_REGION:-${AWS_REGION:-ap-southeast-2}}"
+      - REGISTRY_HOST="${REPOSITORY_URI%%/*}"
+      - echo "Logging in to Amazon ECR (${REGISTRY_HOST}) in ${REGION}..."
+      - aws ecr get-login-password --region "${REGION}" | docker login --username AWS --password-stdin "${REGISTRY_HOST}"
+      - RAW_HASH="$(echo "${CODEBUILD_RESOLVED_SOURCE_VERSION:-}" | tr -cd '[:alnum:]._-' | cut -c 1-12)"
+      - IMAGE_TAG="${RAW_HASH:-latest}"
+  build:
+    commands:
+      - set -eu
+      - IMAGE_TAG="${IMAGE_TAG:-latest}"
+      - echo "Validating required CardioVision and clinical assets..."
+      - test -d models/cardiovision
+      - test -f models/cardiovision/manifest.json
+      - test -f data/organ-registry.json
+      - echo "Building MediKiosk Docker image (tag=${IMAGE_TAG})..."
+      - docker build -t "${REPOSITORY_URI}:latest" -t "${REPOSITORY_URI}:${IMAGE_TAG}" .
+  post_build:
+    commands:
+      - set -eu
+      - IMAGE_TAG="${IMAGE_TAG:-latest}"
+      - |
+        if [ "${CODEBUILD_BUILD_SUCCEEDING:-1}" != "1" ]; then
+          echo "Build phase failed; skipping ECR push."
+          exit 1
+        fi
+      - echo "Pushing Docker image to ECR..."
+      - docker push "${REPOSITORY_URI}:latest"
+      - |
+        if [ "${IMAGE_TAG}" != "latest" ]; then
+          docker push "${REPOSITORY_URI}:${IMAGE_TAG}"
+        fi
+      - printf '[{"name":"medikiosk","imageUri":"%s"}]' "${REPOSITORY_URI}:latest" > imagedefinitions.json
+
+artifacts:
+  files:
+    - imagedefinitions.json

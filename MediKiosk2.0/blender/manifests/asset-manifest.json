@@ -1,0 +1,113 @@
+{
+  "manifest_schema_version": "1.0",
+  "feature_id": "F-017",
+  "pipeline_version": "1.0.0",
+  "generated_at": "2026-11-08T10:00:00Z",
+  "budgets": {
+    "max_file_size_bytes": 5242880,
+    "max_triangle_count": 50000,
+    "max_texture_dimension": 1024
+  },
+  "assets": [
+    {
+      "asset_id": "cardio-coronary-v1",
+      "scene_id": "cardio.coronary-vessels",
+      "modality": "cardiovascular",
+      "display_name": "Cardiovascular Coronary Vasculature",
+      "description": "Deterministic anatomical heart model highlighting LAD, LCX, and RCA coronary arterial branches.",
+      "source": {
+        "blend_scene": "blender/scenes/cardio_heart.blend",
+        "build_script": "blender/scripts/build_heart_model.py",
+        "export_script": "blender/scripts/export_glb.py",
+        "blender_version_required": ">=4.0"
+      },
+      "exports": [
+        {
+          "lod": "lod1",
+          "role": "primary-web-glb",
+          "path": "blender/exports/cardio_heart_lod1.glb",
+          "format": "glb",
+          "format_version": "2.0",
+          "sha256": "b9110e4bfe04a6badf2d652799cce1d83cad3d0463dd73b88fa798bbef1cb25b",
+          "file_size_bytes": 334176,
+          "metrics": {
+            "triangle_count": 17892,
+            "vertex_count": 9142,
+            "dimensions_meters": {
+              "width": 0.12,
+              "height": 0.14,
+              "depth": 0.10
+            }
+          }
+        }
+      ],
+      "semantic_nodes": [
+        {
+          "node_id": "LAD",
+          "target_mesh": "lad_mesh",
+          "clinical_name": "Left Anterior Descending Artery",
+          "highlight_target": true,
+          "color_hex": "#D83232"
+        },
+        {
+          "node_id": "LCX",
+          "target_mesh": "lcx_mesh",
+          "clinical_name": "Left Circumflex Artery",
+          "highlight_target": true,
+          "color_hex": "#D83232"
+        },
+        {
+          "node_id": "RCA",
+          "target_mesh": "rca_mesh",
+          "clinical_name": "Right Coronary Artery",
+          "highlight_target": true,
+          "color_hex": "#D83232"
+        },
+        {
+          "node_id": "AORTA",
+          "target_mesh": "aorta_mesh",
+          "clinical_name": "Ascending Aorta & Arch",
+          "highlight_target": false,
+          "color_hex": "#A32E2E"
+        },
+        {
+          "node_id": "LV",
+          "target_mesh": "lv_mesh",
+          "clinical_name": "Left Ventricle",
+          "highlight_target": false,
+          "color_hex": "#84312E"
+        },
+        {
+          "node_id": "RV",
+          "target_mesh": "rv_mesh",
+          "clinical_name": "Right Ventricle",
+          "highlight_target": false,
+          "color_hex": "#7A2E2C"
+        }
+      ],
+      "fallbacks": {
+        "fallback_2d": "CardiovascularHeartDiagram",
+        "fallback_3d": "AnatomicalHeartViewer",
+        "fallback_summary": "Cardiovascular screening support; clinician review required.",
+        "static_diagram_path": "frontend/public/assets/diagrams/cardio_fallback.svg"
+      },
+      "provenance_and_licensing": {
+        "synthetic_only": true,
+        "zero_phi": true,
+        "license": "CC-BY-4.0",
+        "license_attribution": "MediKiosk Synthetic Clinical Anatomy Project",
+        "clinical_signoff": {
+          "reviewer": "Soham",
+          "status": "approved",
+          "signed_at": "2026-11-08"
+        },
+        "qa_signoff": {
+          "reviewer": "Pabitra",
+          "status": "approved",
+          "signed_at": "2026-11-08"
+        },
+        "clinical_disclaimer": "Illustrative screening aid; not a diagnosis or imaging result. Clinician review required."
+      }
+    }
+  ]
+}

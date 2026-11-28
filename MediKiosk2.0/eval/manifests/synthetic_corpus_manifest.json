@@ -1,0 +1,37 @@
+{
+  "manifest_version": "1.0.0",
+  "generated_at": "2026-11-05T00:00:00+00:00",
+  "purpose": "Track B offline pipeline evaluation and benchmark fixture (F-013)",
+  "generator_revision": "1.0.0",
+  "license_basis": "Synthetic generation under MediKiosk Apache-2.0 license; not derived from identifiable patient records.",
+  "split_policy": "Deterministic 80/20 eval/holdout split policy.",
+  "seed": 42,
+  "corpora": {
+    "patients": {
+      "path": "eval/corpora/synthetic_patients.json",
+      "record_count": 50,
+      "checksum_sha256": "91aa47cb2912182e8e5be9a79ee1b9d56f6b43ba3b84b6f4c49255b6361a5ca5",
+      "feature_count": 54,
+      "schema_source": "models/cardiovision/feature_names.json"
+    },
+    "documents": {
+      "path": "eval/corpora/synthetic_documents.json",
+      "record_count": 30,
+      "checksum_sha256": "b62e6ee4f4a375553e6030d46ce6121765e61ce56ac400493976ed8cd9d27e33",
+      "document_types": [
+        "prescription",
+        "lab_report",
+        "discharge_summary",
+        "referral"
+      ]
+    }
+  },
+  "invariants": {
+    "zero_phi": true,
+    "is_source_derived": false,
+    "not_clinical_validation": true,
+    "not_population_representative": true,
+    "offline_executable_only": true
+  },
+  "provenance_statement": "D-005 synthetic evaluation corpus. Strictly separate from D-003 source-derived holdout. This dataset is an engineering test fixture and does not constitute clinical validation or an Indian demographic representation claim."
+}

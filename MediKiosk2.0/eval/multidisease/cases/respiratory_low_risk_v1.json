@@ -1,0 +1,18 @@
+{
+  "case_id": "respiratory_low_risk_v1",
+  "description": "Low-risk non-smoker with normal SpO2 and no dyspnea.",
+  "modality": "RESPIRATORY",
+  "features": {
+    "Age": 32.0,
+    "Smoking_Pack_Years": 0.0,
+    "Dyspnea_mMRC": 0.0,
+    "Cough_Chronic": 0,
+    "Sputum_Production": 0,
+    "SpO2": 99.0
+  },
+  "expected": {
+    "risk_band": "LOW",
+    "max_probability": 0.20,
+    "critical_veto": false
+  }
+}

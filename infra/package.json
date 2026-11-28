@@ -1,0 +1,27 @@
+{
+  "name": "medikiosk-infra",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AWS CDK infrastructure for MediKiosk 2.0",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "lint": "eslint bin lib",
+    "synth": "cdk synth --strict",
+    "nag": "cdk synth --strict",
+    "cdk": "cdk"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.278.0",
+    "constructs": "^10.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "aws-cdk": "2.1149.0",
+    "cdk-nag": "^2.29.0",
+    "eslint": "^9.0.0",
+    "eslint-plugin-awscdk": "^4.4.4",
+    "tsx": "^4.23.15",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.0.0"
+  }
+}

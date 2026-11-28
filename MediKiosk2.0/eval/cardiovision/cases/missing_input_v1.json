@@ -1,0 +1,12 @@
+{
+  "case_id": "missing_input_v1",
+  "case_type": "missing_features",
+  "fixture_source": "empty synthetic feature map; no patient record",
+  "seed": 42,
+  "features": {},
+  "expected": {
+    "mode": "mock",
+    "deterministic": true,
+    "known_gap": "adapter currently applies schema defaults and does not expose an explicit insufficient-data state"
+  }
+}

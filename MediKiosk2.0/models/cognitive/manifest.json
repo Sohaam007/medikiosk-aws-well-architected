@@ -1,0 +1,43 @@
+{
+  "manifest_schema_version": "1.0",
+  "feature_id": "F-016",
+  "model_id": "medikiosk-cognitive",
+  "model_version": "1.0.0",
+  "slot_id": "cognitive-minicog-v1",
+  "artifact_format": "deterministic-calibrated-formula",
+  "runtime_modes": {
+    "default": {
+      "mode": "offline-calibrated",
+      "runtime_version": "cognitive-baseline-v1",
+      "network": false,
+      "description": "Deterministic calibrated Mini-Cog / MoCA proxy screening equation; zero external I/O."
+    }
+  },
+  "input_schema": {
+    "feature_count": 6,
+    "features": [
+      { "name": "Age", "type": "float", "unit": "years", "range": [18, 105], "default": 65.0 },
+      { "name": "Education_Years", "type": "float", "unit": "formal schooling years", "range": [0.0, 30.0], "default": 12.0 },
+      { "name": "Three_Word_Recall_Score", "type": "float", "unit": "recall score (0-3 words)", "range": [0.0, 3.0], "default": 3.0 },
+      { "name": "Clock_Drawing_Score", "type": "float", "unit": "clock drawing score (0=abnormal, 2=normal)", "range": [0.0, 2.0], "default": 2.0 },
+      { "name": "Orientation_Score", "type": "float", "unit": "time/place orientation (0-5)", "range": [0.0, 5.0], "default": 5.0 },
+      { "name": "Memory_Complaint_Duration_Months", "type": "float", "unit": "duration in months", "range": [0.0, 120.0], "default": 0.0 }
+    ],
+    "unknown_feature_behavior": "ignore unknown keys; use defaults for missing"
+  },
+  "safety_boundaries": {
+    "critical_threshold": {
+      "orientation_score": 1.0,
+      "veto_action": "escalate immediately to clinician review to rule out acute delirium or stroke"
+    },
+    "screening_only": true,
+    "clinician_review_required": true,
+    "forbidden_automations": ["dementia diagnosis", "nootropic prescription", "booking", "payment"]
+  },
+  "visualization": {
+    "scene_id": "cognitive.brain-lobes",
+    "highlight_targets": ["FRONTAL_LOBE", "TEMPORAL_LOBE", "HIPPOCAMPUS"],
+    "fallback_2d": "BrainLobesDiagram"
+  },
+  "rollback_version": "cognitive-baseline-v1"
+}

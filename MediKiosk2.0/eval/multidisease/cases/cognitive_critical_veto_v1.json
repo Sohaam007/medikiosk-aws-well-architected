@@ -1,0 +1,18 @@
+{
+  "case_id": "cognitive_critical_veto_v1",
+  "description": "Emergency acute disorientation critical veto (Orientation <= 1) indicating possible delirium/stroke.",
+  "modality": "COGNITIVE",
+  "features": {
+    "Age": 71.0,
+    "Education_Years": 12.0,
+    "Three_Word_Recall_Score": 1.0,
+    "Clock_Drawing_Score": 1.0,
+    "Orientation_Score": 1.0,
+    "Memory_Complaint_Duration_Months": 1.0
+  },
+  "expected": {
+    "risk_band": "CRITICAL",
+    "min_probability": 0.90,
+    "critical_veto": true
+  }
+}

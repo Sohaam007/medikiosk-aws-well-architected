@@ -1,0 +1,32 @@
+# Secrets & local state
+.env
+*.env
+!.env.example
+*.db
+*.sqlite*
+
+# Build & virtualenvs
+.venv/
+**/.venv/
+**/node_modules/
+infra/cdk.out/
+MediKiosk2.0/frontend/dist/
+MediKiosk2.0/storage/
+**/*.zip
+**/*.tmp.*
+**/*.bak
+**/__pycache__/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.pytest_cache/
+**/.coverage
+
+# Local agent scratch & reproducible media caches
+.remotion/
+.wa-review-run
+.local/
+**/.local/
+graphify-out/cache/
+graphify-out/.graphify_*
+submission/video/.remotion/
+submission/video/public/audio/*.wav

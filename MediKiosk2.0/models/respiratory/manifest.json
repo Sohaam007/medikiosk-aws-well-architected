@@ -1,0 +1,43 @@
+{
+  "manifest_schema_version": "1.0",
+  "feature_id": "F-016",
+  "model_id": "medikiosk-respiratory",
+  "model_version": "1.0.0",
+  "slot_id": "respiratory-gold-v1",
+  "artifact_format": "deterministic-calibrated-formula",
+  "runtime_modes": {
+    "default": {
+      "mode": "offline-calibrated",
+      "runtime_version": "respiratory-baseline-v1",
+      "network": false,
+      "description": "Deterministic calibrated GOLD/mMRC COPD screening equation; zero external I/O."
+    }
+  },
+  "input_schema": {
+    "feature_count": 6,
+    "features": [
+      { "name": "Age", "type": "float", "unit": "years", "range": [18, 100], "default": 50.0 },
+      { "name": "Smoking_Pack_Years", "type": "float", "unit": "pack-years", "range": [0.0, 150.0], "default": 0.0 },
+      { "name": "Dyspnea_mMRC", "type": "float", "unit": "mMRC scale (0-4)", "range": [0.0, 4.0], "default": 0.0 },
+      { "name": "Cough_Chronic", "type": "int", "unit": "binary flag (0 or 1)", "range": [0, 1], "default": 0 },
+      { "name": "Sputum_Production", "type": "int", "unit": "binary flag (0 or 1)", "range": [0, 1], "default": 0 },
+      { "name": "SpO2", "type": "float", "unit": "% saturation", "range": [50.0, 100.0], "default": 98.0 }
+    ],
+    "unknown_feature_behavior": "ignore unknown keys; use defaults for missing"
+  },
+  "safety_boundaries": {
+    "critical_threshold": {
+      "spo2_percent": 90.0,
+      "veto_action": "escalate immediately to emergency oxygenation / clinician alert"
+    },
+    "screening_only": true,
+    "clinician_review_required": true,
+    "forbidden_automations": ["diagnosis", "bronchodilator prescription", "booking", "payment"]
+  },
+  "visualization": {
+    "scene_id": "respiratory.lungs-airways",
+    "highlight_targets": ["TRACHEA", "BRONCHI", "LUNGS"],
+    "fallback_2d": "LungsAirwaysDiagram"
+  },
+  "rollback_version": "respiratory-baseline-v1"
+}
