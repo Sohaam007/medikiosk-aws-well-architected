@@ -28,6 +28,11 @@ import { CloudPrivacyConsentModal } from './CloudPrivacyConsentModal';
 import { QuickChips } from './QuickChips';
 import { ModernTooltip } from '../common';
 import {
+  clearAuthEndpointOffline,
+  hasJsonData,
+  safeFetchJson,
+} from '../../utils/apiFallback';
+import {
   assistantChatApiAssistantChatPost,
   assistantExplainApiAssistantExplainPost,
 } from '../../client/sdk.gen';
@@ -1169,7 +1174,7 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
             },
           });
 
-          if (explainRes.data) {
+          if (hasJsonData(explainRes)) {
             const resp = explainRes.data as ExplanationGenerationResponse;
             const highlights = resp.explanation.highlight_targets || [];
             const { cards, isUrgent } = buildContextualActionCards(trimmed, {
@@ -1214,7 +1219,7 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
           } as never,
         });
 
-        if (chatRes.data) {
+        if (hasJsonData(chatRes)) {
           const resp = chatRes.data as AssistantChatResponseExtended;
           const { cards, isUrgent } = buildContextualActionCards(trimmed, {
             navigationRoute: resp.navigation_route,
@@ -1375,12 +1380,13 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({
                     <button
                       type="button"
                       onClick={async () => {
-                        setIsOfflineMode(false);
-                        setHasCloudConsent(true);
-                        try {
-                          await fetch('/api/health');
-                        } catch {
-                          // ignore
+                        const healthRes = await safeFetchJson<{ status?: string }>('/api/health');
+                        if (healthRes.ok && healthRes.data?.status === 'ok') {
+                          clearAuthEndpointOffline();
+                          setIsOfflineMode(false);
+                          setHasCloudConsent(true);
+                        } else {
+                          setIsOfflineMode(true);
                         }
                       }}
                       className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-950 hover:bg-amber-900 text-amber-200 border border-amber-500/40 shrink-0 cursor-pointer"

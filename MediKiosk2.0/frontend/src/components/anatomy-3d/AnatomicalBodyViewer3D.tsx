@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import * as THREE from 'three';
 import {
   RotateCcw,
@@ -1127,12 +1128,12 @@ export const AnatomicalBodyViewer3D: React.FC<AnatomicalBodyViewer3DProps> = ({
             </button>
           </div>
 
-          <a
-            href="/heart-viewer"
+          <Link
+            to="/heart-viewer"
             className="min-h-[30px] px-2 py-0.5 bg-rose-50 hover:bg-rose-100 text-rose-800 text-[10.5px] font-bold rounded-lg border border-rose-200 transition inline-flex items-center gap-1"
           >
             <span>🫀 Heart 3D</span>
-          </a>
+          </Link>
         </div>
 
         {/* Full-Height 3D WebGL Viewport */}

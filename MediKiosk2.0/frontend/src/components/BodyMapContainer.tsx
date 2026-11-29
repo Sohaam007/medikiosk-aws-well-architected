@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Box,
   MapPin,
@@ -752,12 +753,12 @@ export const BodyMapContainer: React.FC<BodyMapContainerProps> = ({
                 >
                   Switch to 2D Map
                 </button>
-                <a
-                  href="/heart-viewer"
+                <Link
+                  to="/heart-viewer"
                   className="min-h-[44px] px-3.5 py-1.5 bg-white hover:bg-rose-50 text-rose-800 text-xs font-bold rounded-xl border border-rose-300 transition inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <span>🫀 3D Heart Simulator</span>
-                </a>
+                </Link>
               </div>
             </div>
           </div>

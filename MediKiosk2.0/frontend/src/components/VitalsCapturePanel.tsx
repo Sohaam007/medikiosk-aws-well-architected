@@ -11,6 +11,11 @@ import {
   Zap,
 } from 'lucide-react';
 import { recordVitalsRouteApiIntakeVitalsPost } from '../client/sdk.gen';
+import {
+  extractJsonErrorDetail,
+  hasJsonData,
+  isBackendUnavailable,
+} from '../utils/apiFallback';
 
 export interface VitalsData {
   spo2_percent: number;
@@ -91,6 +96,20 @@ export const VitalsCapturePanel: React.FC<VitalsCapturePanelProps> = ({
     setLoading(true);
     setErrorMessage(null);
 
+    const applyOfflineVitalsFallback = () => {
+      const isRedVeto =
+        vitals.spo2_percent <= 92 ||
+        vitals.systolic_bp_mmhg >= 180 ||
+        vitals.systolic_bp_mmhg <= 90;
+      const fallbackResult: NEWS2Result = {
+        total_score: isRedVeto ? 7 : 1,
+        risk_band: isRedVeto ? 'HIGH' : 'LOW',
+        triggers_red_veto: isRedVeto,
+      };
+      setAssessment(fallbackResult);
+      onVitalsRecorded(vitals, fallbackResult);
+    };
+
     try {
       const response = await recordVitalsRouteApiIntakeVitalsPost({
         body: {
@@ -106,7 +125,7 @@ export const VitalsCapturePanel: React.FC<VitalsCapturePanelProps> = ({
         },
       });
 
-      if (response.data) {
+      if (hasJsonData(response)) {
         const result: NEWS2Result = {
           total_score: response.data.news2_score,
           risk_band: response.data.news2_risk_band as 'LOW' | 'LOW_MEDIUM' | 'MEDIUM' | 'HIGH',
@@ -114,19 +133,15 @@ export const VitalsCapturePanel: React.FC<VitalsCapturePanelProps> = ({
         };
         setAssessment(result);
         onVitalsRecorded(vitals, result);
+      } else if (isBackendUnavailable(response.response, response.error, response.data)) {
+        applyOfflineVitalsFallback();
+      } else {
+        setErrorMessage(
+          extractJsonErrorDetail(response.error) || 'Please verify vitals values and retry.',
+        );
       }
     } catch {
-      const isRedVeto =
-        vitals.spo2_percent <= 92 ||
-        vitals.systolic_bp_mmhg >= 180 ||
-        vitals.systolic_bp_mmhg <= 90;
-      const fallbackResult: NEWS2Result = {
-        total_score: isRedVeto ? 7 : 1,
-        risk_band: isRedVeto ? 'HIGH' : 'LOW',
-        triggers_red_veto: isRedVeto,
-      };
-      setAssessment(fallbackResult);
-      onVitalsRecorded(vitals, fallbackResult);
+      applyOfflineVitalsFallback();
     } finally {
       setLoading(false);
     }

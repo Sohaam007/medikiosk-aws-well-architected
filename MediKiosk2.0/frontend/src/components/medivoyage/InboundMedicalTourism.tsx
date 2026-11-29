@@ -10,6 +10,8 @@ import {
   Building2,
   HeartHandshake,
 } from 'lucide-react';
+import { safeFetchJson } from '../../utils/apiFallback';
+
 export interface InboundPackage {
   package_id: string;
   provider_id?: string;
@@ -60,34 +62,122 @@ const CURRENCY_RATES: Record<CurrencyCode, number> = {
   INR: 83.5,
 };
 
+const FALLBACK_INBOUND_PACKAGES: InboundPackage[] = [
+  {
+    package_id: 'inbound-cardiac-bypass-apollo',
+    provider_id: '91ea4398-0a45-5c49-9106-fc2f82fe54b9',
+    provider_name: 'Apollo Hospitals, Greams Road',
+    city: 'Chennai',
+    treatment_category: 'Cardiac Surgery',
+    procedure_name: 'Coronary Artery Bypass Graft (CABG) All-Inclusive',
+    includes_airport_pickup: true,
+    includes_accommodation: true,
+    includes_interpreter: true,
+    includes_visa_assistance: true,
+    includes_post_discharge_teleconsult: true,
+    cost_inr: 320000.0,
+    cost_usd: 3850.0,
+    duration_days: 8,
+    accreditation_required: ['jci', 'nabh'],
+    savings_vs_us_percent: 82,
+  },
+  {
+    package_id: 'inbound-liver-transplant-aig',
+    provider_id: 'a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d',
+    provider_name: 'AIG Hospitals (Asian Institute of Gastroenterology)',
+    city: 'Hyderabad',
+    treatment_category: 'Organ Transplant',
+    procedure_name: 'Living Donor Liver Transplant Comprehensive Package',
+    includes_airport_pickup: true,
+    includes_accommodation: true,
+    includes_interpreter: true,
+    includes_visa_assistance: true,
+    includes_post_discharge_teleconsult: true,
+    cost_inr: 2100000.0,
+    cost_usd: 25200.0,
+    duration_days: 21,
+    accreditation_required: ['jci', 'nabh'],
+    savings_vs_us_percent: 78,
+  },
+  {
+    package_id: 'inbound-knee-replacement-narayana',
+    provider_id: '91ea4398-0a45-5c49-9106-fc2f82fe54b9',
+    provider_name: 'Narayana Health City',
+    city: 'Bengaluru',
+    treatment_category: 'Orthopedics',
+    procedure_name: 'Bilateral Total Knee Replacement (Robotic Assisted)',
+    includes_airport_pickup: true,
+    includes_accommodation: true,
+    includes_interpreter: true,
+    includes_visa_assistance: true,
+    includes_post_discharge_teleconsult: true,
+    cost_inr: 450000.0,
+    cost_usd: 5400.0,
+    duration_days: 7,
+    accreditation_required: ['nabh', 'jci'],
+    savings_vs_us_percent: 75,
+  },
+];
+
+function buildFallbackVisaGuide(nationality: string) {
+  return {
+    nationality: nationality.toUpperCase(),
+    recommended_visa: 'e-Medical Visa',
+    processing_time_days: 3,
+    validity: '60 days, triple entry',
+    attendants_allowed: 2,
+    required_documents: [
+      'Valid passport with at least 6 months validity and 2 blank pages',
+      'Letter from accredited Indian hospital confirming consultation/treatment',
+      "Recent medical records and doctor's referral letter from home country",
+      'Return flight itinerary confirmation',
+    ],
+    concierge_support:
+      'MediVoyage provides official hospital invitation visa support letters within 24 hours.',
+  };
+}
+
 export const InboundMedicalTourism: React.FC<InboundMedicalTourismProps> = ({
   className = '',
 }) => {
-  const [packages, setPackages] = useState<InboundPackage[]>([]);
+  const [packages, setPackages] = useState<InboundPackage[]>(FALLBACK_INBOUND_PACKAGES);
   const [selectedCurrency, setSelectedCurrency] = useState<CurrencyCode>('USD');
   const [nationality, setNationality] = useState<string>('US');
-  const [visaGuide, setVisaGuide] = useState<any>(null);
+  const [visaGuide, setVisaGuide] = useState<ReturnType<typeof buildFallbackVisaGuide>>(() =>
+    buildFallbackVisaGuide('US'),
+  );
+  const [isStaticDemo, setIsStaticDemo] = useState<boolean>(false);
 
   useEffect(() => {
+    let active = true;
     const fetchInbound = async () => {
-      try {
-        const [pkgRes, visaRes] = await Promise.all([
-          fetch('/api/v1/medivoyage/public/inbound/packages'),
-          fetch(`/api/v1/medivoyage/public/inbound/visa-guide/${nationality}`),
-        ]);
-        if (pkgRes.ok) {
-          const pkgData: InboundPackage[] = await pkgRes.json();
-          setPackages(pkgData);
-        }
-        if (visaRes.ok) {
-          const vData = await visaRes.json();
-          setVisaGuide(vData);
-        }
-      } catch (err) {
-        console.error('Failed to load inbound packages:', err);
+      const [pkgRes, visaRes] = await Promise.all([
+        safeFetchJson<InboundPackage[]>('/api/v1/medivoyage/public/inbound/packages'),
+        safeFetchJson<ReturnType<typeof buildFallbackVisaGuide>>(
+          `/api/v1/medivoyage/public/inbound/visa-guide/${nationality}`,
+        ),
+      ]);
+      if (!active) return;
+      if (pkgRes.ok && Array.isArray(pkgRes.data) && pkgRes.data.length > 0) {
+        setPackages(pkgRes.data);
+      } else {
+        setPackages(FALLBACK_INBOUND_PACKAGES);
+        setIsStaticDemo(true);
+      }
+      if (visaRes.ok && visaRes.data && typeof visaRes.data === 'object') {
+        setVisaGuide(visaRes.data);
+      } else {
+        setVisaGuide(buildFallbackVisaGuide(nationality));
+        setIsStaticDemo(true);
+      }
+      if (pkgRes.ok && visaRes.ok) {
+        setIsStaticDemo(false);
       }
     };
-    fetchInbound();
+    void fetchInbound();
+    return () => {
+      active = false;
+    };
   }, [nationality]);
 
   const convertCost = (costUsd: number): string => {
@@ -110,6 +200,11 @@ export const InboundMedicalTourism: React.FC<InboundMedicalTourismProps> = ({
               <span className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-800 border border-zinc-200">
                 JCI & NABH Accredited Centers
               </span>
+              {isStaticDemo && (
+                <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900 border border-amber-300">
+                  Static Demo · Local Accredited Catalog
+                </span>
+              )}
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-zinc-950 mt-3 tracking-tight">
               World-Class Healthcare in India at 70-80% Lower Cost

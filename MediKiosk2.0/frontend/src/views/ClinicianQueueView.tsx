@@ -25,6 +25,11 @@ import { CareNavigatorWorkspace } from '../components/CareNavigatorWorkspace';
 import { isUUID, CANONICAL_DEMO_SESSION_ID } from '../utils/uuid';
 import { buildAuthHeaders } from '../utils/authToken';
 import {
+  clearAuthEndpointOffline,
+  hasJsonData,
+  safeFetchJson,
+} from '../utils/apiFallback';
+import {
   ClinicianDocumentsTab,
   ClinicianHeaderBar,
   ClinicianIntegrationsTab,
@@ -747,6 +752,7 @@ export function ClinicianQueueView({
   // Integrations Tab states
   const [integrationsData, setIntegrationsData] = useState<IntegrationCard[]>(INITIAL_INTEGRATIONS);
   const [pingingIntegrationId, setPingingIntegrationId] = useState<string | null>(null);
+  const [isStaticDemo, setIsStaticDemo] = useState<boolean>(false);
 
   const isMountedRef = useRef(true);
   useEffect(() => {
@@ -770,42 +776,44 @@ export function ClinicianQueueView({
     let ignore = false;
     async function fetchData() {
       const authHeaders = await buildAuthHeaders('clinician');
-      try {
-        const overviewRes = await fetch('/api/clinician/overview', {
-          headers: authHeaders,
-        });
-        if (overviewRes.ok) {
-          const data = await overviewRes.json();
-          if (!ignore && data) {
-            setMetrics((prev) => ({
-              ...prev,
-              intakes_completed:
-                data.intakes_completed > 0 ? data.intakes_completed : prev.intakes_completed,
-              documents_processed:
-                typeof data.documents_processed === 'number'
-                  ? data.documents_processed
-                  : prev.documents_processed,
-              red_flags_caught:
-                typeof data.red_flags_caught === 'number' && data.red_flags_caught > 0
-                  ? data.red_flags_caught
-                  : prev.red_flags_caught,
-            }));
-          }
-        }
-      } catch {
-        // Fallback to rich synthetic dataset
+      const overviewRes = await safeFetchJson<{
+        intakes_completed?: number;
+        documents_processed?: number;
+        red_flags_caught?: number;
+      }>('/api/clinician/overview', { headers: authHeaders });
+
+      if (!ignore && overviewRes.ok && overviewRes.data) {
+        clearAuthEndpointOffline();
+        const data = overviewRes.data;
+        setMetrics((prev) => ({
+          ...prev,
+          intakes_completed:
+            data.intakes_completed && data.intakes_completed > 0
+              ? data.intakes_completed
+              : prev.intakes_completed,
+          documents_processed:
+            typeof data.documents_processed === 'number'
+              ? data.documents_processed
+              : prev.documents_processed,
+          red_flags_caught:
+            typeof data.red_flags_caught === 'number' && data.red_flags_caught > 0
+              ? data.red_flags_caught
+              : prev.red_flags_caught,
+        }));
       }
 
-      try {
-        const queueRes = await fetch('/api/clinician/queue', {
-          headers: authHeaders,
-        });
-        if (queueRes.ok) {
-          const data = await queueRes.json();
-          if (!ignore && data.entries && Array.isArray(data.entries) && data.entries.length > 0) {
+      const queueRes = await safeFetchJson<{ entries?: QueueEntry[] }>('/api/clinician/queue', {
+        headers: authHeaders,
+      });
+
+      if (!ignore) {
+        if (queueRes.ok && Array.isArray(queueRes.data.entries)) {
+          setIsStaticDemo(false);
+          const entries = queueRes.data.entries;
+          if (entries.length > 0) {
             setQueueData((prev) => {
               const prevById = new Map(prev.map((item) => [item.session_id, item]));
-              const newApiRows: EnrichedQueueItem[] = data.entries
+              const newApiRows: EnrichedQueueItem[] = entries
                 .filter((e: QueueEntry) => !prevById.has(e.session_id))
                 .map((e: QueueEntry) => ({
                   ...e,
@@ -815,17 +823,15 @@ export function ClinicianQueueView({
                   chamber_room: 'OPD Triage',
                 }));
               const mergedPrev = prev.map((item) => {
-                const apiMatch = data.entries.find(
-                  (e: QueueEntry) => e.session_id === item.session_id
-                );
+                const apiMatch = entries.find((e: QueueEntry) => e.session_id === item.session_id);
                 return apiMatch ? { ...item, ...apiMatch } : item;
               });
               return [...newApiRows, ...mergedPrev];
             });
           }
+        } else {
+          setIsStaticDemo(true);
         }
-      } catch {
-        // Fallback to rich synthetic dataset
       }
     }
     void fetchData();
@@ -888,17 +894,11 @@ export function ClinicianQueueView({
 
   const handleSelectPatient = async (patient: EnrichedQueueItem) => {
     setSelectedSession(patient);
-    try {
-      const authHeaders = await buildAuthHeaders('clinician');
-      const sessionRes = await fetch(`/api/clinician/session/${patient.session_id}`, {
-        headers: authHeaders,
-      });
-      if (sessionRes.ok && isMountedRef.current) {
-        await sessionRes.json();
-      }
-    } catch {
-      // Offline fallback
-    }
+    if (isStaticDemo) return;
+    const authHeaders = await buildAuthHeaders('clinician');
+    await safeFetchJson(`/api/clinician/session/${patient.session_id}`, {
+      headers: authHeaders,
+    });
   };
 
   const handleAcknowledgeVeto = (sessionId: string) => {
@@ -914,24 +914,19 @@ export function ClinicianQueueView({
   const handlePagePatientWhatsApp = async (patient: EnrichedQueueItem) => {
     setPagingSessionId(patient.session_id);
 
-    let isApiSuccess = false;
-    try {
-      const headers = await buildAuthHeaders('clinician', {
-        'Content-Type': 'application/json',
-      });
-      const res = await fetch('/api/clinician/queue/page-patient', {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({
-          session_id: patient.session_id,
-          phone_number: patient.phone_number || 'Unavailable (Synthetic)',
-          turns_ahead: 0,
-        }),
-      });
-      isApiSuccess = res.ok;
-    } catch {
-      isApiSuccess = false;
-    }
+    const headers = await buildAuthHeaders('clinician', {
+      'Content-Type': 'application/json',
+    });
+    const res = await safeFetchJson('/api/clinician/queue/page-patient', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        session_id: patient.session_id,
+        phone_number: patient.phone_number || 'Unavailable (Synthetic)',
+        turns_ahead: 0,
+      }),
+    });
+    const isApiSuccess = res.ok;
 
     if (!isMountedRef.current) return;
     setPagingSessionId(null);
@@ -1094,13 +1089,9 @@ export function ClinicianQueueView({
   const handlePingIntegration = async (integrationId: string) => {
     setPingingIntegrationId(integrationId);
     const start = performance.now();
-    let isOk = true;
-    try {
-      const res = await fetch('/api/health');
-      if (!res.ok) isOk = false;
-    } catch {
-      isOk = false;
-    }
+    const res = await safeFetchJson<{ status?: string }>('/api/health');
+    const isOk = res.ok && res.data?.status === 'ok';
+    if (isOk) clearAuthEndpointOffline();
     const realLatency = Math.max(8, Math.round(performance.now() - start));
     if (!isMountedRef.current) return;
 
@@ -1117,9 +1108,9 @@ export function ClinicianQueueView({
     setToastMessage({
       id: getNextToastId(),
       type: isOk ? 'success' : 'warning',
-      title: isOk ? 'Local boundary check successful' : 'Local backend unavailable',
-      detail: `${target?.title || 'Local flow'} checked the local backend: ${
-        isOk ? 'HTTP 200 OK' : 'HTTP Warning'
+      title: isOk ? 'Local boundary check successful' : 'Local backend unavailable (Static Demo)',
+      detail: `${target?.title || 'Local flow'} checked the backend: ${
+        isOk ? 'HTTP 200 OK' : 'Offline / Paused'
       } (${realLatency}ms). No external provider was contacted.`,
     });
   };
@@ -1178,51 +1169,57 @@ export function ClinicianQueueView({
 
   const fetchResourceStatus = useCallback(async () => {
     setIsLoadingResources(true);
+    const applyOfflineResources = () => {
+      if (!isMountedRef.current) return;
+      setIsStaticDemo(true);
+      setResourceStatus({
+        resus_bays: [
+          {
+            bay_id: 'RESUS-BAY-01',
+            is_occupied: true,
+            assigned_session_id: '00000000-0000-0000-0000-000000000001',
+          },
+          { bay_id: 'RESUS-BAY-02', is_occupied: false, assigned_session_id: null },
+          { bay_id: 'RESUS-BAY-03', is_occupied: false, assigned_session_id: null },
+          { bay_id: 'RESUS-BAY-04', is_occupied: false, assigned_session_id: null },
+        ],
+        isolation_rooms: [
+          {
+            room_id: 'ISO-ROOM-01',
+            is_occupied: false,
+            precaution: 'AIRBORNE_CONTACT',
+            assigned_session_id: null,
+          },
+          {
+            room_id: 'ISO-ROOM-02',
+            is_occupied: false,
+            precaution: 'AIRBORNE_CONTACT',
+            assigned_session_id: null,
+          },
+        ],
+        active_porters: [
+          {
+            ticket_id: 'PORTER-1042',
+            session_id: '00000000-0000-0000-0000-000000000001',
+            status: 'DISPATCHED',
+            created_at: new Date().toISOString(),
+          },
+        ],
+        total_resus_occupied: 1,
+        total_isolation_occupied: 0,
+        total_active_porters: 1,
+      });
+    };
+
     try {
       const res = await getResourcesStatusApiResourcesStatusGet();
-      if (res.data && isMountedRef.current) {
+      if (hasJsonData(res) && isMountedRef.current) {
         setResourceStatus(res.data);
+      } else {
+        applyOfflineResources();
       }
     } catch {
-      if (isMountedRef.current) {
-        setResourceStatus({
-          resus_bays: [
-            {
-              bay_id: 'RESUS-BAY-01',
-              is_occupied: true,
-              assigned_session_id: '00000000-0000-0000-0000-000000000001',
-            },
-            { bay_id: 'RESUS-BAY-02', is_occupied: false, assigned_session_id: null },
-            { bay_id: 'RESUS-BAY-03', is_occupied: false, assigned_session_id: null },
-            { bay_id: 'RESUS-BAY-04', is_occupied: false, assigned_session_id: null },
-          ],
-          isolation_rooms: [
-            {
-              room_id: 'ISO-ROOM-01',
-              is_occupied: false,
-              precaution: 'AIRBORNE_CONTACT',
-              assigned_session_id: null,
-            },
-            {
-              room_id: 'ISO-ROOM-02',
-              is_occupied: false,
-              precaution: 'AIRBORNE_CONTACT',
-              assigned_session_id: null,
-            },
-          ],
-          active_porters: [
-            {
-              ticket_id: 'PORTER-1042',
-              session_id: '00000000-0000-0000-0000-000000000001',
-              status: 'DISPATCHED',
-              created_at: new Date().toISOString(),
-            },
-          ],
-          total_resus_occupied: 1,
-          total_isolation_occupied: 0,
-          total_active_porters: 1,
-        });
-      }
+      applyOfflineResources();
     } finally {
       if (isMountedRef.current) {
         setIsLoadingResources(false);
@@ -1237,6 +1234,28 @@ export function ClinicianQueueView({
   const handleVerifyRxSafety = async () => {
     setIsVerifyingSafety(true);
     setOverrideError(null);
+    const applyOfflineRxReport = () => {
+      if (!isMountedRef.current) return;
+      setRxSafetyReport({
+        session_id: activeSelectedProfile.id,
+        is_safe: false,
+        severity: 'EVALUATION_UNAVAILABLE',
+        alerts: [
+          {
+            rule_id: 'RULE-OFFLINE-001',
+            severity: 'CAUTION',
+            title: 'CDS Service Unavailable Offline',
+            clinical_detail:
+              'CDS service unavailable offline. Automated interaction check could not run; manual clinician verification required.',
+            offending_agents: [],
+          },
+        ],
+        requires_override: true,
+        evaluated_at: new Date().toISOString(),
+        message: 'CDS service unavailable offline. Manual clinical verification required.',
+      });
+    };
+
     try {
       const sessId =
         activeSelectedProfile.id && isUUID(activeSelectedProfile.id)
@@ -1256,30 +1275,13 @@ export function ClinicianQueueView({
           symptoms_text: activeSelectedProfile.chief_complaint_breakdown.primary,
         },
       });
-      if (res.data && isMountedRef.current) {
+      if (hasJsonData(res) && isMountedRef.current) {
         setRxSafetyReport(res.data);
+      } else {
+        applyOfflineRxReport();
       }
     } catch {
-      if (isMountedRef.current) {
-        setRxSafetyReport({
-          session_id: activeSelectedProfile.id,
-          is_safe: false,
-          severity: 'EVALUATION_UNAVAILABLE',
-          alerts: [
-            {
-              rule_id: 'RULE-OFFLINE-001',
-              severity: 'CAUTION',
-              title: 'CDS Service Unavailable Offline',
-              clinical_detail:
-                'CDS service unavailable offline. Automated interaction check could not run; manual clinician verification required.',
-              offending_agents: [],
-            },
-          ],
-          requires_override: true,
-          evaluated_at: new Date().toISOString(),
-          message: 'CDS service unavailable offline. Manual clinical verification required.',
-        });
-      }
+      applyOfflineRxReport();
     } finally {
       if (isMountedRef.current) {
         setIsVerifyingSafety(false);
@@ -1295,25 +1297,29 @@ export function ClinicianQueueView({
         : activeSelectedProfile.id && isUUID(activeSelectedProfile.id)
         ? activeSelectedProfile.id
         : CANONICAL_DEMO_SESSION_ID;
+    const applyOfflineAudit = () => {
+      if (!isMountedRef.current) return;
+      setAuditChainVerification({
+        session_id: targetSessionId,
+        is_valid: false,
+        checked_events: 0,
+        genesis_hash: 'Unavailable (Offline)',
+        head_hash: 'Unavailable (Offline)',
+        broken_at_seq: null,
+        message: 'Audit chain verification service offline; integrity check unavailable.',
+      });
+    };
     try {
       const res = await verifyChainApiAuditVerifyChainSessionIdGet({
         path: { session_id: targetSessionId },
       });
-      if (res.data && isMountedRef.current) {
+      if (hasJsonData(res) && isMountedRef.current) {
         setAuditChainVerification(res.data);
+      } else {
+        applyOfflineAudit();
       }
     } catch {
-      if (isMountedRef.current) {
-        setAuditChainVerification({
-          session_id: targetSessionId,
-          is_valid: false,
-          checked_events: 0,
-          genesis_hash: 'Unavailable (Offline)',
-          head_hash: 'Unavailable (Offline)',
-          broken_at_seq: null,
-          message: 'Audit chain verification service offline; integrity check unavailable.',
-        });
-      }
+      applyOfflineAudit();
     } finally {
       if (isMountedRef.current) {
         setIsVerifyingChain(false);
@@ -1337,6 +1343,21 @@ export function ClinicianQueueView({
 
     setIsPushingERx(true);
     setOverrideError(null);
+    const applyOfflineERx = () => {
+      if (!isMountedRef.current) return;
+      const fallbackToken = `RX-MOCK-${Math.floor(1000 + Math.random() * 9000)}`;
+      setErxBadge({
+        pharmacy_token: fallbackToken,
+        linked_at: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      });
+      setToastMessage({
+        id: getNextToastId(),
+        type: 'warning',
+        title: 'Local e-Prescription preview (Offline fallback)',
+        detail: `Backend unavailable. Mock token ${fallbackToken} created in offline fallback mode. No external pharmacy was contacted.`,
+      });
+    };
+
     try {
       const sessId =
         activeSelectedProfile.id && isUUID(activeSelectedProfile.id)
@@ -1360,7 +1381,7 @@ export function ClinicianQueueView({
         },
       });
 
-      if (res.data && isMountedRef.current) {
+      if (hasJsonData(res) && isMountedRef.current) {
         setErxBadge({
           pharmacy_token: res.data.pharmacy_token,
           linked_at: new Date(res.data.linked_at).toLocaleTimeString([], {
@@ -1374,21 +1395,11 @@ export function ClinicianQueueView({
           title: 'Local e-Prescription preview created',
           detail: `Local mock token ${res.data.pharmacy_token} created. No ABHA, pharmacy, or external delivery request was made.`,
         });
+      } else {
+        applyOfflineERx();
       }
     } catch {
-      if (isMountedRef.current) {
-        const fallbackToken = `RX-MOCK-${Math.floor(1000 + Math.random() * 9000)}`;
-        setErxBadge({
-          pharmacy_token: fallbackToken,
-          linked_at: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        });
-        setToastMessage({
-          id: getNextToastId(),
-          type: 'warning',
-          title: 'Local e-Prescription preview (Offline fallback)',
-          detail: `Backend unavailable. Mock token ${fallbackToken} created in offline fallback mode. No external pharmacy was contacted.`,
-        });
-      }
+      applyOfflineERx();
     } finally {
       if (isMountedRef.current) {
         setIsPushingERx(false);
@@ -1549,9 +1560,13 @@ export function ClinicianQueueView({
                   Facility Occupancy &amp; Porter Telemetry
                 </span>
                 <span className="text-[10px] font-mono text-zinc-500 bg-zinc-100 px-2 py-0.5 rounded border border-zinc-200">
-                  /api/resources/status
+                  {isStaticDemo ? 'Static Demo · Local Simulated Telemetry' : '/api/resources/status'}
                 </span>
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    isStaticDemo ? 'bg-amber-500' : 'bg-emerald-500 animate-pulse'
+                  }`}
+                />
               </div>
               <p className="text-[11px] text-zinc-500">
                 Resuscitation Bay, Negative-Pressure Isolation &amp; Porter Dispatch Grid

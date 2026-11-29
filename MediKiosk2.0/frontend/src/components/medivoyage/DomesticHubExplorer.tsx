@@ -10,6 +10,7 @@ import {
   PhoneCall,
 } from 'lucide-react';
 import { IndiaMapSVG } from './IndiaMapSVG';
+import { safeFetchJson } from '../../utils/apiFallback';
 
 export interface DomesticHub {
   hub_id: string;
@@ -244,30 +245,33 @@ export const DomesticHubExplorer: React.FC<DomesticHubExplorerProps> = ({
   const [selectedSourceState, setSelectedSourceState] = useState<string>('WB');
 
   // Fetch live domestic hubs & corridors with graceful fallback to bundled seed data
+  const [isStaticDemo, setIsStaticDemo] = useState<boolean>(false);
+
   useEffect(() => {
     let isMounted = true;
     const fetchData = async () => {
-      try {
-        const [hubsRes, corridorsRes] = await Promise.allSettled([
-          fetch('/api/v1/medivoyage/public/domestic/hubs'),
-          fetch('/api/v1/medivoyage/public/domestic/corridors'),
-        ]);
-
-        if (hubsRes.status === 'fulfilled' && hubsRes.value.ok) {
-          const hubsData: DomesticHub[] = await hubsRes.value.json();
-          if (isMounted && hubsData.length > 0) setHubs(hubsData);
-        }
-        if (corridorsRes.status === 'fulfilled' && corridorsRes.value.ok) {
-          const corridorsData: TravelCorridor[] = await corridorsRes.value.json();
-          if (isMounted && corridorsData.length > 0) setCorridors(corridorsData);
-        }
-      } catch {
-        // Fallback seed data already set
+      const [hubsRes, corridorsRes] = await Promise.all([
+        safeFetchJson<DomesticHub[]>('/api/v1/medivoyage/public/domestic/hubs'),
+        safeFetchJson<TravelCorridor[]>('/api/v1/medivoyage/public/domestic/corridors'),
+      ]);
+      if (!isMounted) return;
+      if (hubsRes.ok && Array.isArray(hubsRes.data) && hubsRes.data.length > 0) {
+        setHubs(hubsRes.data);
       }
+      if (
+        corridorsRes.ok &&
+        Array.isArray(corridorsRes.data) &&
+        corridorsRes.data.length > 0
+      ) {
+        setCorridors(corridorsRes.data);
+      }
+      setIsStaticDemo(!hubsRes.ok || !corridorsRes.ok);
     };
 
-    fetchData();
-    return () => { isMounted = false; };
+    void fetchData();
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   // Guaranteed non-null currentHub
@@ -306,6 +310,11 @@ export const DomesticHubExplorer: React.FC<DomesticHubExplorerProps> = ({
               <span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-800 border border-sky-200">
                 Inter-State &amp; Global Patient Concierge
               </span>
+              {isStaticDemo && (
+                <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900 border border-amber-300">
+                  Static Demo · Local Corridor Seed
+                </span>
+              )}
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-zinc-950 mt-3 tracking-tight">
               भारत एवं वैश्विक चिकित्सा गलियारा · Medical Corridor Network

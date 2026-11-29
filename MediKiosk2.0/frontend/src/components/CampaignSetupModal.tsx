@@ -16,6 +16,11 @@ import {
 import { createCampaignApiCampaignsPost } from '../client/sdk.gen';
 import type { CampaignResponse } from '../client/types.gen';
 import { ModernModal } from './common/ModernModal';
+import {
+  extractJsonErrorDetail,
+  hasJsonData,
+  isLiveServerRejection,
+} from '../utils/apiFallback';
 
 export interface CampaignSetupModalProps {
   isOpen: boolean;
@@ -236,15 +241,14 @@ export const CampaignSetupModal: React.FC<CampaignSetupModalProps> = ({
 
     try {
       const res = await createCampaignApiCampaignsPost({ body: payload });
-      if (res.error) {
-        const detail = typeof res.error === 'object' && res.error !== null && 'detail' in res.error
-          ? String((res.error as { detail?: unknown }).detail)
-          : 'Server rejected campaign creation';
+      if (isLiveServerRejection(res.response, res.error)) {
+        const detail =
+          extractJsonErrorDetail(res.error) || 'Server rejected campaign creation';
         setValidationError(`${detail} / सर्वर पर अभियान निर्माण विफल रहा।`);
         setSubmitting(false);
         return;
       }
-      if (res.data) {
+      if (hasJsonData(res)) {
         created = res.data;
       } else {
         isOffline = true;

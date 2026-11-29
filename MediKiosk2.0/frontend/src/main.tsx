@@ -4,10 +4,18 @@ import './index.css';
 import App from './App.tsx';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { client } from './client/client.gen';
+import {
+  clearAuthEndpointOffline,
+  getApiBaseUrl,
+  isAuthEndpointOffline,
+  isBackendUnavailable,
+  isJsonContentType,
+  markAuthEndpointOffline,
+} from './utils/apiFallback';
 
 // Configure Hey-API client SDK base URL and JWT auth resolution
 client.setConfig({
-  baseUrl: import.meta.env.VITE_API_URL || '',
+  baseUrl: getApiBaseUrl(),
   auth: async () => {
     const existing = localStorage.getItem('medikiosk_token');
     if (existing && existing !== 'dev-token') {
@@ -24,22 +32,28 @@ client.setConfig({
         localStorage.removeItem('medikiosk_token');
       }
     }
+    if (isAuthEndpointOffline()) {
+      return import.meta.env.DEV ? 'dev-token' : '';
+    }
     try {
-      const apiUrl = import.meta.env.VITE_API_URL || '';
+      const apiUrl = getApiBaseUrl();
       const res = await fetch(`${apiUrl}/api/auth/kiosk-session`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ client_id: 'kiosk-main' }),
       });
-      if (res.ok) {
+      if (res.ok && isJsonContentType(res)) {
         const payload = (await res.json()) as { access_token?: string };
         if (payload.access_token) {
+          clearAuthEndpointOffline();
           localStorage.setItem('medikiosk_token', payload.access_token);
           return payload.access_token;
         }
+      } else if (isBackendUnavailable(res)) {
+        markAuthEndpointOffline();
       }
     } catch {
-      // Backend offline fallback handled gracefully
+      markAuthEndpointOffline();
     }
     return import.meta.env.DEV ? 'dev-token' : '';
   },

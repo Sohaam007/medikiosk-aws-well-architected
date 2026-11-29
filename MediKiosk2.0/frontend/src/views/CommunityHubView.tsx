@@ -31,6 +31,18 @@ import {
   upvoteHelpfulReviewApiCommunityReviewsReviewIdHelpfulPost,
 } from '../client/sdk.gen';
 import { ensureSessionToken } from '../utils/authToken';
+import {
+  extractJsonErrorDetail,
+  hasJsonData,
+  isBackendUnavailable,
+} from '../utils/apiFallback';
+import {
+  compareFallbackCorridor,
+  getFallbackHospitalDetail,
+  listFallbackHospitals,
+  submitFallbackReview,
+  upvoteFallbackReview,
+} from '../data/communityFallback';
 
 const CORRIDOR_LABELS: Record<CorridorCategory, string> = {
   kolkata_tertiary: 'Kolkata Tertiary Hub',
@@ -64,6 +76,7 @@ export const CommunityHubView: React.FC = () => {
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [isStaticDemo, setIsStaticDemo] = useState<boolean>(false);
 
   // Review submission form
   const [reviewerAlias, setReviewerAlias] = useState<string>('Caregiver Family');
@@ -96,6 +109,33 @@ export const CommunityHubView: React.FC = () => {
   const fetchHospitals = useCallback(async () => {
     setLoadingList(true);
     setErrorMsg(null);
+    const applyCatalog = (
+      hospitalsList: CommunityHospitalProfile[],
+      districtsList: string[],
+      staticMode: boolean,
+    ) => {
+      setHospitals(hospitalsList);
+      setIsStaticDemo(staticMode);
+      if (districtsList.length > 0 && districts.length === 0) {
+        setDistricts(districtsList);
+      }
+      if (hospitalsList.length > 0) {
+        setSelectedId((prev) =>
+          prev && hospitalsList.some((h) => h.hospital_id === prev)
+            ? prev
+            : hospitalsList[0].hospital_id,
+        );
+        const firstDistrict = hospitalsList.find(
+          (h) => h.corridor_category !== 'kolkata_tertiary',
+        );
+        const firstKolkata = hospitalsList.find(
+          (h) => h.corridor_category === 'kolkata_tertiary',
+        );
+        if (!districtCompareId && firstDistrict) setDistrictCompareId(firstDistrict.hospital_id);
+        if (!kolkataCompareId && firstKolkata) setKolkataCompareId(firstKolkata.hospital_id);
+      }
+    };
+
     try {
       const resp = await listCommunityHospitalsApiCommunityHospitalsGet({
         query: {
@@ -106,29 +146,34 @@ export const CommunityHubView: React.FC = () => {
           pmjay_only: pmjayOnly,
         },
       });
-      if (resp.data) {
-        setHospitals(resp.data.hospitals);
-        if (resp.data.districts && resp.data.districts.length > 0 && districts.length === 0) {
-          setDistricts(resp.data.districts);
-        }
-        if (resp.data.hospitals.length > 0) {
-          setSelectedId((prev) =>
-            prev && resp.data!.hospitals.some((h) => h.hospital_id === prev)
-              ? prev
-              : resp.data!.hospitals[0].hospital_id,
-          );
-          const firstDistrict = resp.data.hospitals.find(
-            (h) => h.corridor_category !== 'kolkata_tertiary',
-          );
-          const firstKolkata = resp.data.hospitals.find(
-            (h) => h.corridor_category === 'kolkata_tertiary',
-          );
-          if (!districtCompareId && firstDistrict) setDistrictCompareId(firstDistrict.hospital_id);
-          if (!kolkataCompareId && firstKolkata) setKolkataCompareId(firstKolkata.hospital_id);
-        }
+      if (hasJsonData(resp)) {
+        applyCatalog(resp.data.hospitals, resp.data.districts ?? [], false);
+        return;
       }
+      if (isBackendUnavailable(resp.response, resp.error, resp.data)) {
+        const fb = listFallbackHospitals({
+          district: selectedDistrict || undefined,
+          corridor_category: (corridorFilter as CorridorCategory) || undefined,
+          search: searchQuery.trim() || undefined,
+          swasthya_sathi_only: swasthyaSathiOnly,
+          pmjay_only: pmjayOnly,
+        });
+        applyCatalog(fb.hospitals, fb.districts ?? [], true);
+        return;
+      }
+      setErrorMsg(
+        extractJsonErrorDetail(resp.error) ||
+          'Unable to load hospital insights from backend API.',
+      );
     } catch {
-      setErrorMsg('Unable to load hospital insights from backend API.');
+      const fb = listFallbackHospitals({
+        district: selectedDistrict || undefined,
+        corridor_category: (corridorFilter as CorridorCategory) || undefined,
+        search: searchQuery.trim() || undefined,
+        swasthya_sathi_only: swasthyaSathiOnly,
+        pmjay_only: pmjayOnly,
+      });
+      applyCatalog(fb.hospitals, fb.districts ?? [], true);
     } finally {
       setLoadingList(false);
     }
@@ -154,13 +199,35 @@ export const CommunityHubView: React.FC = () => {
       const resp = await getCommunityHospitalDetailApiCommunityHospitalsHospitalIdGet({
         path: { hospital_id: hospitalId },
       });
-      if (resp.data) {
+      if (hasJsonData(resp)) {
         setSelectedHospital(resp.data.hospital);
         setReviews(resp.data.reviews);
         setSynthesis(resp.data.synthesis);
+        return;
       }
+      if (isBackendUnavailable(resp.response, resp.error, resp.data)) {
+        const fb = getFallbackHospitalDetail(hospitalId);
+        if (fb) {
+          setIsStaticDemo(true);
+          setSelectedHospital(fb.hospital);
+          setReviews(fb.reviews);
+          setSynthesis(fb.synthesis);
+          return;
+        }
+      }
+      setErrorMsg(
+        extractJsonErrorDetail(resp.error) || 'Failed to retrieve hospital review details.',
+      );
     } catch {
-      setErrorMsg('Failed to retrieve hospital review details.');
+      const fb = getFallbackHospitalDetail(hospitalId);
+      if (fb) {
+        setIsStaticDemo(true);
+        setSelectedHospital(fb.hospital);
+        setReviews(fb.reviews);
+        setSynthesis(fb.synthesis);
+      } else {
+        setErrorMsg('Failed to retrieve hospital review details.');
+      }
     } finally {
       setLoadingDetail(false);
     }
@@ -180,11 +247,33 @@ export const CommunityHubView: React.FC = () => {
           kolkata_hospital_id: kolkataCompareId || undefined,
         },
       });
-      if (resp.data) {
+      if (hasJsonData(resp)) {
         setComparison(resp.data);
+        return;
       }
+      if (isBackendUnavailable(resp.response, resp.error, resp.data)) {
+        const fb = compareFallbackCorridor(
+          districtCompareId || undefined,
+          kolkataCompareId || undefined,
+        );
+        if (fb) {
+          setIsStaticDemo(true);
+          setComparison(fb);
+          return;
+        }
+      }
+      setErrorMsg(extractJsonErrorDetail(resp.error) || 'Corridor comparison failed.');
     } catch {
-      setErrorMsg('Corridor comparison failed.');
+      const fb = compareFallbackCorridor(
+        districtCompareId || undefined,
+        kolkataCompareId || undefined,
+      );
+      if (fb) {
+        setIsStaticDemo(true);
+        setComparison(fb);
+      } else {
+        setErrorMsg('Corridor comparison failed.');
+      }
     }
   };
 
@@ -205,18 +294,41 @@ export const CommunityHubView: React.FC = () => {
       const resp = await refreshHospitalSynthesisApiCommunityHospitalsHospitalIdSynthesizePost({
         path: { hospital_id: selectedId },
       });
-      if (resp.data) {
+      if (hasJsonData(resp)) {
         setSynthesis(resp.data);
         setToastMsg(
           resp.data.generated_by === 'gemini-live'
             ? 'AI Decision Brief synthesized live via Gemini + Secrets Manager.'
             : 'Updated structured brief generated cleanly via deterministic engine.',
         );
-      } else {
-        setErrorMsg('Synthesis request rejected. Refresh your session and retry.');
+        return;
       }
+      if (isBackendUnavailable(resp.response, resp.error, resp.data)) {
+        const fb = getFallbackHospitalDetail(selectedId);
+        if (fb) {
+          setIsStaticDemo(true);
+          setSynthesis(fb.synthesis);
+          setToastMsg(
+            'Refreshed structured decision brief locally using the deterministic synthesis engine (Static Demo mode).',
+          );
+          return;
+        }
+      }
+      setErrorMsg(
+        extractJsonErrorDetail(resp.error) ||
+          'Synthesis request rejected. Refresh your session and retry.',
+      );
     } catch {
-      setErrorMsg('AI synthesis request failed.');
+      const fb = getFallbackHospitalDetail(selectedId);
+      if (fb) {
+        setIsStaticDemo(true);
+        setSynthesis(fb.synthesis);
+        setToastMsg(
+          'Refreshed structured decision brief locally using the deterministic synthesis engine (Static Demo mode).',
+        );
+      } else {
+        setErrorMsg('AI synthesis request failed.');
+      }
     } finally {
       setSynthesizing(false);
     }
@@ -228,11 +340,23 @@ export const CommunityHubView: React.FC = () => {
       const resp = await upvoteHelpfulReviewApiCommunityReviewsReviewIdHelpfulPost({
         path: { review_id: reviewId },
       });
-      if (resp.data) {
+      if (hasJsonData(resp)) {
         setReviews((prev) => prev.map((r) => (r.review_id === reviewId ? resp.data! : r)));
+        return;
+      }
+      if (isBackendUnavailable(resp.response, resp.error, resp.data)) {
+        const updated = upvoteFallbackReview(reviewId);
+        if (updated) {
+          setIsStaticDemo(true);
+          setReviews((prev) => prev.map((r) => (r.review_id === reviewId ? updated : r)));
+        }
       }
     } catch {
-      // Ignore duplicate / offline upvote errors cleanly
+      const updated = upvoteFallbackReview(reviewId);
+      if (updated) {
+        setIsStaticDemo(true);
+        setReviews((prev) => prev.map((r) => (r.review_id === reviewId ? updated : r)));
+      }
     }
   };
 
@@ -245,31 +369,56 @@ export const CommunityHubView: React.FC = () => {
     setSubmitting(true);
     setErrorMsg(null);
     setToastMsg(null);
+
+    const parsedOop = oopCostInr.trim() ? Math.max(0, Number(oopCostInr)) : undefined;
+    const reviewBody = {
+      reviewer_alias: reviewerAlias.trim() || 'Caregiver Family',
+      visit_month: visitMonth,
+      department: department.trim() || 'General Medicine',
+      overall_rating: overallRating,
+      wait_time_minutes: waitTimeMinutes,
+      hygiene_rating: hygieneRating,
+      billing_transparency_rating: billingTransparencyRating,
+      staff_respect_rating: staffRespectRating,
+      swasthya_sathi_honored: swasthyaSathiHonored,
+      pmjay_honored: pmjayHonored,
+      oop_cost_inr: Number.isFinite(parsedOop) ? parsedOop : undefined,
+      pros: pros.trim(),
+      cautions: cautions.trim(),
+      session_id:
+        attachLatestKioskSession && latestKioskSessionId ? latestKioskSessionId : undefined,
+      honeypot_website: honeypotWebsite,
+    };
+
+    const runOfflineSubmit = () => {
+      const outcome = submitFallbackReview(selectedId, reviewBody);
+      if (!outcome.ok) {
+        setErrorMsg(outcome.error);
+        return;
+      }
+      setIsStaticDemo(true);
+      setSelectedHospital(outcome.updated_hospital);
+      setReviews((prev) => [outcome.review, ...prev]);
+      setHospitals((prev) =>
+        prev.map((h) => (h.hospital_id === selectedId ? outcome.updated_hospital : h)),
+      );
+      setSynthesis((prev) =>
+        prev ? getFallbackHospitalDetail(selectedId)?.synthesis ?? prev : prev,
+      );
+      setPros('');
+      setCautions('');
+      setToastMsg(
+        `Saved in Static Demo browser storage (${outcome.review.verification_tier === 'verified_kiosk_visit' ? 'Kiosk-Verified Visit' : 'Anti-PII Vetted Contributor'}). Cloud persistence resumes when FastAPI backend is live.`,
+      );
+    };
+
     try {
       await ensureSessionToken('kiosk');
-      const parsedOop = oopCostInr.trim() ? Math.max(0, Number(oopCostInr)) : undefined;
       const resp = await submitCommunityReviewApiCommunityHospitalsHospitalIdReviewsPost({
         path: { hospital_id: selectedId },
-        body: {
-          reviewer_alias: reviewerAlias.trim() || 'Caregiver Family',
-          visit_month: visitMonth,
-          department: department.trim() || 'General Medicine',
-          overall_rating: overallRating,
-          wait_time_minutes: waitTimeMinutes,
-          hygiene_rating: hygieneRating,
-          billing_transparency_rating: billingTransparencyRating,
-          staff_respect_rating: staffRespectRating,
-          swasthya_sathi_honored: swasthyaSathiHonored,
-          pmjay_honored: pmjayHonored,
-          oop_cost_inr: Number.isFinite(parsedOop) ? parsedOop : undefined,
-          pros: pros.trim(),
-          cautions: cautions.trim(),
-          session_id:
-            attachLatestKioskSession && latestKioskSessionId ? latestKioskSessionId : undefined,
-          honeypot_website: honeypotWebsite,
-        },
+        body: reviewBody,
       });
-      if (resp.data) {
+      if (hasJsonData(resp)) {
         setSelectedHospital(resp.data.updated_hospital);
         setReviews((prev) => [resp.data!.review, ...prev]);
         setPros('');
@@ -278,13 +427,18 @@ export const CommunityHubView: React.FC = () => {
           `Saved review (${resp.data.review.verification_tier === 'verified_kiosk_visit' ? 'Kiosk-Verified Visit' : 'Anti-PII Vetted Contributor'}) and refreshed community trust score.`,
         );
         await fetchHospitals();
-      } else {
-        setErrorMsg(
-          'Submission rejected by anti-bot, duplicate-hash, or PHI privacy filter (never include phone numbers, Aadhaar, or ABHA IDs).',
-        );
+        return;
       }
+      if (isBackendUnavailable(resp.response, resp.error, resp.data)) {
+        runOfflineSubmit();
+        return;
+      }
+      setErrorMsg(
+        extractJsonErrorDetail(resp.error) ||
+          'Submission rejected by anti-bot, duplicate-hash, or PHI privacy filter (never include phone numbers, Aadhaar, or ABHA IDs).',
+      );
     } catch {
-      setErrorMsg('Could not submit review right now.');
+      runOfflineSubmit();
     } finally {
       setSubmitting(false);
     }
@@ -323,6 +477,20 @@ export const CommunityHubView: React.FC = () => {
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+        {isStaticDemo && (
+          <div
+            role="status"
+            className="rounded-2xl border border-amber-300 bg-amber-50/90 px-4 py-3 text-xs sm:text-sm font-semibold text-amber-950 flex flex-wrap items-center justify-between gap-2"
+          >
+            <span>
+              <strong>Static Demo · Backend Paused / Offline:</strong> Showing seeded West Bengal referral catalog (8 hospitals, 9 peer reports) &amp; deterministic corridor synthesis. Anti-PII review validation and helpful votes stay interactive in your browser.
+            </span>
+            <span className="rounded-full bg-amber-200/80 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-950">
+              Static Demo
+            </span>
+          </div>
+        )}
+
         {(errorMsg || toastMsg) && (
           <div
             role="status"

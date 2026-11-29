@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Camera, Upload, X, FileText, AlertTriangle, RotateCcw } from 'lucide-react';
 import { isUUID, CANONICAL_DEMO_SESSION_ID } from '../utils/uuid';
+import { isJsonContentType } from '../utils/apiFallback';
 
 export const DocumentScanner = ({
   sessionId,
@@ -158,7 +159,7 @@ export const DocumentScanner = ({
         body: formData,
       });
 
-      if (!response.ok) {
+      if (!response.ok || !isJsonContentType(response)) {
         throw new Error(`Upload failed with status ${response.status}`);
       }
 

@@ -43,6 +43,11 @@ import type {
   CampaignSyncRequest,
 } from '../client/types.gen';
 import { CampaignSetupModal } from './CampaignSetupModal';
+import {
+  extractJsonErrorDetail,
+  hasJsonData,
+  isLiveServerRejection,
+} from '../utils/apiFallback';
 import { ModernModal } from './common/ModernModal';
 
 export interface CampaignDashboardProps {
@@ -200,6 +205,7 @@ export const CampaignDashboard: React.FC<CampaignDashboardProps> = ({
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
+  const [isStaticDemo, setIsStaticDemo] = useState<boolean>(false);
 
   // Modals & Panels
   const [isSetupModalOpen, setIsSetupModalOpen] = useState<boolean>(false);
@@ -224,7 +230,9 @@ export const CampaignDashboard: React.FC<CampaignDashboardProps> = ({
     try {
       let fetchedCampaigns: CampaignResponse[] = [];
       const res = await listCampaignsApiCampaignsGet();
-      if (res.data?.campaigns && res.data.campaigns.length > 0) {
+      const liveAvailable = hasJsonData(res);
+      setIsStaticDemo(!liveAvailable);
+      if (liveAvailable && res.data.campaigns && res.data.campaigns.length > 0) {
         fetchedCampaigns = res.data.campaigns;
       }
 
@@ -253,7 +261,7 @@ export const CampaignDashboard: React.FC<CampaignDashboardProps> = ({
         }
       }
 
-      // If still empty (e.g. initial clean dev run), populate seed data
+      // If still empty (e.g. initial clean dev run or static demo), populate seed data
       if (mergedList.length === 0) {
         mergedList.push(...SEED_CAMPAIGNS);
       }
@@ -265,15 +273,7 @@ export const CampaignDashboard: React.FC<CampaignDashboardProps> = ({
 
       await Promise.all(
         mergedList.map(async (camp) => {
-          try {
-            const mRes = await getCampaignMetricsApiCampaignsCampaignIdMetricsGet({
-              path: { campaign_id: camp.campaign_id },
-            });
-            if (mRes.data) {
-              newMetricsMap[camp.campaign_id] = mRes.data;
-            }
-          } catch {
-            // Keep seed or fallback estimate
+          const ensureFallbackMetric = () => {
             if (!newMetricsMap[camp.campaign_id]) {
               newMetricsMap[camp.campaign_id] = {
                 campaign_id: camp.campaign_id,
@@ -286,13 +286,31 @@ export const CampaignDashboard: React.FC<CampaignDashboardProps> = ({
                 pending_sync_count: 0,
               };
             }
+          };
+
+          if (!liveAvailable) {
+            ensureFallbackMetric();
+            return;
+          }
+
+          try {
+            const mRes = await getCampaignMetricsApiCampaignsCampaignIdMetricsGet({
+              path: { campaign_id: camp.campaign_id },
+            });
+            if (hasJsonData(mRes)) {
+              newMetricsMap[camp.campaign_id] = mRes.data;
+            } else {
+              ensureFallbackMetric();
+            }
+          } catch {
+            ensureFallbackMetric();
           }
         })
       );
 
       setMetricsMap(newMetricsMap);
     } catch {
-      // Offline fallback
+      setIsStaticDemo(true);
       setCampaigns(SEED_CAMPAIGNS);
       setMetricsMap(SEED_METRICS);
     } finally {
@@ -365,17 +383,16 @@ export const CampaignDashboard: React.FC<CampaignDashboardProps> = ({
           path: { campaign_id: campaignId },
           body: { status: newStatus },
         });
-        if (res.error) {
-          const detail = typeof res.error === 'object' && res.error !== null && 'detail' in res.error
-            ? String((res.error as { detail?: unknown }).detail)
-            : 'Status transition rejected by server';
+        if (isLiveServerRejection(res.response, res.error)) {
+          const detail =
+            extractJsonErrorDetail(res.error) || 'Status transition rejected by server';
           setNotification({
             type: 'error',
             message: `${detail} / स्थिति परिवर्तन सर्वर द्वारा अस्वीकार कर दिया गया।`,
           });
           return;
         }
-        if (res.data?.status) {
+        if (hasJsonData(res) && res.data.status) {
           updatedStatus = res.data.status;
         }
       } catch {
@@ -426,7 +443,7 @@ export const CampaignDashboard: React.FC<CampaignDashboardProps> = ({
         const res = await exportCampaignManifestApiCampaignsCampaignIdExportManifestPost({
           path: { campaign_id: campaign.campaign_id },
         });
-        if (res.data) {
+        if (hasJsonData(res)) {
           manifestData = res.data as unknown as CampaignManifest;
         }
       } catch {
@@ -491,13 +508,12 @@ export const CampaignDashboard: React.FC<CampaignDashboardProps> = ({
         const res = await syncCampaignManifestApiCampaignsSyncManifestPost({
           body: req,
         });
-        if (res.error) {
-          const detail = typeof res.error === 'object' && res.error !== null && 'detail' in res.error
-            ? String((res.error as { detail?: unknown }).detail)
-            : 'Manifest validation rejected by server';
+        if (isLiveServerRejection(res.response, res.error)) {
+          const detail =
+            extractJsonErrorDetail(res.error) || 'Manifest validation rejected by server';
           throw new Error(detail);
         }
-        if (res.data?.synced_items_count !== undefined) {
+        if (hasJsonData(res) && res.data.synced_items_count !== undefined) {
           syncedCount = res.data.synced_items_count;
         }
       } catch (syncErr: unknown) {
@@ -725,8 +741,17 @@ export const CampaignDashboard: React.FC<CampaignDashboardProps> = ({
               <span>Offline-First Field Engine / ग्रामीण स्वास्थ्य शिविर</span>
             </span>
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-800 border border-slate-300">
-              <Wifi className="w-3 h-3 text-emerald-600" />
-              <span>Cryptographic Sync Ready</span>
+              {isStaticDemo ? (
+                <>
+                  <WifiOff className="w-3 h-3 text-amber-600" />
+                  <span>Static Demo · Offline Storage</span>
+                </>
+              ) : (
+                <>
+                  <Wifi className="w-3 h-3 text-emerald-600" />
+                  <span>Cryptographic Sync Ready</span>
+                </>
+              )}
             </span>
           </div>
 

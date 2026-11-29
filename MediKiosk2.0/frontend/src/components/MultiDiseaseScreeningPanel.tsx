@@ -1,5 +1,6 @@
 import React, { useState, useId, useEffect, useRef } from 'react';
 import { buildAuthHeaders } from '../utils/authToken';
+import { isJsonContentType } from '../utils/apiFallback';
 import {
   HeartPulse,
   Activity,
@@ -1844,7 +1845,7 @@ export const MultiDiseaseScreeningPanel: React.FC<MultiDiseaseScreeningPanelProp
         throw new Error('Authentication required for screening API');
       }
 
-      if (res.ok) {
+      if (res.ok && isJsonContentType(res)) {
         const data = await res.json();
         const apiScore = data.risk?.prob ?? data.risk_score ?? data.cad?.prob;
         if (apiScore !== undefined) {

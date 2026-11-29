@@ -28,6 +28,7 @@ import {
   type EcgRhythm,
 } from '../utils/ecgWaveform';
 import { INDIA_SVG_MAP } from './medivoyage/indiaMapData';
+import { clearAuthEndpointOffline, safeFetchJson } from '../utils/apiFallback';
 import { GuidedDemoTheater } from './demo/GuidedDemoTheater';
 
 interface LandingPageProps {
@@ -566,22 +567,26 @@ export function LandingPage({
     database?: string;
     storage?: string;
   } | null>(null);
+  const [healthChecked, setHealthChecked] = useState<boolean>(false);
 
   useEffect(() => {
     let active = true;
-    fetch('/api/health')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (active && data) {
+    safeFetchJson<{ status?: string; database?: string; storage?: string }>('/api/health')
+      .then((res) => {
+        if (!active) return;
+        if (res.ok && res.data?.status === 'ok') {
+          clearAuthEndpointOffline();
           setCloudHealth({
-            status: String(data.status || 'ok'),
-            database: data.database ? String(data.database) : undefined,
-            storage: data.storage ? String(data.storage) : undefined,
+            status: String(res.data.status || 'ok'),
+            database: res.data.database ? String(res.data.database) : undefined,
+            storage: res.data.storage ? String(res.data.storage) : undefined,
           });
+        } else {
+          setCloudHealth(null);
         }
       })
-      .catch(() => {
-        // Offline / preview fallback
+      .finally(() => {
+        if (active) setHealthChecked(true);
       });
     return () => {
       active = false;
@@ -659,6 +664,8 @@ export function LandingPage({
                 <span>
                   {cloudHealth?.status === 'ok'
                     ? `Live Cloud API Healthy${cloudHealth.database ? ` · ${cloudHealth.database}` : ''}`
+                    : healthChecked
+                    ? 'Static Demo · AWS Backend Paused / Offline'
                     : 'Offline-Ready Edge Mode'}
                 </span>
               </div>

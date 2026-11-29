@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Mic,
   Send,
@@ -43,6 +44,12 @@ import { KioskStepperHeader } from '../components/KioskStepperHeader';
 import { KioskHowToUseModal } from '../components/KioskHowToUseModal';
 import { VitalsCapturePanel, type VitalsData, type NEWS2Result } from '../components/VitalsCapturePanel';
 import { HospitalWayfinderMap } from '../components/HospitalWayfinderMap';
+import {
+  extractJsonErrorDetail,
+  hasJsonData,
+  isAuthEndpointOffline,
+  isBackendUnavailable,
+} from '../utils/apiFallback';
 import { ThermalReceiptSlip } from '../components/ThermalReceiptSlip';
 import { BodyMapContainer } from '../components/BodyMapContainer';
 import { StandingOrdersCard } from '../components/StandingOrdersCard';
@@ -733,10 +740,17 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
     async function fetchCatalog() {
       try {
         const docRes = await listDoctorsApiDoctorsGet();
-        if (!ignore && docRes.data?.doctors && docRes.data.doctors.length > 0) {
-          setDoctors(docRes.data.doctors);
-          if (!selectedDoctorId) {
-            setSelectedDoctorId(docRes.data.doctors[0].doctor_id);
+        if (!ignore) {
+          if (hasJsonData(docRes) && docRes.data.doctors && docRes.data.doctors.length > 0) {
+            setDoctors(docRes.data.doctors);
+            if (!selectedDoctorId) {
+              setSelectedDoctorId(docRes.data.doctors[0].doctor_id);
+            }
+          } else {
+            setDoctors(SEED_DOCTORS);
+            if (!selectedDoctorId && SEED_DOCTORS.length > 0) {
+              setSelectedDoctorId(SEED_DOCTORS[0].doctor_id);
+            }
           }
         }
       } catch {
@@ -747,8 +761,12 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
 
       try {
         const pkgRes = await listPackagesApiPackagesGet();
-        if (!ignore && pkgRes.data?.packages && pkgRes.data.packages.length > 0) {
-          setPackages(pkgRes.data.packages);
+        if (!ignore) {
+          if (hasJsonData(pkgRes) && pkgRes.data.packages && pkgRes.data.packages.length > 0) {
+            setPackages(pkgRes.data.packages);
+          } else {
+            setPackages(SEED_PACKAGES);
+          }
         }
       } catch {
         if (!ignore) {
@@ -772,17 +790,55 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
     async function fetchOrders() {
       if ((currentStep === 'services' || currentStep === 'completed') && !standingOrders) {
         setIsLoadingStandingOrders(true);
-        try {
-          const symptomsSummary =
-            messages
-              .filter((m) => m.sender === 'patient')
-              .map((m) => m.text)
-              .join('. ') ||
-            inputText ||
-            detectedCategory ||
-            'general presentation';
+        const symptomsSummary =
+          messages
+            .filter((m) => m.sender === 'patient')
+            .map((m) => m.text)
+            .join('. ') ||
+          inputText ||
+          detectedCategory ||
+          'general presentation';
+        const targetSessionId = (sessionId && isUUID(sessionId)) ? sessionId : CANONICAL_DEMO_SESSION_ID;
 
-          const targetSessionId = (sessionId && isUUID(sessionId)) ? sessionId : CANONICAL_DEMO_SESSION_ID;
+        const buildOfflineStandingOrders = (): StandingOrderResponse => {
+          const isCardiac = /chest|heart|cardiac|bp|palpitation|breath/i.test(symptomsSummary);
+          return {
+            session_id: targetSessionId,
+            orders: isCardiac
+              ? [
+                  {
+                    code: 'ECG-01',
+                    name_en: '12-Lead Resting Electrocardiogram (ECG)',
+                    name_hi: '12-लीड ईसीजी (ECG)',
+                    urgency: 'STAT',
+                    bay_room: 'Cardiology Diagnostics Bay 1',
+                  },
+                  {
+                    code: 'LAB-TROP',
+                    name_en: 'Point-of-Care Troponin-I + Lipid Screen',
+                    name_hi: 'ट्रोपोनिन-I एवं लिपिड जांच',
+                    urgency: 'URGENT',
+                    bay_room: 'Fast-Track Phlebotomy Counter',
+                  },
+                ]
+              : [
+                  {
+                    code: 'LAB-CBC',
+                    name_en: 'Complete Blood Count (CBC) + RBS',
+                    name_hi: 'सीबीसी एवं रैंडम ब्लड शुगर जांच',
+                    urgency: 'ROUTINE',
+                    bay_room: 'Ground Floor Phlebotomy Bay 2',
+                  },
+                ],
+            clinical_rationale:
+              'Pre-visit standing triage workup generated locally while cloud backend is paused/offline.',
+            estimated_time_saved_minutes: 25,
+            requires_fasting: false,
+            message: 'Static Demo · Offline standing-order protocol active.',
+          };
+        };
+
+        try {
           const res = await evaluateStandingOrdersApiIntakeStandingOrdersPost({
             body: {
               session_id: targetSessionId,
@@ -790,11 +846,17 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
               age: parseInt(patientAge, 10) || 42,
             },
           });
-          if (!ignore && res.data) {
-            setStandingOrders(res.data);
+          if (!ignore) {
+            if (hasJsonData(res)) {
+              setStandingOrders(res.data);
+            } else {
+              setStandingOrders(buildOfflineStandingOrders());
+            }
           }
         } catch {
-          // Gracefully retain current state
+          if (!ignore) {
+            setStandingOrders(buildOfflineStandingOrders());
+          }
         } finally {
           if (!ignore) {
             setIsLoadingStandingOrders(false);
@@ -811,6 +873,10 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
   // Handle Wheelchair / Porter Dispatch Request (Wave 20)
   const handleRequestWheelchair = async () => {
     setIsRequestingWheelchair(true);
+    const assignFallbackPorter = () => {
+      const fallbackTicket = `PORTER-${Math.floor(1000 + Math.random() * 9000)}`;
+      setAllocatedPorterTicket(fallbackTicket);
+    };
     try {
       const currentSessionId = (sessionId && isUUID(sessionId)) ? sessionId : CANONICAL_DEMO_SESSION_ID;
       const symptomsSummary =
@@ -832,13 +898,14 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
         },
       });
 
-      if (res.data) {
+      if (hasJsonData(res)) {
         setAllocatedPorterTicket(res.data.porter_ticket_id || 'PORTER-0001');
         setAllocatedResource(res.data);
+      } else {
+        assignFallbackPorter();
       }
     } catch {
-      const fallbackTicket = `PORTER-${Math.floor(1000 + Math.random() * 9000)}`;
-      setAllocatedPorterTicket(fallbackTicket);
+      assignFallbackPorter();
     } finally {
       setIsRequestingWheelchair(false);
     }
@@ -852,6 +919,10 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
     }
     setIsIssuingCaregiverPass(true);
     setCaregiverPassError(null);
+    const issueFallbackPass = () => {
+      const fallbackPass = `CG-${Math.floor(1000 + Math.random() * 9000)}`;
+      setCaregiverPassId(fallbackPass);
+    };
     try {
       let clean = caregiverPhone.replace(/[^\d+]/g, '');
       if (!clean.startsWith('+')) {
@@ -868,12 +939,17 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
           caregiver_phone: clean,
         },
       });
-      if (res.data) {
+      if (hasJsonData(res)) {
         setCaregiverPassId(res.data.caregiver_pass_id);
+      } else if (isBackendUnavailable(res.response, res.error, res.data)) {
+        issueFallbackPass();
+      } else {
+        setCaregiverPassError(
+          extractJsonErrorDetail(res.error) || 'Please verify caregiver mobile number.',
+        );
       }
     } catch {
-      const fallbackPass = `CG-${Math.floor(1000 + Math.random() * 9000)}`;
-      setCaregiverPassId(fallbackPass);
+      issueFallbackPass();
     } finally {
       setIsIssuingCaregiverPass(false);
     }
@@ -899,19 +975,7 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
   // ABDM Scan & Share: Fetch dynamic QR code and token from backend
   const fetchAbdmQr = async () => {
     setIsAbdmScanning(true);
-    try {
-      const res = await generateAbdmQrApiAbdmGenerateQrGet({
-        query: {
-          kiosk_id: 'KIOSK-01',
-          session_id: (sessionId && isUUID(sessionId)) ? sessionId : undefined,
-        },
-      });
-      if (res.data) {
-        setAbdmToken(res.data.token);
-        setAbdmQrData(res.data.qr_code_data);
-        setAbdmExpiresAt(res.data.expires_at);
-      }
-    } catch {
+    const assignFallbackQr = () => {
       const fallbackToken = `ABDM-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
       setAbdmToken(fallbackToken);
       setAbdmQrData(
@@ -922,6 +986,23 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
           intent: 'ABHA_SCAN_AND_SHARE',
         })
       );
+    };
+    try {
+      const res = await generateAbdmQrApiAbdmGenerateQrGet({
+        query: {
+          kiosk_id: 'KIOSK-01',
+          session_id: (sessionId && isUUID(sessionId)) ? sessionId : undefined,
+        },
+      });
+      if (hasJsonData(res)) {
+        setAbdmToken(res.data.token);
+        setAbdmQrData(res.data.qr_code_data);
+        setAbdmExpiresAt(res.data.expires_at);
+      } else {
+        assignFallbackQr();
+      }
+    } catch {
+      assignFallbackQr();
     } finally {
       setIsAbdmScanning(false);
     }
@@ -945,7 +1026,12 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
 
   // Connect to ABDM SSE stream for instant demographic profile receipt
   useEffect(() => {
-    if (currentStep !== 'registration' || registrationMode !== 'scan_share' || !abdmToken) {
+    if (
+      currentStep !== 'registration' ||
+      registrationMode !== 'scan_share' ||
+      !abdmToken ||
+      isAuthEndpointOffline()
+    ) {
       return;
     }
 
@@ -1021,20 +1107,7 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
   // Simulate mobile ABHA app scan (testing CTA)
   const handleSimulateAbdmScan = async () => {
     if (!abdmToken) return;
-    try {
-      await abdmWebhookApiAbdmWebhookPost({
-        body: {
-          token: abdmToken,
-          session_id: (sessionId && isUUID(sessionId)) ? sessionId : undefined,
-          name: 'Riya Kapoor',
-          age: 38,
-          gender: 'Female',
-          abha_id: '91-8273-1928-3921',
-          phone_number: '+91 98765 11223',
-        },
-      });
-    } catch {
-      // Offline fallback simulation
+    const applySimulatedAbdmProfile = () => {
       setPatientName('Riya Kapoor');
       setPatientAge('38');
       setPatientGender('Female');
@@ -1051,6 +1124,25 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
         void handleStartSessionRef.current(true);
         abdmAdvanceTimerRef.current = null;
       }, 1500);
+    };
+
+    try {
+      const res = await abdmWebhookApiAbdmWebhookPost({
+        body: {
+          token: abdmToken,
+          session_id: (sessionId && isUUID(sessionId)) ? sessionId : undefined,
+          name: 'Riya Kapoor',
+          age: 38,
+          gender: 'Female',
+          abha_id: '91-8273-1928-3921',
+          phone_number: '+91 98765 11223',
+        },
+      });
+      if (!hasJsonData(res) || !abdmEventSourceRef.current) {
+        applySimulatedAbdmProfile();
+      }
+    } catch {
+      applySimulatedAbdmProfile();
     }
   };
 
@@ -1072,7 +1164,7 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
           tenant_id: 'aiia-delhi-01',
         },
       });
-      if (res.data?.session_id) {
+      if (hasJsonData(res) && res.data.session_id) {
         newSessionId = res.data.session_id;
       }
     } catch {
@@ -1113,7 +1205,9 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
           abha_number: abhaId || undefined,
         },
       });
-      if (res.data?.eligible !== false) {
+      if (hasJsonData(res)) {
+        setPmjayVerified(res.data.eligible !== false);
+      } else if (isBackendUnavailable(res.response, res.error, res.data)) {
         setPmjayVerified(true);
       }
     } catch {
@@ -1230,7 +1324,7 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
         },
       });
 
-      if (res.data) {
+      if (hasJsonData(res)) {
         const nextProgress = res.data.intake_progress || Math.min(0.4 + nextCount * 0.15, 0.85);
         const rawNextQuestion = res.data.next_question;
         const isBackendComplete =
@@ -1423,13 +1517,19 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
             },
           });
 
-          if (res.data?.text) {
+          if (hasJsonData(res) && res.data.text) {
             const transcribed = res.data.text;
             setLastTranscribedSnippet(transcribed);
             setInputText((prev) => (prev ? `${prev} ${transcribed}` : transcribed));
+          } else {
+            setAudioRecordingError(
+              'Voice transcription endpoint unavailable in static/offline mode. Please use browser speech or touch quick replies.',
+            );
           }
         } catch {
-          setAudioRecordingError('Failed to transcribe audio from backend. Please try typing or retry.');
+          setAudioRecordingError(
+            'Voice transcription endpoint unavailable in static/offline mode. Please use browser speech or touch quick replies.',
+          );
         } finally {
           setIsTranscribingAudio(false);
           setIsRecordingAudio(false);
@@ -3315,11 +3415,53 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
                   .filter((s: string) => s.length > 0)
                   .join('\n\n');
                 if (summaries) {
+                  const applyOfflineReportAnalysis = () => {
+                    const offlineReport: ReportAnalysisResult = {
+                      report_id: `offline-rep-${Date.now()}`,
+                      report_date: new Date().toISOString().split('T')[0],
+                      extracted_analytes: [
+                        {
+                          analyte_key: 'systolic_lipid_screen',
+                          raw_name: 'Cardiometabolic Screen',
+                          raw_value: 1,
+                          raw_unit: 'panel',
+                          normalized_value: 1,
+                          normalized_unit: 'panel',
+                          severity: 'borderline',
+                          confidence: 0.85,
+                          report_source_text: summaries.slice(0, 140),
+                        },
+                      ],
+                      organ_findings: [
+                        {
+                          organ_id: 'heart',
+                          organ_name_en: 'Heart & Coronary Vessels',
+                          organ_name_hi: 'हृदय एवं कोरोनरी धमनियाँ',
+                          system: 'Cardiovascular',
+                          severity: 'borderline',
+                          associated_analytes: [],
+                          red_flag_alerts: [],
+                          specialist_routing: 'Cardiology / General Medicine',
+                          function_summary:
+                            'Correlated locally from uploaded prescription/lab summary (Static Demo offline analyzer).',
+                          doctor_questions: [
+                            'Review current BP medication timing and ECG baseline.',
+                          ],
+                        },
+                      ],
+                      affected_organ_ids: ['heart'],
+                      critical_veto_present: false,
+                      emergency_guidance: null,
+                      mean_confidence: 0.85,
+                    };
+                    setReportAnalysisResult(offlineReport);
+                  };
+
                   analyzeClinicalReportApiReportOrganAnalyzePost({
                     body: { text: summaries },
                   })
-                    .then((res: { data?: ReportAnalysisResult }) => {
-                      if (res.data) {
+                    .then((res) => {
+                      if (hasJsonData(res)) {
                         setReportAnalysisResult(res.data);
                         if (res.data.critical_veto_present) {
                           setTriagePriorityLevel('critical');
@@ -3329,10 +3471,12 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
                           );
                           setShowEmergencyModal(true);
                         }
+                      } else {
+                        applyOfflineReportAnalysis();
                       }
                     })
-                    .catch((err: unknown) => {
-                      console.error('Report analysis error:', err);
+                    .catch(() => {
+                      applyOfflineReportAnalysis();
                     });
                 }
               }}
@@ -4044,8 +4188,8 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
                   Compare District vs. Kolkata hospitals or publish a zero-PII verified visit report using this kiosk session.
                 </p>
               </div>
-              <a
-                href="/community"
+              <Link
+                to="/community"
                 onClick={() => {
                   if (sessionId) {
                     localStorage.setItem('medikiosk_last_session_id', sessionId);
@@ -4054,7 +4198,7 @@ export function KioskIntakeView({ onInspect3d, onOpenAssistant }: KioskIntakeVie
                 className="min-h-[48px] shrink-0 px-4 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5 transition"
               >
                 <span>Open Community Hub (/community)</span>
-              </a>
+              </Link>
             </div>
 
             {/* DPDP Walk-away Reset Button */}

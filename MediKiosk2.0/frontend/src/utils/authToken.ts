@@ -5,6 +5,14 @@
  * `/api/auth/clinician-preview` (role: clinician, when demo sandbox preview
  * is enabled) without embedding any API keys or signing secrets in JS.
  */
+import {
+  clearAuthEndpointOffline,
+  getApiBaseUrl,
+  isAuthEndpointOffline,
+  isBackendUnavailable,
+  isJsonContentType,
+  markAuthEndpointOffline,
+} from './apiFallback';
 
 const TOKEN_STORAGE_KEYS = {
   kiosk: 'medikiosk_token',
@@ -36,8 +44,12 @@ export async function ensureSessionToken(mode: 'kiosk' | 'clinician' = 'kiosk'):
     return existing;
   }
 
+  if (isAuthEndpointOffline()) {
+    return import.meta.env.DEV ? 'dev-token' : '';
+  }
+
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || '';
+    const apiUrl = getApiBaseUrl();
     const res = await fetch(`${apiUrl}${ENDPOINTS[mode]}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -45,15 +57,18 @@ export async function ensureSessionToken(mode: 'kiosk' | 'clinician' = 'kiosk'):
         client_id: mode === 'clinician' ? 'clinician-console-web' : 'kiosk-main',
       }),
     });
-    if (res.ok) {
+    if (res.ok && isJsonContentType(res)) {
       const payload = (await res.json()) as { access_token?: string };
       if (payload.access_token) {
+        clearAuthEndpointOffline();
         window.localStorage.setItem(storageKey, payload.access_token);
         return payload.access_token;
       }
+    } else if (isBackendUnavailable(res)) {
+      markAuthEndpointOffline();
     }
   } catch {
-    // Graceful offline fallback handled by callers
+    markAuthEndpointOffline();
   }
 
   return import.meta.env.DEV ? 'dev-token' : '';

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Activity, ChevronRight, PhoneCall, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { ModernTooltip } from './common';
 
@@ -114,13 +115,23 @@ export function NanoBanner() {
 
         <div className="flex shrink-0 items-center gap-1">
           {current.actionHref ? (
-            <a
-              href={current.actionHref}
-              className="hidden min-h-[48px] items-center gap-1.5 rounded-xl bg-red-600 px-4 text-xs font-bold text-white shadow-sm transition hover:bg-red-700 active:bg-red-800 sm:inline-flex"
-            >
-              {current.actionText}
-              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            current.actionHref.startsWith('/') ? (
+              <Link
+                to={current.actionHref}
+                className="hidden min-h-[48px] items-center gap-1.5 rounded-xl bg-red-600 px-4 text-xs font-bold text-white shadow-sm transition hover:bg-red-700 active:bg-red-800 sm:inline-flex"
+              >
+                {current.actionText}
+                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            ) : (
+              <a
+                href={current.actionHref}
+                className="hidden min-h-[48px] items-center gap-1.5 rounded-xl bg-red-600 px-4 text-xs font-bold text-white shadow-sm transition hover:bg-red-700 active:bg-red-800 sm:inline-flex"
+              >
+                {current.actionText}
+                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            )
           ) : (
             <div className="hidden items-center sm:flex">
               {TICKER_ITEMS.map((item, index) => (

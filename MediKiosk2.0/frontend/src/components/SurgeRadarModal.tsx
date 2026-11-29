@@ -11,6 +11,72 @@ import {
 import { getSurgeRadarApiAnalyticsSurgeRadarGet } from '../client/sdk.gen';
 import type { SurgeRadarResponse } from '../client/types.gen';
 import { ModernModal, ModernTooltip } from './common';
+import { hasJsonData, isBackendUnavailable } from '../utils/apiFallback';
+
+function buildOfflineSurgeRadarData(): SurgeRadarResponse {
+  return {
+    timestamp: new Date().toISOString(),
+    total_active_intakes: 14,
+    vitals_escalation_rate: 18.2,
+    overall_surge_alert: false,
+    department_loads: [
+      {
+        department: 'general',
+        display_name: 'General Medicine OPD',
+        active_queue_count: 6,
+        predicted_wait_minutes: 45,
+      },
+      {
+        department: 'cardiology',
+        display_name: 'Cardiology & Chest Clinic',
+        active_queue_count: 4,
+        predicted_wait_minutes: 32,
+      },
+      {
+        department: 'pediatrics',
+        display_name: 'Paediatrics & Neonatology',
+        active_queue_count: 2,
+        predicted_wait_minutes: 15,
+      },
+      {
+        department: 'emergency',
+        display_name: 'Emergency & Resuscitation',
+        active_queue_count: 2,
+        predicted_wait_minutes: 8,
+      },
+    ],
+    syndromic_clusters: [
+      {
+        cluster_name: 'acute_respiratory',
+        display_title: 'Acute Respiratory / ILI (Influenza-like Illness)',
+        count_last_24h: 9,
+        threshold: 12,
+        surge_alert: false,
+      },
+      {
+        cluster_name: 'febrile_vector_dengue',
+        display_title: 'Febrile Vector-Borne (Dengue / Malaria)',
+        count_last_24h: 6,
+        threshold: 10,
+        surge_alert: false,
+      },
+      {
+        cluster_name: 'cardiac_chest_pain',
+        display_title: 'Acute Coronary / Severe Cardiac Chest Pain',
+        count_last_24h: 4,
+        threshold: 8,
+        surge_alert: false,
+      },
+      {
+        cluster_name: 'gastrointestinal',
+        display_title: 'Acute Gastrointestinal / Diarrheal Enteric',
+        count_last_24h: 3,
+        threshold: 15,
+        surge_alert: false,
+      },
+    ],
+  };
+}
 
 interface SurgeRadarModalProps {
   isOpen: boolean;
@@ -21,79 +87,28 @@ export const SurgeRadarModal: React.FC<SurgeRadarModalProps> = ({ isOpen, onClos
   const [data, setData] = useState<SurgeRadarResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const [isStaticDemo, setIsStaticDemo] = useState<boolean>(false);
 
   const fetchRadarData = async () => {
     setLoading(true);
     setError(null);
     try {
       const res = await getSurgeRadarApiAnalyticsSurgeRadarGet();
-      if (res.data) {
+      if (hasJsonData(res)) {
         setData(res.data);
+        setIsStaticDemo(false);
+        return;
       }
+      if (isBackendUnavailable(res.response, res.error, res.data)) {
+        setData(buildOfflineSurgeRadarData());
+        setIsStaticDemo(true);
+        return;
+      }
+      setData(buildOfflineSurgeRadarData());
+      setIsStaticDemo(true);
     } catch {
-      // Mock fallback for offline / development demo
-      setData({
-        timestamp: new Date().toISOString(),
-        total_active_intakes: 14,
-        vitals_escalation_rate: 18.2,
-        overall_surge_alert: false,
-        department_loads: [
-          {
-            department: 'general',
-            display_name: 'General Medicine OPD',
-            active_queue_count: 6,
-            predicted_wait_minutes: 45,
-          },
-          {
-            department: 'cardiology',
-            display_name: 'Cardiology & Chest Clinic',
-            active_queue_count: 4,
-            predicted_wait_minutes: 32,
-          },
-          {
-            department: 'pediatrics',
-            display_name: 'Paediatrics & Neonatology',
-            active_queue_count: 2,
-            predicted_wait_minutes: 15,
-          },
-          {
-            department: 'emergency',
-            display_name: 'Emergency & Resuscitation',
-            active_queue_count: 2,
-            predicted_wait_minutes: 8,
-          },
-        ],
-        syndromic_clusters: [
-          {
-            cluster_name: 'acute_respiratory',
-            display_title: 'Acute Respiratory / ILI (Influenza-like Illness)',
-            count_last_24h: 9,
-            threshold: 12,
-            surge_alert: false,
-          },
-          {
-            cluster_name: 'febrile_vector_dengue',
-            display_title: 'Febrile Vector-Borne (Dengue / Malaria)',
-            count_last_24h: 6,
-            threshold: 10,
-            surge_alert: false,
-          },
-          {
-            cluster_name: 'cardiac_chest_pain',
-            display_title: 'Acute Coronary / Severe Cardiac Chest Pain',
-            count_last_24h: 4,
-            threshold: 8,
-            surge_alert: false,
-          },
-          {
-            cluster_name: 'gastrointestinal',
-            display_title: 'Acute Gastrointestinal / Diarrheal Enteric',
-            count_last_24h: 3,
-            threshold: 15,
-            surge_alert: false,
-          },
-        ],
-      });
+      setData(buildOfflineSurgeRadarData());
+      setIsStaticDemo(true);
     } finally {
       setLoading(false);
     }
@@ -101,14 +116,14 @@ export const SurgeRadarModal: React.FC<SurgeRadarModalProps> = ({ isOpen, onClos
 
   useEffect(() => {
     if (isOpen) {
-      fetchRadarData();
+      void fetchRadarData();
     }
   }, [isOpen]);
 
   const modalFooter = (
     <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-3">
       <span className="text-[11px] text-zinc-500 font-medium tabular-nums">
-        k-Anonymous Zero-PHI Telemetry · Refreshed: {data?.timestamp?.slice(11, 19) || '--:--:--'} UTC
+        {isStaticDemo ? 'Static Demo · Cached Telemetry' : 'k-Anonymous Zero-PHI Telemetry'} · Refreshed: {data?.timestamp?.slice(11, 19) || '--:--:--'} UTC
       </span>
       <div className="flex items-center gap-2">
         <ModernTooltip content="Fetch real-time cluster telemetry" placement="top">

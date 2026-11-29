@@ -5,7 +5,7 @@
  * assets and provides resilient offline fallback for kiosk touch screens.
  */
 
-const CACHE_NAME = 'medikiosk-cache-v1';
+const CACHE_NAME = 'medikiosk-cache-v2';
 
 const STATIC_PRECACHE_URLS = [
   './',
@@ -16,6 +16,11 @@ const STATIC_PRECACHE_URLS = [
   './icon-192.png',
   './icon-512.png',
 ];
+
+function resolveScopedUrl(relPath) {
+  const scope = (self.registration && self.registration.scope) || self.location.href;
+  return new URL(relPath, scope).toString();
+}
 
 // Install Event: Pre-cache core shell resources
 self.addEventListener('install', (event) => {
@@ -63,6 +68,7 @@ self.addEventListener('fetch', (event) => {
   // 2. Bypass SSE live streams and WebSockets
   if (
     url.pathname.includes('/api/clinician/queue/live') ||
+    url.pathname.includes('/api/abdm/events') ||
     request.headers.get('accept')?.includes('text/event-stream')
   ) {
     return;
@@ -106,8 +112,8 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() => {
-          return caches.match('./index.html').then((fallback) => {
-            return fallback || caches.match('./');
+          return caches.match(resolveScopedUrl('./index.html')).then((fallback) => {
+            return fallback || caches.match(resolveScopedUrl('./'));
           });
         })
     );

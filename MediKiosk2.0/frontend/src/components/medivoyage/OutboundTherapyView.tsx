@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { PlaneTakeoff, Globe, ArrowRight } from 'lucide-react';
+import { safeFetchJson } from '../../utils/apiFallback';
 
 export interface CostRange {
   min_usd: number;
@@ -24,24 +25,68 @@ export interface OutboundTherapyViewProps {
   className?: string;
 }
 
+const FALLBACK_OUTBOUND_THERAPIES: OutboundTherapy[] = [
+  {
+    therapy_id: 'proton-beam-pediatric',
+    therapy_name: 'Advanced Pencil-Beam Scanning Proton Therapy',
+    category: 'proton_therapy',
+    destination_countries: ['US', 'DE', 'SG', 'JP'],
+    estimated_cost_range_usd: { min_usd: 65000, max_usd: 120000 },
+    not_available_in_india: false,
+    typical_wait_weeks: 2,
+    visa_requirement: 'Medical Treatment Category Visa',
+    description:
+      'Ultra-precise sub-millimeter proton radiation sparing healthy developing pediatric tissue in central nervous system malignancies.',
+    leading_centers: [
+      'MD Anderson Cancer Center (USA)',
+      'Heidelberg Ion-Beam Therapy Center (Germany)',
+      'National Cancer Centre Singapore (Singapore)',
+    ],
+  },
+  {
+    therapy_id: 'car-t-novel-trials',
+    therapy_name: 'Next-Gen Dual-Targeted CAR-T Cell Clinical Trials',
+    category: 'car_t_cell',
+    destination_countries: ['US', 'DE', 'IL'],
+    estimated_cost_range_usd: { min_usd: 150000, max_usd: 350000 },
+    not_available_in_india: true,
+    typical_wait_weeks: 4,
+    visa_requirement: 'Special Clinical Trial Entry Visa',
+    description:
+      'Investigational dual-antigen engineered autologous T-cells for refractory multiple myeloma and aggressive non-Hodgkin lymphomas.',
+    leading_centers: [
+      'Memorial Sloan Kettering (USA)',
+      'Charité - Universitätsmedizin Berlin (Germany)',
+      'Sheba Medical Center (Israel)',
+    ],
+  },
+];
+
 export const OutboundTherapyView: React.FC<OutboundTherapyViewProps> = ({
   className = '',
 }) => {
-  const [therapies, setTherapies] = useState<OutboundTherapy[]>([]);
+  const [therapies, setTherapies] = useState<OutboundTherapy[]>(FALLBACK_OUTBOUND_THERAPIES);
+  const [isStaticDemo, setIsStaticDemo] = useState<boolean>(false);
 
   useEffect(() => {
+    let active = true;
     const fetchTherapies = async () => {
-      try {
-        const res = await fetch('/api/v1/medivoyage/public/outbound/therapies');
-        if (res.ok) {
-          const data: OutboundTherapy[] = await res.json();
-          setTherapies(data);
-        }
-      } catch (err) {
-        console.error('Failed to load outbound therapies:', err);
+      const res = await safeFetchJson<OutboundTherapy[]>(
+        '/api/v1/medivoyage/public/outbound/therapies',
+      );
+      if (!active) return;
+      if (res.ok && Array.isArray(res.data) && res.data.length > 0) {
+        setTherapies(res.data);
+        setIsStaticDemo(false);
+      } else {
+        setTherapies(FALLBACK_OUTBOUND_THERAPIES);
+        setIsStaticDemo(true);
       }
     };
-    fetchTherapies();
+    void fetchTherapies();
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (
@@ -56,6 +101,11 @@ export const OutboundTherapyView: React.FC<OutboundTherapyViewProps> = ({
           <span className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-800 border border-zinc-200">
             Next-Gen Oncology & Rare Disease
           </span>
+          {isStaticDemo && (
+            <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900 border border-amber-300">
+              Static Demo · Local Referral Catalog
+            </span>
+          )}
         </div>
         <h2 className="text-2xl sm:text-3xl font-black text-zinc-950 mt-3 tracking-tight">
           Advanced Global Therapies & Clinical Trials

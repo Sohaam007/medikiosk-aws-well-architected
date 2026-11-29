@@ -57,7 +57,7 @@ export async function createHeartRenderer(options?: {
           gpuRenderer.toneMapping = THREE.ACESFilmicToneMapping;
           gpuRenderer.toneMappingExposure = 1.18;
           gpuRenderer.shadowMap.enabled = true;
-          gpuRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+          gpuRenderer.shadowMap.type = THREE.PCFShadowMap;
 
           let deviceLostCb: ((reason: string) => void) | null = null;
           gpuRenderer.onDeviceLost = (info) => {
@@ -110,7 +110,7 @@ export async function createHeartRenderer(options?: {
   glRenderer.toneMappingExposure = 1.18;
   glRenderer.localClippingEnabled = true;
   glRenderer.shadowMap.enabled = true;
-  glRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  glRenderer.shadowMap.type = THREE.PCFShadowMap;
 
   return {
     backend: 'WebGL2',

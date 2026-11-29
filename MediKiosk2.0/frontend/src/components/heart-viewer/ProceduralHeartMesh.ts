@@ -330,7 +330,8 @@ export class ProceduralHeartMesh {
   private pulmonaryCuspLeft: THREE.Group | null = null;
   private pulmonaryCuspRight: THREE.Group | null = null;
   private isCutawayActive: boolean = false;
-  private cutawayClippingPlane: THREE.Plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0.06);
+  // Normal points posteriorly (-Z) so the anterior (+Z) wall facing the camera is sliced away
+  private cutawayClippingPlane: THREE.Plane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.16);
   private currentValveState = {
     mitralOpen: true,
     aorticOpen: false,
@@ -368,8 +369,10 @@ export class ProceduralHeartMesh {
     this.rootGroup.name = 'ProceduralHeartRoot';
     this.rootClipGroup = createClippingAwareGroup('HeartRootClippingGroup');
     this.exteriorClipGroup = createClippingAwareGroup('HeartExteriorClippingGroup');
-    this.rootClipGroup.add(this.exteriorClipGroup);
+    // Keep as sibling ClippingGroups under rootGroup so Three.js WebGPU ClippingContext
+    // updates cacheKey independently when either Slice or Cutaway toggles dynamically.
     this.rootGroup.add(this.rootClipGroup);
+    this.rootGroup.add(this.exteriorClipGroup);
 
     this.subMeshMap = new Map();
     this.materialsMap = new Map();
@@ -450,23 +453,25 @@ export class ProceduralHeartMesh {
       bumpMap = this.textures.adiposeBump;
     }
 
-    const mat = new THREE.MeshPhysicalMaterial({
+    const matParams: THREE.MeshPhysicalMaterialParameters = {
       color: new THREE.Color(baseColorHex),
-      map: colorMap ?? undefined,
       roughness,
-      roughnessMap: roughnessMap ?? undefined,
       metalness: 0.02,
       clearcoat,
       clearcoatRoughness,
       reflectivity: 0.44,
       ior: 1.40,
       side: THREE.DoubleSide,
-      bumpMap: bumpMap ?? undefined,
       bumpScale,
       sheen,
       sheenColor: new THREE.Color(sheenColorHex),
       sheenRoughness: 0.56,
-    });
+    };
+    if (colorMap) matParams.map = colorMap;
+    if (roughnessMap) matParams.roughnessMap = roughnessMap;
+    if (bumpMap) matParams.bumpMap = bumpMap;
+
+    const mat = new THREE.MeshPhysicalMaterial(matParams);
 
     return mat;
   }
@@ -2647,40 +2652,38 @@ export class ProceduralHeartMesh {
     }
   }
 
-  /**
-   * Set dynamic axial cross-section clipping plane (WebGL2 materials + WebGPU ClippingGroup)
-   */
-  public setClippingPlanePosition(position: number | null) {
-    if (position === null) {
-      this.rootClipGroup.clippingPlanes = [];
-      for (const materials of this.materialsMap.values()) {
-        for (const mat of materials) {
-          mat.clippingPlanes = this.isCutawayActive ? [this.cutawayClippingPlane] : [];
-          mat.needsUpdate = true;
-        }
+  private syncActiveClippingPlanes() {
+    this.rootClipGroup.clippingPlanes = this.clippingPlane ? [this.clippingPlane] : [];
+    const exteriorClipPlanes: THREE.Plane[] = [];
+    if (this.isCutawayActive) exteriorClipPlanes.push(this.cutawayClippingPlane);
+    if (this.clippingPlane) exteriorClipPlanes.push(this.clippingPlane);
+    this.exteriorClipGroup.clippingPlanes = exteriorClipPlanes;
+
+    const exteriorIds = new Set(['lv', 'rv', 'ra', 'la', 'coronary-circulation']);
+    for (const [structId, materials] of this.materialsMap.entries()) {
+      const planes: THREE.Plane[] = [];
+      if (this.isCutawayActive && exteriorIds.has(structId)) {
+        planes.push(this.cutawayClippingPlane);
       }
-    } else {
-      if (!this.clippingPlane) {
-        this.clippingPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), position);
-      } else {
-        this.clippingPlane.constant = position;
+      if (this.clippingPlane) {
+        planes.push(this.clippingPlane);
       }
-      this.rootClipGroup.clippingPlanes = [this.clippingPlane];
-      for (const materials of this.materialsMap.values()) {
-        for (const mat of materials) {
-          mat.clippingPlanes = [this.clippingPlane];
-          mat.clipShadows = true;
-          mat.needsUpdate = true;
-        }
+      for (const mat of materials) {
+        mat.clippingPlanes = planes;
+        mat.clipShadows = true;
+        mat.needsUpdate = true;
       }
     }
 
     if (this.customGlbGroup) {
+      const glbPlanes: THREE.Plane[] = [];
+      if (this.isCutawayActive) glbPlanes.push(this.cutawayClippingPlane);
+      if (this.clippingPlane) glbPlanes.push(this.clippingPlane);
       this.customGlbGroup.traverse((child) => {
         if (child instanceof THREE.Mesh && child.material) {
           const mats = Array.isArray(child.material) ? child.material : [child.material];
           for (const mat of mats) {
-            mat.clippingPlanes = position === null ? (this.isCutawayActive ? [this.cutawayClippingPlane] : []) : [this.clippingPlane!];
+            mat.clippingPlanes = glbPlanes;
             mat.clipShadows = true;
             mat.needsUpdate = true;
           }
@@ -2690,41 +2693,26 @@ export class ProceduralHeartMesh {
   }
 
   /**
+   * Set dynamic axial cross-section clipping plane (WebGL2 materials + WebGPU ClippingGroup)
+   */
+  public setClippingPlanePosition(position: number | null) {
+    if (position === null) {
+      this.clippingPlane = null;
+    } else if (!this.clippingPlane) {
+      this.clippingPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), position);
+    } else {
+      this.clippingPlane.constant = position;
+    }
+    this.syncActiveClippingPlanes();
+  }
+
+  /**
    * Set dedicated bisected half-heart cutaway mode with live valve action
    * Syncs both WebGL2 material clippingPlanes and WebGPU ClippingGroup.
    */
   public setCutawayMode(active: boolean) {
     this.isCutawayActive = active;
-    this.exteriorClipGroup.clippingPlanes = active ? [this.cutawayClippingPlane] : [];
-
-    const exteriorStructures = ['lv', 'rv', 'ra', 'la', 'coronary-circulation'];
-    for (const structId of exteriorStructures) {
-      const mats = this.materialsMap.get(structId);
-      if (mats) {
-        for (const mat of mats) {
-          mat.clippingPlanes = active
-            ? [this.cutawayClippingPlane]
-            : this.clippingPlane
-              ? [this.clippingPlane]
-              : [];
-          mat.clipShadows = true;
-          mat.needsUpdate = true;
-        }
-      }
-    }
-
-    if (this.customGlbGroup) {
-      this.customGlbGroup.traverse((child) => {
-        if (child instanceof THREE.Mesh && child.material) {
-          const mats = Array.isArray(child.material) ? child.material : [child.material];
-          for (const mat of mats) {
-            mat.clippingPlanes = active ? [this.cutawayClippingPlane] : [];
-            mat.clipShadows = true;
-            mat.needsUpdate = true;
-          }
-        }
-      });
-    }
+    this.syncActiveClippingPlanes();
 
     if (this.valvesGroup) {
       this.valvesGroup.visible = true;
@@ -2746,12 +2734,20 @@ export class ProceduralHeartMesh {
     const loader = new GLTFLoader();
     let arrayBuffer: ArrayBuffer;
 
+    const isGlbBuffer = (buf: ArrayBuffer): boolean => {
+      if (buf.byteLength < 12) return false;
+      const magic = new DataView(buf).getUint32(0, true);
+      return magic === 0x46546c67; // 'glTF'
+    };
+
     if (fileOrUrl instanceof File) {
       arrayBuffer = await fileOrUrl.arrayBuffer();
     } else {
       const candidates = [
         fileOrUrl,
-        typeof window !== 'undefined' ? `${window.location.origin}${fileOrUrl}` : fileOrUrl,
+        typeof window !== 'undefined'
+          ? `${window.location.origin}${fileOrUrl.startsWith('/') ? '' : '/'}${fileOrUrl}`
+          : fileOrUrl,
         fileOrUrl.startsWith('/') ? fileOrUrl.slice(1) : `/${fileOrUrl}`,
         `./${fileOrUrl.replace(/^\//, '')}`,
       ];
@@ -2762,8 +2758,12 @@ export class ProceduralHeartMesh {
         try {
           const res = await fetch(candidate);
           if (res.ok) {
-            loadedBuf = await res.arrayBuffer();
-            break;
+            const buf = await res.arrayBuffer();
+            if (isGlbBuffer(buf)) {
+              loadedBuf = buf;
+              break;
+            }
+            lastErr = new Error(`Non-GLB response received from ${candidate}`);
           }
         } catch (e) {
           lastErr = e instanceof Error ? e : new Error(String(e));
@@ -2782,23 +2782,17 @@ export class ProceduralHeartMesh {
         '',
         (gltf) => {
           try {
-            if (this.customGlbGroup) {
-              this.exteriorClipGroup.remove(this.customGlbGroup);
-            }
-            this.disposeGlbOverlay();
-            this.customGlbGroup = gltf.scene;
-            this.customGlbGroup.name = 'CustomGlbHeart';
+            const rawScene = gltf.scene;
+            rawScene.name = 'CustomGlbHeart';
 
-            this.glbSubMeshMap.clear();
-            this.glbAllMeshes = [];
-            this.glbOriginalPositions.clear();
-            this.glbOriginalScales.clear();
-            this.glbOriginalRotations.clear();
-
+            const nextSubMeshMap = new Map<string, THREE.Object3D>();
+            const nextOrigPos = new Map<string, THREE.Vector3>();
+            const nextOrigScales = new Map<string, THREE.Vector3>();
+            const nextOrigRots = new Map<string, THREE.Euler>();
             const rawMeshes: THREE.Mesh[] = [];
 
             // Traverse GLTF scene, tag structureId, ensure DoubleSide, and cache nodes
-            this.customGlbGroup.traverse((child) => {
+            rawScene.traverse((child) => {
               const rawName = child.name.toLowerCase().replace(/_mesh$/, '');
               let matchedId: string | null = null;
 
@@ -2840,11 +2834,11 @@ export class ProceduralHeartMesh {
 
               if (matchedId) {
                 child.userData = { ...child.userData, structureId: matchedId };
-                if (!this.glbSubMeshMap.has(matchedId)) {
-                  this.glbSubMeshMap.set(matchedId, child);
-                  this.glbOriginalPositions.set(matchedId, child.position.clone());
-                  this.glbOriginalScales.set(matchedId, child.scale.clone());
-                  this.glbOriginalRotations.set(matchedId, child.rotation.clone());
+                if (!nextSubMeshMap.has(matchedId)) {
+                  nextSubMeshMap.set(matchedId, child);
+                  nextOrigPos.set(matchedId, child.position.clone());
+                  nextOrigScales.set(matchedId, child.scale.clone());
+                  nextOrigRots.set(matchedId, child.rotation.clone());
                 }
               }
 
@@ -2872,18 +2866,18 @@ export class ProceduralHeartMesh {
               }
             });
 
-            // Hide procedural submeshes when custom GLB is loaded
-            for (const group of this.subMeshMap.values()) {
-              group.visible = false;
-            }
-
             // Auto-center and normalize scale using dedicated wrapper pivot
-            this.customGlbGroup.updateMatrixWorld(true);
-            const box = new THREE.Box3().setFromObject(this.customGlbGroup);
+            rawScene.updateMatrixWorld(true);
+            const box = new THREE.Box3().setFromObject(rawScene);
             const center = box.getCenter(new THREE.Vector3());
             const size = box.getSize(new THREE.Vector3());
+            const maxDim = Math.max(size.x, size.y, size.z);
+            if (box.isEmpty() || !Number.isFinite(maxDim) || maxDim <= 0) {
+              throw new Error('GLB scene contains empty or non-finite geometry bounds');
+            }
 
             // Precompute radial explosion vectors for multi-part GLBs
+            const nextAllMeshes: GlbMeshExplodeEntry[] = [];
             const meshBox = new THREE.Box3();
             const meshCenter = new THREE.Vector3();
             for (const m of rawMeshes) {
@@ -2895,26 +2889,38 @@ export class ProceduralHeartMesh {
               } else {
                 dir.normalize();
               }
-              this.glbAllMeshes.push({
+              nextAllMeshes.push({
                 mesh: m,
                 origPos: m.position.clone(),
                 radialDir: dir,
               });
             }
 
+            if (this.customGlbGroup) {
+              this.exteriorClipGroup.remove(this.customGlbGroup);
+            }
+            this.disposeGlbOverlay();
+
+            this.glbSubMeshMap = nextSubMeshMap;
+            this.glbOriginalPositions = nextOrigPos;
+            this.glbOriginalScales = nextOrigScales;
+            this.glbOriginalRotations = nextOrigRots;
+            this.glbAllMeshes = nextAllMeshes;
+
+            // Hide procedural submeshes when custom GLB is loaded
+            for (const group of this.subMeshMap.values()) {
+              group.visible = false;
+            }
+
             const pivot = new THREE.Group();
             pivot.name = 'CustomGlbPivot';
-            pivot.add(this.customGlbGroup);
+            pivot.add(rawScene);
 
             if (Number.isFinite(center.x) && Number.isFinite(center.y) && Number.isFinite(center.z)) {
-              this.customGlbGroup.position.set(-center.x, -center.y, -center.z);
+              rawScene.position.set(-center.x, -center.y, -center.z);
             }
 
-            const maxDim = Math.max(size.x, size.y, size.z);
-            let fitScale = 1.0;
-            if (maxDim > 0 && Number.isFinite(maxDim)) {
-              fitScale = 2.45 / maxDim;
-            }
+            const fitScale = 2.45 / maxDim;
             pivot.scale.setScalar(fitScale);
             pivot.position.set(0, 0, 0);
 
@@ -2938,6 +2944,7 @@ export class ProceduralHeartMesh {
             if (this.glbAllMeshes.length <= 1) {
               this.buildGlbExplodeCutawayOverlay(this.activeGlbLocalBounds);
             }
+            this.syncActiveClippingPlanes();
             if (this.currentMode !== 'anatomical') {
               this.setVisualizationMode(this.currentMode);
             }

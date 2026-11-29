@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   Compass,
   Globe,
@@ -107,12 +107,12 @@ export const MediVoyageLanding: React.FC = () => {
               Compare District vs. Kolkata hospitals (OPD waits, Swasthya Sathi &amp; PM-JAY honor rates, and AI-synthesized family briefs).
             </p>
           </div>
-          <a
-            href="/community"
+          <Link
+            to="/community"
             className="min-h-[44px] shrink-0 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold inline-flex items-center justify-center transition"
           >
             Open /community Hub
-          </a>
+          </Link>
         </div>
 
         {/* Gateway Dynamic Views */}

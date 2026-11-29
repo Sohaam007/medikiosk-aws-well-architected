@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import CardiovascularHeartDiagram from './anatomy-overlays/CardiovascularHeartDiagram';
 import { AnatomicalHeartViewer } from './heart-viewer/AnatomicalHeartViewer';
+import { isJsonContentType } from '../utils/apiFallback';
 
 type VesselKey = 'LAD' | 'LCX' | 'RCA';
 
@@ -102,7 +103,9 @@ export function CardioVisionPanel({
           session_id: sessionId || undefined,
         }),
       });
-      if (!response.ok) throw new Error('screening service unavailable');
+      if (!response.ok || !isJsonContentType(response)) {
+        throw new Error('screening service unavailable');
+      }
       const data = (await response.json()) as ScreeningResult;
       setResult(data);
       setStatus('ready');
@@ -116,7 +119,7 @@ export function CardioVisionPanel({
           },
           body: JSON.stringify({ features, session_id: sessionId || undefined }),
         });
-        if (referralResponse.ok) {
+        if (referralResponse.ok && isJsonContentType(referralResponse)) {
           const referralBody = (await referralResponse.json()) as {
             recommendation: ReferralRecommendation;
           };

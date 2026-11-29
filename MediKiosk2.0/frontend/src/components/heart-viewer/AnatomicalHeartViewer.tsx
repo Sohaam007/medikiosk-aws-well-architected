@@ -92,7 +92,7 @@ export const AnatomicalHeartViewer: React.FC<AnatomicalHeartViewerProps> = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const threeCanvasRef = useRef<HTMLDivElement | null>(null);
 
-  // Model Source Mode: Fast LOD GLB (0.32 MB default), Beating GLB, Cut-Open Interior, ECG Telemetry, or 2D Views
+  // Model Source Mode: Photorealistic GLB (default), Beating Cut-Open GLB, Cutaway Valves, ECG Telemetry, or 2D Views
   const [modelMode, setModelMode] = useState<HeartModelMode>(initialModelMode);
   const isThreeJsMode = THREE_JS_MODES.has(modelMode);
 
@@ -141,7 +141,9 @@ export const AnatomicalHeartViewer: React.FC<AnatomicalHeartViewerProps> = ({
     );
   }
   const [isGlbActive, setIsGlbActive] = useState<boolean>(false);
+  const isGlbActiveRef = useRef<boolean>(false);
   const loadedGlbPathRef = useRef<string | null>(null);
+  const pendingGlbUrlRef = useRef<string | null>(null);
   const [calloutPins, setCalloutPins] = useState<CalloutPinScreenPos[]>([]);
 
   // Renderer Backend (WebGPU-first with automatic WebGL2 fallback)
@@ -185,7 +187,7 @@ export const AnatomicalHeartViewer: React.FC<AnatomicalHeartViewerProps> = ({
   const particlesRef = useRef<BloodFlowParticles | null>(null);
   const shadowMeshRef = useRef<THREE.Mesh | null>(null);
   const animFrameIdRef = useRef<number | null>(null);
-  const clockRef = useRef<THREE.Clock>(new THREE.Clock());
+  const lastFrameTimeRef = useRef<number>(0);
   const raycasterRef = useRef<THREE.Raycaster>(new THREE.Raycaster());
   const mouseRef = useRef<THREE.Vector2>(new THREE.Vector2());
   const cardiacPhaseRef = useRef<number>(0);
@@ -279,11 +281,16 @@ export const AnatomicalHeartViewer: React.FC<AnatomicalHeartViewerProps> = ({
       const targetUrl =
         nextMode === 'beating-heart-glb'
           ? `${basePrefix}/models/beating_heart.glb`
-          : `${basePrefix}/models/cardio_heart_lod1.glb`;
+          : `${basePrefix}/models/realistic_human_heart.glb`;
       if (loadedGlbPathRef.current !== targetUrl) {
+        pendingGlbUrlRef.current = targetUrl;
         setIsLoadingThree(true);
+      } else {
+        pendingGlbUrlRef.current = null;
       }
     } else {
+      pendingGlbUrlRef.current = null;
+      isGlbActiveRef.current = false;
       setIsGlbActive(false);
       setIsLoadingThree(false);
     }
@@ -291,33 +298,39 @@ export const AnatomicalHeartViewer: React.FC<AnatomicalHeartViewerProps> = ({
 
   // External highlight sync (push structure highlight to Three.js mesh)
   useEffect(() => {
+    if (!isThreeReady) return;
     heartMeshRef.current?.setHighlightedStructure(highlightedStructureId || null);
-  }, [highlightedStructureId]);
+  }, [highlightedStructureId, isThreeReady]);
 
   // View Mode Sync
   useEffect(() => {
+    if (!isThreeReady) return;
     heartMeshRef.current?.setVisualizationMode(viewMode);
-  }, [viewMode]);
+  }, [viewMode, isThreeReady]);
 
   // Exploded Dissection Sync
   useEffect(() => {
+    if (!isThreeReady) return;
     heartMeshRef.current?.setExplodedDissection(explodedAmount);
-  }, [explodedAmount]);
+  }, [explodedAmount, isThreeReady]);
 
   // Clipping Plane Sync
   useEffect(() => {
+    if (!isThreeReady) return;
     heartMeshRef.current?.setClippingPlanePosition(clippingPosition);
-  }, [clippingPosition]);
+  }, [clippingPosition, isThreeReady]);
 
   // Cutaway Sync
   useEffect(() => {
+    if (!isThreeReady) return;
     heartMeshRef.current?.setCutawayMode(isCutaway);
-  }, [isCutaway]);
+  }, [isCutaway, isThreeReady]);
 
   // Particle Visibility Sync
   useEffect(() => {
+    if (!isThreeReady) return;
     particlesRef.current?.setVisible(showParticles);
-  }, [showParticles]);
+  }, [showParticles, isThreeReady]);
 
   // Auto-resize Three.js renderer when toggling to any Three.js 3D mode
   useEffect(() => {
@@ -353,16 +366,19 @@ export const AnatomicalHeartViewer: React.FC<AnatomicalHeartViewerProps> = ({
     if (modelMode === 'beating-heart-glb') {
       targetGlbUrl = `${basePrefix}/models/beating_heart.glb`;
     } else if (modelMode === 'realistic-heart-glb') {
-      targetGlbUrl = `${basePrefix}/models/cardio_heart_lod1.glb`;
+      targetGlbUrl = `${basePrefix}/models/realistic_human_heart.glb`;
     }
 
     if (targetGlbUrl) {
       if (loadedGlbPathRef.current !== targetGlbUrl) {
+        pendingGlbUrlRef.current = targetGlbUrl;
         heartMeshRef.current
           .loadGlbModel(targetGlbUrl)
           .then(() => {
             if (cancelled || !heartMeshRef.current) return;
+            pendingGlbUrlRef.current = null;
             loadedGlbPathRef.current = targetGlbUrl;
+            isGlbActiveRef.current = true;
             setIsGlbActive(true);
             heartMeshRef.current.setCutawayMode(isCutawayRef.current);
             if (particlesRef.current) {
@@ -375,7 +391,11 @@ export const AnatomicalHeartViewer: React.FC<AnatomicalHeartViewerProps> = ({
           .catch((err) => {
             if (cancelled) return;
             console.warn(`Failed to load 3D GLB model from ${targetGlbUrl}:`, err);
+            pendingGlbUrlRef.current = null;
             loadedGlbPathRef.current = null;
+            isGlbActiveRef.current = false;
+            setIsGlbActive(false);
+            heartMeshRef.current?.restoreProceduralModel();
             if (heartMeshRef.current && particlesRef.current) {
               particlesRef.current.calibrateToBounds(heartMeshRef.current.getModelLocalBounds(), false);
             }
@@ -384,34 +404,52 @@ export const AnatomicalHeartViewer: React.FC<AnatomicalHeartViewerProps> = ({
             setIsLoadingThree(false);
           });
       } else {
+        pendingGlbUrlRef.current = null;
         fitCameraToHeart();
+        setIsLoadingThree(false);
       }
     } else if (modelMode === 'cutaway-valves') {
-      if (loadedGlbPathRef.current || isGlbActive) {
+      pendingGlbUrlRef.current = null;
+      if (loadedGlbPathRef.current || isGlbActiveRef.current) {
         heartMeshRef.current.restoreProceduralModel();
         loadedGlbPathRef.current = null;
+        isGlbActiveRef.current = false;
       }
       heartMeshRef.current.setCutawayMode(true);
       if (particlesRef.current) {
         particlesRef.current.calibrateToBounds(heartMeshRef.current.getModelLocalBounds(), false);
       }
       fitCameraToHeart();
+      queueMicrotask(() => {
+        if (!cancelled) {
+          setIsGlbActive(false);
+          setIsLoadingThree(false);
+        }
+      });
     } else if (modelMode === 'procedural') {
-      if (loadedGlbPathRef.current || isGlbActive) {
+      pendingGlbUrlRef.current = null;
+      if (loadedGlbPathRef.current || isGlbActiveRef.current) {
         heartMeshRef.current.restoreProceduralModel();
         loadedGlbPathRef.current = null;
+        isGlbActiveRef.current = false;
       }
       heartMeshRef.current.setCutawayMode(isCutawayRef.current);
       if (particlesRef.current) {
         particlesRef.current.calibrateToBounds(heartMeshRef.current.getModelLocalBounds(), false);
       }
       fitCameraToHeart();
+      queueMicrotask(() => {
+        if (!cancelled) {
+          setIsGlbActive(false);
+          setIsLoadingThree(false);
+        }
+      });
     }
 
     return () => {
       cancelled = true;
     };
-  }, [modelMode, webglStatus, isGlbActive, isThreeReady, fitCameraToHeart]);
+  }, [modelMode, webglStatus, isThreeReady, fitCameraToHeart]);
 
   // Reset Camera & Dissection View
   const handleResetCamera = useCallback(() => {
@@ -447,6 +485,7 @@ export const AnatomicalHeartViewer: React.FC<AnatomicalHeartViewerProps> = ({
     setGlbError(null);
     try {
       await heartMeshRef.current.loadGlbModel(file);
+      isGlbActiveRef.current = true;
       setIsGlbActive(true);
       particlesRef.current?.calibrateToBounds(heartMeshRef.current.getModelLocalBounds(), true);
       fitCameraToHeart();
@@ -461,6 +500,7 @@ export const AnatomicalHeartViewer: React.FC<AnatomicalHeartViewerProps> = ({
     if (!heartMeshRef.current) return;
     heartMeshRef.current.restoreProceduralModel();
     loadedGlbPathRef.current = null;
+    isGlbActiveRef.current = false;
     setIsGlbActive(false);
     particlesRef.current?.calibrateToBounds(heartMeshRef.current.getModelLocalBounds(), false);
     fitCameraToHeart();
@@ -684,17 +724,20 @@ export const AnatomicalHeartViewer: React.FC<AnatomicalHeartViewerProps> = ({
         // Animation Render Loop
         let lastPinUpdate = 0;
         let firstFrameRendered = false;
+        lastFrameTimeRef.current = performance.now();
         const tempVec = new THREE.Vector3();
 
         const animate = () => {
           if (disposed) return;
           animFrameIdRef.current = requestAnimationFrame(animate);
 
+          const nowMs = performance.now();
+          const delta = Math.min(Math.max((nowMs - lastFrameTimeRef.current) / 1000, 0), 0.05);
+          lastFrameTimeRef.current = nowMs;
+
           if (document.hidden || !THREE_JS_MODES.has(modelModeRef.current)) {
             return;
           }
-
-          const delta = Math.min(clockRef.current.getDelta(), 0.05);
 
           if (isReducedMotionRef.current) {
             heartMesh.updateCardiacCycle(0.8, bpmRef.current, rhythmRef.current, 0);
@@ -719,7 +762,13 @@ export const AnatomicalHeartViewer: React.FC<AnatomicalHeartViewerProps> = ({
           handle.render(scene, camera);
           if (!firstFrameRendered) {
             firstFrameRendered = true;
-            setIsLoadingThree(false);
+            const modeNow = modelModeRef.current;
+            const awaitingGlb =
+              (modeNow === 'realistic-heart-glb' || modeNow === 'beating-heart-glb') &&
+              (pendingGlbUrlRef.current !== null || loadedGlbPathRef.current === null);
+            if (!awaitingGlb) {
+              setIsLoadingThree(false);
+            }
           }
 
           // Project 3D callout pin positions when a structure is selected (20fps throttled)
@@ -772,6 +821,8 @@ export const AnatomicalHeartViewer: React.FC<AnatomicalHeartViewerProps> = ({
       disposed = true;
       setIsThreeReady(false);
       loadedGlbPathRef.current = null;
+      pendingGlbUrlRef.current = null;
+      isGlbActiveRef.current = false;
       if (animFrameIdRef.current) {
         cancelAnimationFrame(animFrameIdRef.current);
       }
