@@ -1,0 +1,650 @@
+{
+  "version": "2.0.0",
+  "status": "ready",
+  "totalDurationSec": 95.7,
+  "fps": 30,
+  "totalFrames": 2871,
+  "voices": {
+    "en": "en-IN-NeerjaExpressiveNeural",
+    "hi": "hi-IN-SwaraNeural",
+    "bn": "bn-IN-TanishaaNeural"
+  },
+  "media": {
+    "video": "/demo/medikiosk-remotion-walkthrough.mp4?v=20261126-v3",
+    "webmVideo": "/demo/medikiosk-remotion-walkthrough.webm?v=20261126-v3",
+    "fallbackVideo": "/demo/medikiosk-remotion-walkthrough.mp4?v=20261126-v3",
+    "poster": "/demo/poster.jpg?v=20261126-v3"
+  },
+  "tracks": {
+    "audio": {
+      "en": "/demo/vo_en.mp3?v=20261126-v3",
+      "hi": "/demo/vo_hi.mp3?v=20261126-v3",
+      "bn": "/demo/vo_bn.mp3?v=20261126-v3"
+    },
+    "captions": {
+      "en": "/demo/captions_en.vtt?v=20261126-v3",
+      "hi": "/demo/captions_hi.vtt?v=20261126-v3",
+      "bn": "/demo/captions_bn.vtt?v=20261126-v3"
+    }
+  },
+  "chapters": [
+    {
+      "id": "intro-landing",
+      "route": "/",
+      "startSec": 0.0,
+      "endSec": 11.5,
+      "slotDurationSec": 11.5,
+      "durationFrames": 345,
+      "titles": {
+        "en": "MediKiosk 2.0 & MediVoyage",
+        "hi": "मेडीकियोस्क 2.0 और मेडीवॉयज",
+        "bn": "মেডিকিওস্ক ২.০ এবং মেডিভয়েজ"
+      },
+      "captions": {
+        "en": "Welcome to MediKiosk 2.0 and MediVoyage. Offline-first triage with live Lead II ECG and five-step care.",
+        "hi": "मेडीकियोस्क 2.0 और मेडीवॉयज में स्वागत है। लाइव लीड टू ईसीजी और पाँच-चरणीय ऑफ़लाइन ट्राइएज देखें।",
+        "bn": "মেডিকিওস্ক ২.০ এবং মেডিভয়েজে স্বাগতম। লাইভ লিড-টু ইসিজি এবং পাঁচ-ধাপের অফলাইন ট্রায়াজ দেখুন।"
+      },
+      "cues": [
+        {
+          "startSec": 0.1,
+          "endSec": 4.512,
+          "en": "Welcome to MediKiosk 2.0 and MediVoyage.",
+          "hi": "मेडीकियोस्क 2.0 और मेडीवॉयज में स्वागत है।",
+          "bn": "মেডিকিওস্ক ২.০ এবং মেডিভয়েজে স্বাগতম।"
+        },
+        {
+          "startSec": 4.512,
+          "endSec": 11.2,
+          "en": "Offline-first triage with live Lead II ECG and five-step care.",
+          "hi": "लाइव लीड टू ईसीजी और पाँच-चरणीय ऑफ़लाइन ट्राइएज देखें।",
+          "bn": "লাইভ লিড-টু ইসিজি এবং পাঁচ-ধাপের অফলাইন ট্রায়াজ দেখুন।"
+        }
+      ],
+      "cuesByLang": {
+        "en": [
+          {
+            "startSec": 0.1,
+            "endSec": 4.512,
+            "text": "Welcome to MediKiosk 2.0 and MediVoyage."
+          },
+          {
+            "startSec": 4.512,
+            "endSec": 9.35,
+            "text": "Offline-first triage with live Lead II ECG and five-step care."
+          }
+        ],
+        "hi": [
+          {
+            "startSec": 0.1,
+            "endSec": 5.087,
+            "text": "मेडीकियोस्क 2.0 और मेडीवॉयज में स्वागत है।"
+          },
+          {
+            "startSec": 5.087,
+            "endSec": 10.45,
+            "text": "लाइव लीड टू ईसीजी और पाँच-चरणीय ऑफ़लाइन ट्राइएज देखें।"
+          }
+        ],
+        "bn": [
+          {
+            "startSec": 0.1,
+            "endSec": 4.662,
+            "text": "মেডিকিওস্ক ২.০ এবং মেডিভয়েজে স্বাগতম।"
+          },
+          {
+            "startSec": 4.662,
+            "endSec": 9.587,
+            "text": "লাইভ লিড-টু ইসিজি এবং পাঁচ-ধাপের অফলাইন ট্রায়াজ দেখুন।"
+          }
+        ]
+      },
+      "screenshotFiles": [
+        "/demo/shots/shot_01_landing.webp"
+      ],
+      "claimLabel": "Local",
+      "deepLinkLabel": "Explore Landing /"
+    },
+    {
+      "id": "kiosk-intake",
+      "route": "/kiosk",
+      "startSec": 11.5,
+      "endSec": 23.0,
+      "slotDurationSec": 11.5,
+      "durationFrames": 345,
+      "titles": {
+        "en": "Multilingual Kiosk & NEWS2 Vitals",
+        "hi": "बहुभाषी कियोस्क और NEWS2 वाइटल्स",
+        "bn": "বহুভাষিক কিয়স্ক ও NEWS2 ভাইটালস"
+      },
+      "captions": {
+        "en": "Onboard in eleven-plus languages with mock ABDM identity. NEWS2 vitals update alongside a glowing seven-icon stepper.",
+        "hi": "ग्यारह से अधिक भाषाओं में मॉक एबीडीएम ऑनबोर्डिंग करें। चमकते सात-आइकन स्टेपर के साथ NEWS2 वाइटल्स देखें।",
+        "bn": "এগারোটিরও বেশি ভাষায় মক এবিডিএম অনবোর্ডিং করুন। উজ্জ্বল সাত-আইকন স্টেপারের সাথে NEWS2 ভাইটালস দেখুন।"
+      },
+      "cues": [
+        {
+          "startSec": 11.6,
+          "endSec": 16.5,
+          "en": "Onboard in eleven-plus languages with mock ABDM identity.",
+          "hi": "ग्यारह से अधिक भाषाओं में मॉक एबीडीएम ऑनबोर्डिंग करें।",
+          "bn": "এগারোটিরও বেশি ভাষায় মক এবিডিএম অনবোর্ডিং করুন।"
+        },
+        {
+          "startSec": 16.5,
+          "endSec": 22.7,
+          "en": "NEWS2 vitals update alongside a glowing seven-icon stepper.",
+          "hi": "चमकते सात-आइकन स्टेपर के साथ NEWS2 वाइटल्स देखें।",
+          "bn": "উজ্জ্বল সাত-আইকন স্টেপারের সাথে NEWS2 ভাইটালস দেখুন।"
+        }
+      ],
+      "cuesByLang": {
+        "en": [
+          {
+            "startSec": 11.6,
+            "endSec": 16.5,
+            "text": "Onboard in eleven-plus languages with mock ABDM identity."
+          },
+          {
+            "startSec": 16.5,
+            "endSec": 21.325,
+            "text": "NEWS2 vitals update alongside a glowing seven-icon stepper."
+          }
+        ],
+        "hi": [
+          {
+            "startSec": 11.6,
+            "endSec": 16.762,
+            "text": "ग्यारह से अधिक भाषाओं में मॉक एबीडीएम ऑनबोर्डिंग करें।"
+          },
+          {
+            "startSec": 16.762,
+            "endSec": 21.95,
+            "text": "चमकते सात-आइकन स्टेपर के साथ NEWS2 वाइटल्स देखें।"
+          }
+        ],
+        "bn": [
+          {
+            "startSec": 11.6,
+            "endSec": 16.112,
+            "text": "এগারোটিরও বেশি ভাষায় মক এবিডিএম অনবোর্ডিং করুন।"
+          },
+          {
+            "startSec": 16.112,
+            "endSec": 20.675,
+            "text": "উজ্জ্বল সাত-আইকন স্টেপারের সাথে NEWS2 ভাইটালস দেখুন।"
+          }
+        ]
+      },
+      "screenshotFiles": [
+        "/demo/shots/shot_02_kiosk_intake.webp"
+      ],
+      "claimLabel": "Local · Mock / Simulated",
+      "deepLinkLabel": "Try Live /kiosk →"
+    },
+    {
+      "id": "bodymap-veto",
+      "route": "/kiosk",
+      "startSec": 23.0,
+      "endSec": 35.4,
+      "slotDurationSec": 12.4,
+      "durationFrames": 372,
+      "titles": {
+        "en": "Anatomical Body Maps & Safety Veto",
+        "hi": "एनाटॉमिकल बॉडी मैप और सेफ़्टी वीटो",
+        "bn": "অ্যানাটমিক্যাল বডি ম্যাপ ও সেফটি ভিটো"
+      },
+      "captions": {
+        "en": "Male-female 2D body maps and 3D organs trigger red-flag vetoes. Synthetic prescription OCR ends with token A-306.",
+        "hi": "2D बॉडी मैप व 3D ऑर्गन रेड-फ़्लैग वीटो सक्रिय करते हैं। सिंथेटिक प्रिस्क्रिप्शन ओसीआर के बाद टोकन A-306 मिलता है।",
+        "bn": "2D বডি ম্যাপ ও 3D অর্গান রেড-ফ্ল্যাগ ভিটো সক্রিয় করে। সিন্থেটিক প্রেসক্রিপশন ওসিআরের পর টোকেন A-306 তৈরি হয়।"
+      },
+      "cues": [
+        {
+          "startSec": 23.1,
+          "endSec": 28.562,
+          "en": "Male-female 2D body maps and 3D organs trigger red-flag vetoes.",
+          "hi": "2D बॉडी मैप व 3D ऑर्गन रेड-फ़्लैग वीटो सक्रिय करते हैं।",
+          "bn": "2D বডি ম্যাপ ও 3D অর্গান রেড-ফ্ল্যাগ ভিটো সক্রিয় করে।"
+        },
+        {
+          "startSec": 28.562,
+          "endSec": 35.1,
+          "en": "Synthetic prescription OCR ends with token A-306.",
+          "hi": "सिंथेटिक प्रिस्क्रिप्शन ओसीआर के बाद टोकन A-306 मिलता है।",
+          "bn": "সিন্থেটিক প্রেসক্রিপশন ওসিআরের পর টোকেন A-306 তৈরি হয়।"
+        }
+      ],
+      "cuesByLang": {
+        "en": [
+          {
+            "startSec": 23.1,
+            "endSec": 28.562,
+            "text": "Male-female 2D body maps and 3D organs trigger red-flag vetoes."
+          },
+          {
+            "startSec": 28.562,
+            "endSec": 33.537,
+            "text": "Synthetic prescription OCR ends with token A-306."
+          }
+        ],
+        "hi": [
+          {
+            "startSec": 23.1,
+            "endSec": 28.675,
+            "text": "2D बॉडी मैप व 3D ऑर्गन रेड-फ़्लैग वीटो सक्रिय करते हैं।"
+          },
+          {
+            "startSec": 28.675,
+            "endSec": 34.387,
+            "text": "सिंथेटिक प्रिस्क्रिप्शन ओसीआर के बाद टोकन A-306 मिलता है।"
+          }
+        ],
+        "bn": [
+          {
+            "startSec": 23.1,
+            "endSec": 28.012,
+            "text": "2D বডি ম্যাপ ও 3D অর্গান রেড-ফ্ল্যাগ ভিটো সক্রিয় করে।"
+          },
+          {
+            "startSec": 28.012,
+            "endSec": 33.5,
+            "text": "সিন্থেটিক প্রেসক্রিপশন ওসিআরের পর টোকেন A-306 তৈরি হয়।"
+          }
+        ]
+      },
+      "screenshotFiles": [
+        "/demo/shots/shot_03_bodymap_veto.webp"
+      ],
+      "claimLabel": "Local",
+      "deepLinkLabel": "Open Body Map /kiosk →"
+    },
+    {
+      "id": "heart-specimen-2d",
+      "route": "/heart-viewer",
+      "startSec": 35.4,
+      "endSec": 47.7,
+      "slotDurationSec": 12.3,
+      "durationFrames": 369,
+      "titles": {
+        "en": "Heart Specimen & 2D Hemodynamics",
+        "hi": "हृदय स्पेसिमेन और 2D हीमोडायनामिक्स",
+        "bn": "হৃৎপিণ্ড স্পেসিমেন ও 2D হিমোডাইনামিকস"
+      },
+      "captions": {
+        "en": "Explore our beating 3D heart and anatomical specimen view. Switch Circulation 2D, Anatomy 2D, and live Lead II ECG.",
+        "hi": "धड़कता 3D हृदय और स्पष्ट स्पेसिमेन व्यू देखें। सर्कुलेशन 2D, एनाटॉमी 2D और लाइव लीड टू ईसीजी बदलें।",
+        "bn": "স্পন্দিত 3D হৃৎপিণ্ড এবং স্পষ্ট স্পেসিমেন ভিউ দেখুন। সার্কুলেশন 2D, অ্যানাটমি 2D ও লাইভ লিড-টু ইসিজি দেখুন।"
+      },
+      "cues": [
+        {
+          "startSec": 35.5,
+          "endSec": 40.262,
+          "en": "Explore our beating 3D heart and anatomical specimen view.",
+          "hi": "धड़कता 3D हृदय और स्पष्ट स्पेसिमेन व्यू देखें।",
+          "bn": "স্পন্দিত 3D হৃৎপিণ্ড এবং স্পষ্ট স্পেসিমেন ভিউ দেখুন।"
+        },
+        {
+          "startSec": 40.262,
+          "endSec": 47.4,
+          "en": "Switch Circulation 2D, Anatomy 2D, and live Lead II ECG.",
+          "hi": "सर्कुलेशन 2D, एनाटॉमी 2D और लाइव लीड टू ईसीजी बदलें।",
+          "bn": "সার্কুলেশন 2D, অ্যানাটমি 2D ও লাইভ লিড-টু ইসিজি দেখুন।"
+        }
+      ],
+      "cuesByLang": {
+        "en": [
+          {
+            "startSec": 35.5,
+            "endSec": 40.262,
+            "text": "Explore our beating 3D heart and anatomical specimen view."
+          },
+          {
+            "startSec": 40.262,
+            "endSec": 45.05,
+            "text": "Switch Circulation 2D, Anatomy 2D, and live Lead II ECG."
+          }
+        ],
+        "hi": [
+          {
+            "startSec": 35.5,
+            "endSec": 40.5,
+            "text": "धड़कता 3D हृदय और स्पष्ट स्पेसिमेन व्यू देखें।"
+          },
+          {
+            "startSec": 40.5,
+            "endSec": 46.612,
+            "text": "सर्कुलेशन 2D, एनाटॉमी 2D और लाइव लीड टू ईसीजी बदलें।"
+          }
+        ],
+        "bn": [
+          {
+            "startSec": 35.5,
+            "endSec": 40.312,
+            "text": "স্পন্দিত 3D হৃৎপিণ্ড এবং স্পষ্ট স্পেসিমেন ভিউ দেখুন।"
+          },
+          {
+            "startSec": 40.312,
+            "endSec": 45.4,
+            "text": "সার্কুলেশন 2D, অ্যানাটমি 2D ও লাইভ লিড-টু ইসিজি দেখুন।"
+          }
+        ]
+      },
+      "screenshotFiles": [
+        "/demo/shots/shot_04_heart_specimen.webp",
+        "/demo/shots/shot_04b_heart_circulation_2d.webp",
+        "/demo/shots/shot_04c_heart_anatomy_2d.webp"
+      ],
+      "claimLabel": "Track B · Local",
+      "deepLinkLabel": "Try Live /heart-viewer →"
+    },
+    {
+      "id": "multidisease-2d",
+      "route": "/multidisease",
+      "startSec": 47.7,
+      "endSec": 60.6,
+      "slotDurationSec": 12.9,
+      "durationFrames": 387,
+      "titles": {
+        "en": "Multi-Disease 2D Screening Overlays",
+        "hi": "मल्टी-डिज़ीज़ 2D स्क्रीनिंग ओवरले",
+        "bn": "মাল্টি-ডিজিজ 2D স্ক্রিনিং ওভারলে"
+      },
+      "captions": {
+        "en": "Screen coronary risk plus 2D anemia marrow and smears. Hb under 6.5 triggers a veto; CPSS maps Willis perfusion.",
+        "hi": "कोरोनरी जोखिम और 2D एनीमिया मैरो व स्मीयर जाँचें। Hb 6.5 से कम पर वीटो, और CPSS पर्फ़्यूज़न मैप देखें।",
+        "bn": "করোনারি ঝুঁকি ও 2D অ্যানিমিয়া ম্যারো-স্মিয়ার যাচাই করুন। Hb ৬.৫-এর নিচে ভিটো, আর CPSS পারফিউশন ম্যাপ দেখুন।"
+      },
+      "cues": [
+        {
+          "startSec": 47.8,
+          "endSec": 52.487,
+          "en": "Screen coronary risk plus 2D anemia marrow and smears.",
+          "hi": "कोरोनरी जोखिम और 2D एनीमिया मैरो व स्मीयर जाँचें।",
+          "bn": "করোনারি ঝুঁকি ও 2D অ্যানিমিয়া ম্যারো-স্মিয়ার যাচাই করুন।"
+        },
+        {
+          "startSec": 52.487,
+          "endSec": 60.3,
+          "en": "Hb under 6.5 triggers a veto; CPSS maps Willis perfusion.",
+          "hi": "Hb 6.5 से कम पर वीटो, और CPSS पर्फ़्यूज़न मैप देखें।",
+          "bn": "Hb ৬.৫-এর নিচে ভিটো, আর CPSS পারফিউশন ম্যাপ দেখুন।"
+        }
+      ],
+      "cuesByLang": {
+        "en": [
+          {
+            "startSec": 47.8,
+            "endSec": 52.487,
+            "text": "Screen coronary risk plus 2D anemia marrow and smears."
+          },
+          {
+            "startSec": 52.487,
+            "endSec": 58.7,
+            "text": "Hb under 6.5 triggers a veto; CPSS maps Willis perfusion."
+          }
+        ],
+        "hi": [
+          {
+            "startSec": 47.8,
+            "endSec": 52.775,
+            "text": "कोरोनरी जोखिम और 2D एनीमिया मैरो व स्मीयर जाँचें।"
+          },
+          {
+            "startSec": 52.775,
+            "endSec": 59.55,
+            "text": "Hb 6.5 से कम पर वीटो, और CPSS पर्फ़्यूज़न मैप देखें।"
+          }
+        ],
+        "bn": [
+          {
+            "startSec": 47.8,
+            "endSec": 52.325,
+            "text": "করোনারি ঝুঁকি ও 2D অ্যানিমিয়া ম্যারো-স্মিয়ার যাচাই করুন।"
+          },
+          {
+            "startSec": 52.325,
+            "endSec": 57.725,
+            "text": "Hb ৬.৫-এর নিচে ভিটো, আর CPSS পারফিউশন ম্যাপ দেখুন।"
+          }
+        ]
+      },
+      "screenshotFiles": [
+        "/demo/shots/shot_05_multidisease.webp"
+      ],
+      "claimLabel": "Track B · Local",
+      "deepLinkLabel": "Try Live /multidisease →"
+    },
+    {
+      "id": "medivoyage-corridors",
+      "route": "/medivoyage",
+      "startSec": 60.6,
+      "endSec": 71.9,
+      "slotDurationSec": 11.3,
+      "durationFrames": 339,
+      "titles": {
+        "en": "MediVoyage Corridors & Provider Desk",
+        "hi": "मेडीवॉयज कॉरिडोर और प्रोवाइडर डेस्क",
+        "bn": "মেডিভয়েজ করিডোর ও প্রোভাইডার ডেস্ক"
+      },
+      "captions": {
+        "en": "MediVoyage spans Within India, Inbound, and Global corridors. Click India map hospital pins and our local Provider Desk.",
+        "hi": "मेडीवॉयज भारत, इनबाउंड और ग्लोबल कॉरिडोर जोड़ता है। इंडिया मैप पिन और लोकल हॉस्पिटल प्रोवाइडर डेस्क देखें।",
+        "bn": "মেডিভয়েজ ভারত, ইনবাউন্ড ও গ্লোবাল করিডোর যুক্ত করে। ইন্ডিয়া ম্যাপ পিন এবং লোকাল প্রোভাইডার ডেস্ক দেখুন।"
+      },
+      "cues": [
+        {
+          "startSec": 60.7,
+          "endSec": 66.175,
+          "en": "MediVoyage spans Within India, Inbound, and Global corridors.",
+          "hi": "मेडीवॉयज भारत, इनबाउंड और ग्लोबल कॉरिडोर जोड़ता है।",
+          "bn": "মেডিভয়েজ ভারত, ইনবাউন্ড ও গ্লোবাল করিডোর যুক্ত করে।"
+        },
+        {
+          "startSec": 66.175,
+          "endSec": 71.6,
+          "en": "Click India map hospital pins and our local Provider Desk.",
+          "hi": "इंडिया मैप पिन और लोकल हॉस्पिटल प्रोवाइडर डेस्क देखें।",
+          "bn": "ইন্ডিয়া ম্যাপ পিন এবং লোকাল প্রোভাইডার ডেস্ক দেখুন।"
+        }
+      ],
+      "cuesByLang": {
+        "en": [
+          {
+            "startSec": 60.7,
+            "endSec": 66.175,
+            "text": "MediVoyage spans Within India, Inbound, and Global corridors."
+          },
+          {
+            "startSec": 66.175,
+            "endSec": 70.775,
+            "text": "Click India map hospital pins and our local Provider Desk."
+          }
+        ],
+        "hi": [
+          {
+            "startSec": 60.7,
+            "endSec": 65.837,
+            "text": "मेडीवॉयज भारत, इनबाउंड और ग्लोबल कॉरिडोर जोड़ता है।"
+          },
+          {
+            "startSec": 65.837,
+            "endSec": 70.775,
+            "text": "इंडिया मैप पिन और लोकल हॉस्पिटल प्रोवाइडर डेस्क देखें।"
+          }
+        ],
+        "bn": [
+          {
+            "startSec": 60.7,
+            "endSec": 65.175,
+            "text": "মেডিভয়েজ ভারত, ইনবাউন্ড ও গ্লোবাল করিডোর যুক্ত করে।"
+          },
+          {
+            "startSec": 65.175,
+            "endSec": 69.4,
+            "text": "ইন্ডিয়া ম্যাপ পিন এবং লোকাল প্রোভাইডার ডেস্ক দেখুন।"
+          }
+        ]
+      },
+      "screenshotFiles": [
+        "/demo/shots/shot_06_medivoyage.webp"
+      ],
+      "claimLabel": "Mock / Simulated · Track B",
+      "deepLinkLabel": "Try Live /medivoyage →"
+    },
+    {
+      "id": "clinician-radar",
+      "route": "/queue",
+      "startSec": 71.9,
+      "endSec": 83.3,
+      "slotDurationSec": 11.4,
+      "durationFrames": 342,
+      "titles": {
+        "en": "Clinician Queue & Surge Radar",
+        "hi": "क्लिनिशियन क्यू और सर्ज रडार",
+        "bn": "ক্লিনিশিয়ান কিউ ও সার্জ রাডার"
+      },
+      "captions": {
+        "en": "Clinician Queue prioritizes NEWS2 red flags with Surge Radar. Providers coordinate local quotes with honest integration labels.",
+        "hi": "क्लिनिशियन क्यू NEWS2 रेड फ़्लैग और सर्ज रडार दिखाता है। प्रोवाइडर लोकल कोट्स संभालते हैं और सीमाएँ स्पष्ट रहती हैं।",
+        "bn": "ক্লিনিশিয়ান কিউ NEWS2 রেড-ফ্ল্যাগ ও সার্জ রাডার দেখায়। প্রোভাইডাররা লোকাল কোট ও স্বচ্ছ ইন্টিগ্রেশন পরিচালনা করেন।"
+      },
+      "cues": [
+        {
+          "startSec": 72.0,
+          "endSec": 76.675,
+          "en": "Clinician Queue prioritizes NEWS2 red flags with Surge Radar.",
+          "hi": "क्लिनिशियन क्यू NEWS2 रेड फ़्लैग और सर्ज रडार दिखाता है।",
+          "bn": "ক্লিনিশিয়ান কিউ NEWS2 রেড-ফ্ল্যাগ ও সার্জ রাডার দেখায়।"
+        },
+        {
+          "startSec": 76.675,
+          "endSec": 83.0,
+          "en": "Providers coordinate local quotes with honest integration labels.",
+          "hi": "प्रोवाइडर लोकल कोट्स संभालते हैं और सीमाएँ स्पष्ट रहती हैं।",
+          "bn": "প্রোভাইডাররা লোকাল কোট ও স্বচ্ছ ইন্টিগ্রেশন পরিচালনা করেন।"
+        }
+      ],
+      "cuesByLang": {
+        "en": [
+          {
+            "startSec": 72.0,
+            "endSec": 76.675,
+            "text": "Clinician Queue prioritizes NEWS2 red flags with Surge Radar."
+          },
+          {
+            "startSec": 76.675,
+            "endSec": 81.637,
+            "text": "Providers coordinate local quotes with honest integration labels."
+          }
+        ],
+        "hi": [
+          {
+            "startSec": 72.0,
+            "endSec": 76.8,
+            "text": "क्लिनिशियन क्यू NEWS2 रेड फ़्लैग और सर्ज रडार दिखाता है।"
+          },
+          {
+            "startSec": 76.8,
+            "endSec": 82.287,
+            "text": "प्रोवाइडर लोकल कोट्स संभालते हैं और सीमाएँ स्पष्ट रहती हैं।"
+          }
+        ],
+        "bn": [
+          {
+            "startSec": 72.0,
+            "endSec": 76.462,
+            "text": "ক্লিনিশিয়ান কিউ NEWS2 রেড-ফ্ল্যাগ ও সার্জ রাডার দেখায়।"
+          },
+          {
+            "startSec": 76.462,
+            "endSec": 81.325,
+            "text": "প্রোভাইডাররা লোকাল কোট ও স্বচ্ছ ইন্টিগ্রেশন পরিচালনা করেন।"
+          }
+        ]
+      },
+      "screenshotFiles": [
+        "/demo/shots/shot_07_clinician_radar.webp"
+      ],
+      "claimLabel": "Local",
+      "deepLinkLabel": "Try Live /queue →"
+    },
+    {
+      "id": "ayushsathi-cta",
+      "route": "/campaign",
+      "startSec": 83.3,
+      "endSec": 95.7,
+      "slotDurationSec": 12.4,
+      "durationFrames": 372,
+      "titles": {
+        "en": "AyushSathi Copilot & Safe Care",
+        "hi": "आयुषसाथी कोपायलट और सुरक्षित देखभाल",
+        "bn": "আয়ুষসাথী কোপাইলট ও নিরাপদ সেবা"
+      },
+      "captions": {
+        "en": "AyushSathi AI guides navigation cards and community campaigns. Screening supports triage, never diagnosis—clinicians always review.",
+        "hi": "आयुषसाथी एआई नेविगेशन कार्ड और स्वास्थ्य शिविर दिखाता है। यह ट्राइएज सहायता है, निदान नहीं—डॉक्टर समीक्षा अनिवार्य है।",
+        "bn": "আয়ুষসাথী এআই নেভিগেশন কার্ড ও স্বাস্থ্য ক্যাম্পেইন দেখায়। এটি ট্রায়াজ সহায়তা, রোগ নির্ণয় নয়—চিকিৎসক পর্যালোচনা আবশ্যক।"
+      },
+      "cues": [
+        {
+          "startSec": 83.4,
+          "endSec": 88.637,
+          "en": "AyushSathi AI guides navigation cards and community campaigns.",
+          "hi": "आयुषसाथी एआई नेविगेशन कार्ड और स्वास्थ्य शिविर दिखाता है।",
+          "bn": "আয়ুষসাথী এআই নেভিগেশন কার্ড ও স্বাস্থ্য ক্যাম্পেইন দেখায়।"
+        },
+        {
+          "startSec": 88.637,
+          "endSec": 95.4,
+          "en": "Screening supports triage, never diagnosis—clinicians always review.",
+          "hi": "यह ट्राइएज सहायता है, निदान नहीं—डॉक्टर समीक्षा अनिवार्य है।",
+          "bn": "এটি ট্রায়াজ সহায়তা, রোগ নির্ণয় নয়—চিকিৎসক পর্যালোচনা আবশ্যক।"
+        }
+      ],
+      "cuesByLang": {
+        "en": [
+          {
+            "startSec": 83.4,
+            "endSec": 88.637,
+            "text": "AyushSathi AI guides navigation cards and community campaigns."
+          },
+          {
+            "startSec": 88.637,
+            "endSec": 94.487,
+            "text": "Screening supports triage, never diagnosis—clinicians always review."
+          }
+        ],
+        "hi": [
+          {
+            "startSec": 83.4,
+            "endSec": 88.7,
+            "text": "आयुषसाथी एआई नेविगेशन कार्ड और स्वास्थ्य शिविर दिखाता है।"
+          },
+          {
+            "startSec": 88.7,
+            "endSec": 94.612,
+            "text": "यह ट्राइएज सहायता है, निदान नहीं—डॉक्टर समीक्षा अनिवार्य है।"
+          }
+        ],
+        "bn": [
+          {
+            "startSec": 83.4,
+            "endSec": 87.975,
+            "text": "আয়ুষসাথী এআই নেভিগেশন কার্ড ও স্বাস্থ্য ক্যাম্পেইন দেখায়।"
+          },
+          {
+            "startSec": 87.975,
+            "endSec": 93.912,
+            "text": "এটি ট্রায়াজ সহায়তা, রোগ নির্ণয় নয়—চিকিৎসক পর্যালোচনা আবশ্যক।"
+          }
+        ]
+      },
+      "screenshotFiles": [
+        "/demo/shots/shot_08_ayushsathi.webp"
+      ],
+      "claimLabel": "Local · Provider-capable",
+      "deepLinkLabel": "Open Campaigns /campaign →"
+    }
+  ]
+}

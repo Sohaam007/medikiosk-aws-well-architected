@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="MediKiosk 2.0 and MediVoyage Interactive Demo Theater">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07111e"/>
+      <stop offset="55%" stop-color="#0a1628"/>
+      <stop offset="100%" stop-color="#091f38"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.22" cy="0.25" r="0.55">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.82" cy="0.72" r="0.5">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e3a5f" stroke-width="0.75" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <rect width="1280" height="720" fill="url(#glow1)"/>
+  <rect width="1280" height="720" fill="url(#glow2)"/>
+  <rect x="44" y="40" width="1192" height="640" rx="28" fill="#0b1524" fill-opacity="0.7" stroke="#1e4068" stroke-width="1.5"/>
+  <circle cx="96" cy="92" r="8" fill="#34d399"/>
+  <text x="116" y="98" fill="#7dd3fc" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" letter-spacing="2">MEDIKIOSK 2.0 · MEDIVOYAGE · INTERACTIVE DEMO THEATER</text>
+  <text x="92" y="250" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="900">Clinical intake, clarified.</text>
+  <text x="92" y="314" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="800">8-Chapter Guided Product Walkthrough</text>
+  <text x="92" y="374" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500">Trilingual Voiceover (English · हिन्दी · বাংলা) · Synchronized WebVTT Captions</text>
+  <path d="M 92 470 H 330 L 352 436 L 372 508 L 392 414 L 414 492 L 432 470 H 590 L 614 446 L 638 494 L 660 400 L 684 498 L 704 470 H 1188" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.88"/>
+  <circle cx="1188" cy="470" r="6" fill="#ffffff"/>
+  <rect x="92" y="548" width="248" height="46" rx="23" fill="#0284c7" fill-opacity="0.22" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="122" y="577" fill="#e0f2fe" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">Screen → Intake → Explain → Route</text>
+  <rect x="360" y="548" width="290" height="46" rx="23" fill="#064e3b" fill-opacity="0.32" stroke="#34d399" stroke-opacity="0.45"/>
+  <text x="388" y="577" fill="#d1fae5" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">Synthetic Demo · Clinician Review Required</text>
+</svg>
