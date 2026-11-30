@@ -11,7 +11,7 @@
 
 | Surface / Resource | Status | Location / Reference | Notes |
 | --- | --- | --- | --- |
-| **Live AWS Deployment (`11+1` Stacks)** | **ACTIVE** (Running for Judging) | `ap-southeast-2` · `evidence/after-v3/cfn-stacks-v3.json` | All `12` CFN stacks `CREATE_COMPLETE` / `UPDATE_COMPLETE`; image tag `:build-4` pinned in `infra/cdk.json`. |
+| **Live AWS Deployment (`Option C Static Mode`)** | **STATIC LIVE (`<$0.15/mo`)** | `ap-southeast-2` · `MediKioskCdnStack` + `MediKioskStorageStack` | All `9` backend/RDS/NAT/WAF/Auth/Secrets/Monitoring stacks torn down cleanly post-submission (`$147.72` credits preserved; KMS keys `PendingDeletion`, `0` RDS/ECS/NAT/WAF). CloudFront `https://d1v58tddqe8107.cloudfront.net` serves live static React SPA + `503` JSON fallback via `-c staticOnly=true`. |
 | **Frontend & Live Routes** | **LIVE HTTP 200** | `/` · `/kiosk` · `/community` · `/queue` · `/demo` | Built cleanly with React 19 + Vite + `sw.js` PWA cache; synced to S3 `medikiosk-frontend-368138022407`. |
 | **Zero-Cost Static Mirror** | **ACTIVE (`$0/mo` · Default Demo)** | `gh-pages` branch (`scripts/deploy-pages.workflow.yml` template) | Built cleanly from `MediKiosk2.0/frontend` with `VITE_BASE_PATH=/medikiosk-aws-well-architected/`; full WebGPU/WebGL2 3D Heart (`realistic_human_heart.glb`) + static fallbacks stay live even when AWS stacks are paused or torn down. |
 | **Well-Architected Audit (`115/115` BPs)** | **VERIFIED (`3.3 / 5`)** | `aws-well-architected-review-report.md` | `Run 20261128T182145Z-v3wa`; `10/10` spot-checks passed, `0` unverified reads (`evidence/after-v3/wa-review/`). |

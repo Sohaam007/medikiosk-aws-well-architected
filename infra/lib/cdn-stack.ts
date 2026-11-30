@@ -47,6 +47,7 @@ export class CdnStack extends cdk.Stack implements CdnStackOutputs {
       'Explicit TLS_V1_2_2021 floor is documented for future custom ACM certificate adoption; default *.cloudfront.net cert is currently used.',
     );
 
+    const hasBackendApi = Boolean(props.restApi);
     const spaRewriteFunction = new cloudfront.Function(this, 'SpaRewriteFunction', {
       functionName: 'medikiosk-spa-rewrite',
       comment: 'Rewrite extensionless SPA paths to /index.html without affecting /api/*',
@@ -56,8 +57,23 @@ export class CdnStack extends cdk.Stack implements CdnStackOutputs {
           'function handler(event) {',
           '  var request = event.request;',
           '  var uri = request.uri;',
-          "  if (uri === '/' || uri.startsWith('/api/')) {",
+          "  if (uri === '/') {",
           '    return request;',
+          '  }',
+          "  if (uri.startsWith('/api/')) {",
+          ...(hasBackendApi
+            ? ['    return request;']
+            : [
+                '    return {',
+                '      statusCode: 503,',
+                "      statusDescription: 'Service Unavailable',",
+                '      headers: {',
+                "        'content-type': { value: 'application/json' },",
+                "        'cache-control': { value: 'no-store' }",
+                '      },',
+                '      body: \'{"detail":"Static CloudFront showcase mode (backend stacks torn down to conserve credits)","static_demo":true}\'',
+                '    };',
+              ]),
           '  }',
           "  var lastSlash = uri.lastIndexOf('/');",
           '  var lastSegment = lastSlash >= 0 ? uri.slice(lastSlash + 1) : uri;',
@@ -70,8 +86,23 @@ export class CdnStack extends cdk.Stack implements CdnStackOutputs {
       ),
     });
 
-    const apiOriginDomain = `${props.restApi.restApiId}.execute-api.${AWS_REGION}.amazonaws.com`;
-    const apiOriginPath = `/${props.restApi.deploymentStage.stageName}`;
+    const additionalBehaviors = props.restApi
+      ? {
+          '/api/*': {
+            origin: new origins.HttpOrigin(
+              `${props.restApi.restApiId}.execute-api.${AWS_REGION}.amazonaws.com`,
+              {
+                originPath: `/${props.restApi.deploymentStage.stageName}`,
+                protocolPolicy: cloudfront.OriginProtocolPolicy.HTTPS_ONLY,
+              },
+            ),
+            viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
+            cachePolicy: cloudfront.CachePolicy.CACHING_DISABLED,
+            allowedMethods: cloudfront.AllowedMethods.ALLOW_ALL,
+            originRequestPolicy: cloudfront.OriginRequestPolicy.ALL_VIEWER_EXCEPT_HOST_HEADER,
+          },
+        }
+      : undefined;
 
     const distribution = new cloudfront.Distribution(this, 'MediKioskCdn', {
       comment: 'MediKiosk 2.0 Healthcare Platform CDN',
@@ -97,18 +128,7 @@ export class CdnStack extends cdk.Stack implements CdnStackOutputs {
           },
         ],
       },
-      additionalBehaviors: {
-        '/api/*': {
-          origin: new origins.HttpOrigin(apiOriginDomain, {
-            originPath: apiOriginPath,
-            protocolPolicy: cloudfront.OriginProtocolPolicy.HTTPS_ONLY,
-          }),
-          viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
-          cachePolicy: cloudfront.CachePolicy.CACHING_DISABLED,
-          allowedMethods: cloudfront.AllowedMethods.ALLOW_ALL,
-          originRequestPolicy: cloudfront.OriginRequestPolicy.ALL_VIEWER_EXCEPT_HOST_HEADER,
-        },
-      },
+      ...(additionalBehaviors ? { additionalBehaviors } : {}),
     });
 
     const nagSuppressions = [

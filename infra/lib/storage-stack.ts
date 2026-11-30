@@ -17,15 +17,16 @@ function readEnvironment(scope: Construct): string {
  * centralized S3/CloudFront access logs, and immutable CloudTrail/Config audit logs.
  */
 export class StorageStack extends cdk.Stack implements StorageStackOutputs {
-  public readonly documentBucket: s3.IBucket;
+  public readonly documentBucket?: s3.IBucket;
   public readonly frontendBucket: s3.IBucket;
   public readonly accessLogsBucket: s3.IBucket;
-  public readonly auditBucket: s3.IBucket;
+  public readonly auditBucket?: s3.IBucket;
 
   constructor(scope: Construct, id: string, props?: StorageStackProps) {
     super(scope, id, props);
 
     const isProd = readEnvironment(this) === 'prod';
+    const isStaticOnly = props?.staticOnly === true;
 
     const accessLogsBucket = new s3.Bucket(this, 'AccessLogsBucket', {
       bucketName: `medikiosk-access-logs-${AWS_ACCOUNT}`,
@@ -52,28 +53,31 @@ export class StorageStack extends cdk.Stack implements StorageStackOutputs {
       },
     ]);
 
-    const docBucket = new s3.Bucket(this, 'DocBucket', {
-      bucketName: `medikiosk-docs-${AWS_ACCOUNT}`,
-      encryption: props?.dataKey
-        ? s3.BucketEncryption.KMS
-        : s3.BucketEncryption.S3_MANAGED,
-      encryptionKey: props?.dataKey,
-      bucketKeyEnabled: props?.dataKey ? true : undefined,
-      blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
-      enforceSSL: true,
-      versioned: true,
-      serverAccessLogsBucket: accessLogsBucket,
-      serverAccessLogsPrefix: 'doc-bucket-logs/',
-      lifecycleRules: [
-        {
-          id: 'ExpireOldDocVersions',
-          noncurrentVersionExpiration: cdk.Duration.days(30),
-        },
-      ],
-      removalPolicy: isProd ? cdk.RemovalPolicy.RETAIN : cdk.RemovalPolicy.DESTROY,
-      autoDeleteObjects: !isProd,
-    });
-    this.documentBucket = docBucket;
+    let docBucket: s3.Bucket | undefined;
+    if (!isStaticOnly) {
+      docBucket = new s3.Bucket(this, 'DocBucket', {
+        bucketName: `medikiosk-docs-${AWS_ACCOUNT}`,
+        encryption: props?.dataKey
+          ? s3.BucketEncryption.KMS
+          : s3.BucketEncryption.S3_MANAGED,
+        encryptionKey: props?.dataKey,
+        bucketKeyEnabled: props?.dataKey ? true : undefined,
+        blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
+        enforceSSL: true,
+        versioned: true,
+        serverAccessLogsBucket: accessLogsBucket,
+        serverAccessLogsPrefix: 'doc-bucket-logs/',
+        lifecycleRules: [
+          {
+            id: 'ExpireOldDocVersions',
+            noncurrentVersionExpiration: cdk.Duration.days(30),
+          },
+        ],
+        removalPolicy: isProd ? cdk.RemovalPolicy.RETAIN : cdk.RemovalPolicy.DESTROY,
+        autoDeleteObjects: !isProd,
+      });
+      this.documentBucket = docBucket;
+    }
 
     const frontendBucket = new s3.Bucket(this, 'FrontendBucket', {
       bucketName: `medikiosk-frontend-${AWS_ACCOUNT}`,
@@ -107,89 +111,94 @@ export class StorageStack extends cdk.Stack implements StorageStackOutputs {
     );
     this.frontendBucket = frontendBucket;
 
-    const auditBucket = new s3.Bucket(this, 'AuditBucket', {
-      bucketName: `medikiosk-audit-trail-${AWS_ACCOUNT}`,
-      encryption: s3.BucketEncryption.S3_MANAGED,
-      blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
-      enforceSSL: true,
-      objectLockEnabled: true,
-      serverAccessLogsBucket: accessLogsBucket,
-      serverAccessLogsPrefix: 'audit-bucket-logs/',
-      lifecycleRules: [
-        {
-          id: 'ExpireAuditLogsAfterOneYear',
-          expiration: cdk.Duration.days(365),
-        },
-      ],
-      removalPolicy: isProd ? cdk.RemovalPolicy.RETAIN : cdk.RemovalPolicy.DESTROY,
-      autoDeleteObjects: !isProd,
-    });
+    let auditBucket: s3.Bucket | undefined;
+    if (!isStaticOnly) {
+      auditBucket = new s3.Bucket(this, 'AuditBucket', {
+        bucketName: `medikiosk-audit-trail-${AWS_ACCOUNT}`,
+        encryption: s3.BucketEncryption.S3_MANAGED,
+        blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
+        enforceSSL: true,
+        objectLockEnabled: true,
+        serverAccessLogsBucket: accessLogsBucket,
+        serverAccessLogsPrefix: 'audit-bucket-logs/',
+        lifecycleRules: [
+          {
+            id: 'ExpireAuditLogsAfterOneYear',
+            expiration: cdk.Duration.days(365),
+          },
+        ],
+        removalPolicy: isProd ? cdk.RemovalPolicy.RETAIN : cdk.RemovalPolicy.DESTROY,
+        autoDeleteObjects: !isProd,
+      });
 
-    // CloudTrail and AWS Config bucket policies reside here in StorageStack to avoid MonitoringStack <-> StorageStack cycles
-    auditBucket.addToResourcePolicy(
-      new iam.PolicyStatement({
-        sid: 'AWSCloudTrailAclCheck',
-        effect: iam.Effect.ALLOW,
-        principals: [new iam.ServicePrincipal('cloudtrail.amazonaws.com')],
-        actions: ['s3:GetBucketAcl'],
-        resources: [auditBucket.bucketArn],
-        conditions: {
-          StringEquals: {
-            'AWS:SourceAccount': AWS_ACCOUNT,
+      // CloudTrail and AWS Config bucket policies reside here in StorageStack to avoid MonitoringStack <-> StorageStack cycles
+      auditBucket.addToResourcePolicy(
+        new iam.PolicyStatement({
+          sid: 'AWSCloudTrailAclCheck',
+          effect: iam.Effect.ALLOW,
+          principals: [new iam.ServicePrincipal('cloudtrail.amazonaws.com')],
+          actions: ['s3:GetBucketAcl'],
+          resources: [auditBucket.bucketArn],
+          conditions: {
+            StringEquals: {
+              'AWS:SourceAccount': AWS_ACCOUNT,
+            },
           },
-        },
-      }),
-    );
-    auditBucket.addToResourcePolicy(
-      new iam.PolicyStatement({
-        sid: 'AWSCloudTrailWrite',
-        effect: iam.Effect.ALLOW,
-        principals: [new iam.ServicePrincipal('cloudtrail.amazonaws.com')],
-        actions: ['s3:PutObject'],
-        resources: [auditBucket.arnForObjects(`AWSLogs/${AWS_ACCOUNT}/*`)],
-        conditions: {
-          StringEquals: {
-            's3:x-amz-acl': 'bucket-owner-full-control',
-            'AWS:SourceAccount': AWS_ACCOUNT,
+        }),
+      );
+      auditBucket.addToResourcePolicy(
+        new iam.PolicyStatement({
+          sid: 'AWSCloudTrailWrite',
+          effect: iam.Effect.ALLOW,
+          principals: [new iam.ServicePrincipal('cloudtrail.amazonaws.com')],
+          actions: ['s3:PutObject'],
+          resources: [auditBucket.arnForObjects(`AWSLogs/${AWS_ACCOUNT}/*`)],
+          conditions: {
+            StringEquals: {
+              's3:x-amz-acl': 'bucket-owner-full-control',
+              'AWS:SourceAccount': AWS_ACCOUNT,
+            },
           },
-        },
-      }),
-    );
-    auditBucket.addToResourcePolicy(
-      new iam.PolicyStatement({
-        sid: 'AWSConfigBucketPermissionsCheck',
-        effect: iam.Effect.ALLOW,
-        principals: [new iam.ServicePrincipal('config.amazonaws.com')],
-        actions: ['s3:GetBucketAcl', 's3:ListBucket'],
-        resources: [auditBucket.bucketArn],
-        conditions: {
-          StringEquals: {
-            'AWS:SourceAccount': AWS_ACCOUNT,
+        }),
+      );
+      auditBucket.addToResourcePolicy(
+        new iam.PolicyStatement({
+          sid: 'AWSConfigBucketPermissionsCheck',
+          effect: iam.Effect.ALLOW,
+          principals: [new iam.ServicePrincipal('config.amazonaws.com')],
+          actions: ['s3:GetBucketAcl', 's3:ListBucket'],
+          resources: [auditBucket.bucketArn],
+          conditions: {
+            StringEquals: {
+              'AWS:SourceAccount': AWS_ACCOUNT,
+            },
           },
-        },
-      }),
-    );
-    auditBucket.addToResourcePolicy(
-      new iam.PolicyStatement({
-        sid: 'AWSConfigBucketDelivery',
-        effect: iam.Effect.ALLOW,
-        principals: [new iam.ServicePrincipal('config.amazonaws.com')],
-        actions: ['s3:PutObject'],
-        resources: [auditBucket.arnForObjects(`AWSLogs/${AWS_ACCOUNT}/Config/*`)],
-        conditions: {
-          StringEquals: {
-            's3:x-amz-acl': 'bucket-owner-full-control',
-            'AWS:SourceAccount': AWS_ACCOUNT,
+        }),
+      );
+      auditBucket.addToResourcePolicy(
+        new iam.PolicyStatement({
+          sid: 'AWSConfigBucketDelivery',
+          effect: iam.Effect.ALLOW,
+          principals: [new iam.ServicePrincipal('config.amazonaws.com')],
+          actions: ['s3:PutObject'],
+          resources: [auditBucket.arnForObjects(`AWSLogs/${AWS_ACCOUNT}/Config/*`)],
+          conditions: {
+            StringEquals: {
+              's3:x-amz-acl': 'bucket-owner-full-control',
+              'AWS:SourceAccount': AWS_ACCOUNT,
+            },
           },
-        },
-      }),
-    );
-    this.auditBucket = auditBucket;
+        }),
+      );
+      this.auditBucket = auditBucket;
+    }
 
-    new cdk.CfnOutput(this, 'DocumentBucketName', {
-      value: docBucket.bucketName,
-      description: 'S3 bucket for MediKiosk clinical uploads and documents',
-    });
+    if (docBucket) {
+      new cdk.CfnOutput(this, 'DocumentBucketName', {
+        value: docBucket.bucketName,
+        description: 'S3 bucket for MediKiosk clinical uploads and documents',
+      });
+    }
     new cdk.CfnOutput(this, 'FrontendBucketName', {
       value: frontendBucket.bucketName,
       description: 'S3 bucket for MediKiosk React SPA static assets',
@@ -198,9 +207,11 @@ export class StorageStack extends cdk.Stack implements StorageStackOutputs {
       value: accessLogsBucket.bucketName,
       description: 'Central S3 bucket for server and CloudFront access logs',
     });
-    new cdk.CfnOutput(this, 'AuditBucketName', {
-      value: auditBucket.bucketName,
-      description: 'Object-locked S3 bucket for CloudTrail and AWS Config audit logs',
-    });
+    if (auditBucket) {
+      new cdk.CfnOutput(this, 'AuditBucketName', {
+        value: auditBucket.bucketName,
+        description: 'Object-locked S3 bucket for CloudTrail and AWS Config audit logs',
+      });
+    }
   }
 }

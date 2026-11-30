@@ -72,9 +72,9 @@ export function isBackendUnavailable(
     if (UNAVAILABLE_STATUSES.has(response.status)) {
       return true;
     }
-    if (response.status === 404) {
-      // Static hosts (GitHub Pages / nginx) return non-JSON 404 for unknown `/api/*` routes.
-      // FastAPI JSON 404 responses carry application/json `{ detail: ... }`.
+    if (response.status === 404 || response.status === 403) {
+      // Static hosts (GitHub Pages HTML 404 or S3 OAC XML 403) return non-JSON for unknown `/api/*` routes.
+      // FastAPI / WAF JSON responses carry application/json `{ detail: ... }`.
       return !isJsonContentType(response);
     }
     if (response.status === 500 && !isJsonContentType(response)) {

@@ -43,91 +43,111 @@ const alertEmail =
     ? alertEmailRaw.trim()
     : undefined;
 
+const staticOnlyRaw: unknown = app.node.tryGetContext('staticOnly');
+const isStaticOnly = staticOnlyRaw === true || staticOnlyRaw === 'true';
+
 // ─── Core & Auth Infrastructure ─────────────────────────────────────────────
 
-const vpcStack = new VpcStack(app, `${STACK_PREFIX}VpcStack`, { env });
+if (isStaticOnly) {
+  const storageStack = new StorageStack(app, `${STACK_PREFIX}StorageStack`, {
+    env,
+    staticOnly: true,
+  });
+  const storageOut: StorageStackOutputs = storageStack;
 
-const secretsStack = new SecretsStack(app, `${STACK_PREFIX}SecretsStack`, { env });
-const secretsOut: SecretsStackOutputs = secretsStack;
+  new CdnStack(app, `${STACK_PREFIX}CdnStack`, {
+    env,
+    frontendBucket: storageStack.frontendBucket,
+    accessLogsBucket: storageOut.accessLogsBucket,
+  });
+} else {
+  const vpcStack = new VpcStack(app, `${STACK_PREFIX}VpcStack`, { env });
 
-const authStack = new AuthStack(app, `${STACK_PREFIX}AuthStack`, { env });
+  const secretsStack = new SecretsStack(app, `${STACK_PREFIX}SecretsStack`, { env });
+  const secretsOut: SecretsStackOutputs = secretsStack;
 
-const databaseStack = new DatabaseStack(app, `${STACK_PREFIX}DatabaseStack`, {
-  env,
-  vpc: vpcStack.vpc,
-  dbSecurityGroup: vpcStack.dbSecurityGroup,
-  dbSecret: secretsStack.dbSecret,
-  dataKey: secretsOut.dataKey,
-});
+  const authStack = new AuthStack(app, `${STACK_PREFIX}AuthStack`, { env });
 
-const storageStack = new StorageStack(app, `${STACK_PREFIX}StorageStack`, {
-  env,
-  dataKey: secretsOut.dataKey,
-});
-const storageOut: StorageStackOutputs = storageStack;
+  const databaseStack = new DatabaseStack(app, `${STACK_PREFIX}DatabaseStack`, {
+    env,
+    vpc: vpcStack.vpc,
+    dbSecurityGroup: vpcStack.dbSecurityGroup,
+    dbSecret: secretsStack.dbSecret,
+    dataKey: secretsOut.dataKey,
+  });
 
-const ecrBuildStack = new EcrBuildStack(app, `${STACK_PREFIX}EcrBuildStack`, {
-  env,
-  vpc: vpcStack.vpc,
-  codeBuildSecurityGroup: vpcStack.codeBuildSecurityGroup,
-  dataKey: secretsOut.dataKey,
-  accessLogsBucket: storageOut.accessLogsBucket,
-});
+  const storageStack = new StorageStack(app, `${STACK_PREFIX}StorageStack`, {
+    env,
+    dataKey: secretsOut.dataKey,
+  });
+  const storageOut: StorageStackOutputs = storageStack;
+  if (!storageStack.documentBucket) {
+    throw new Error('DocumentBucket must exist in full deployment mode.');
+  }
 
-const ecsStack = new EcsStack(app, `${STACK_PREFIX}EcsStack`, {
-  env,
-  vpc: vpcStack.vpc,
-  ecsSecurityGroup: vpcStack.ecsSecurityGroup,
-  nlbSecurityGroup: vpcStack.nlbSecurityGroup,
-  dbSecret: secretsStack.dbSecret,
-  apiKeySecret: secretsStack.apiKeySecret,
-  jwtSecret: secretsStack.jwtSecret,
-  dbEndpoint: databaseStack.dbEndpoint,
-  dbPort: databaseStack.dbPort,
-  documentBucket: storageStack.documentBucket,
-  ecrRepository: ecrBuildStack.ecrRepository,
-  dataKey: secretsOut.dataKey,
-  geminiSecret: secretsOut.geminiSecret,
-  userPool: authStack.userPool,
-  userPoolClient: authStack.userPoolClient,
-});
-const ecsOut: EcsStackOutputs = ecsStack;
+  const ecrBuildStack = new EcrBuildStack(app, `${STACK_PREFIX}EcrBuildStack`, {
+    env,
+    vpc: vpcStack.vpc,
+    codeBuildSecurityGroup: vpcStack.codeBuildSecurityGroup,
+    dataKey: secretsOut.dataKey,
+    accessLogsBucket: storageOut.accessLogsBucket,
+  });
 
-// ─── Edge & Observability ───────────────────────────────────────────────────
+  const ecsStack = new EcsStack(app, `${STACK_PREFIX}EcsStack`, {
+    env,
+    vpc: vpcStack.vpc,
+    ecsSecurityGroup: vpcStack.ecsSecurityGroup,
+    nlbSecurityGroup: vpcStack.nlbSecurityGroup,
+    dbSecret: secretsStack.dbSecret,
+    apiKeySecret: secretsStack.apiKeySecret,
+    jwtSecret: secretsStack.jwtSecret,
+    dbEndpoint: databaseStack.dbEndpoint,
+    dbPort: databaseStack.dbPort,
+    documentBucket: storageStack.documentBucket,
+    ecrRepository: ecrBuildStack.ecrRepository,
+    dataKey: secretsOut.dataKey,
+    geminiSecret: secretsOut.geminiSecret,
+    userPool: authStack.userPool,
+    userPoolClient: authStack.userPoolClient,
+  });
+  const ecsOut: EcsStackOutputs = ecsStack;
 
-const apiGatewayStack = new ApiGatewayStack(app, `${STACK_PREFIX}ApiGatewayStack`, {
-  env,
-  vpc: vpcStack.vpc,
-  nlb: ecsStack.nlb,
-  userPool: authStack.userPool,
-});
+  // ─── Edge & Observability ───────────────────────────────────────────────────
 
-const wafStack = new WafStack(app, `${STACK_PREFIX}WafStack`, {
-  env,
-  restApiStageArn: apiGatewayStack.restApiStageArn,
-});
+  const apiGatewayStack = new ApiGatewayStack(app, `${STACK_PREFIX}ApiGatewayStack`, {
+    env,
+    vpc: vpcStack.vpc,
+    nlb: ecsStack.nlb,
+    userPool: authStack.userPool,
+  });
 
-const cdnStack = new CdnStack(app, `${STACK_PREFIX}CdnStack`, {
-  env,
-  frontendBucket: storageStack.frontendBucket,
-  restApi: apiGatewayStack.restApi,
-  accessLogsBucket: storageOut.accessLogsBucket,
-});
+  const wafStack = new WafStack(app, `${STACK_PREFIX}WafStack`, {
+    env,
+    restApiStageArn: apiGatewayStack.restApiStageArn,
+  });
 
-new MonitoringStack(app, `${STACK_PREFIX}MonitoringStack`, {
-  env,
-  service: ecsStack.service,
-  dbInstance: databaseStack.dbInstance,
-  restApi: apiGatewayStack.restApi,
-  nlb: ecsStack.nlb,
-  nlbTargetGroup: ecsStack.nlbTargetGroup,
-  ocrDlq: ecsOut.ocrDlq,
-  documentBucket: storageStack.documentBucket,
-  auditBucket: storageOut.auditBucket,
-  webAclArn: wafStack.webAcl.attrArn,
-  distributionDomainName: cdnStack.distribution.distributionDomainName,
-  alertEmail,
-});
+  const cdnStack = new CdnStack(app, `${STACK_PREFIX}CdnStack`, {
+    env,
+    frontendBucket: storageStack.frontendBucket,
+    restApi: apiGatewayStack.restApi,
+    accessLogsBucket: storageOut.accessLogsBucket,
+  });
+
+  new MonitoringStack(app, `${STACK_PREFIX}MonitoringStack`, {
+    env,
+    service: ecsStack.service,
+    dbInstance: databaseStack.dbInstance,
+    restApi: apiGatewayStack.restApi,
+    nlb: ecsStack.nlb,
+    nlbTargetGroup: ecsStack.nlbTargetGroup,
+    ocrDlq: ecsOut.ocrDlq,
+    documentBucket: storageStack.documentBucket,
+    auditBucket: storageOut.auditBucket,
+    webAclArn: wafStack.webAcl.attrArn,
+    distributionDomainName: cdnStack.distribution.distributionDomainName,
+    alertEmail,
+  });
+}
 
 cdk.Aspects.of(app).add(new AwsSolutionsChecks({ verbose: true }));
 

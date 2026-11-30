@@ -90,11 +90,12 @@ export interface DatabaseStackOutputs {
 
 export interface StorageStackProps extends cdk.StackProps {
   readonly dataKey?: kms.IKey;
+  readonly staticOnly?: boolean;
 }
 
 /** Outputs from the Storage stack. */
 export interface StorageStackOutputs {
-  readonly documentBucket: s3.IBucket;
+  readonly documentBucket?: s3.IBucket;
   readonly frontendBucket: s3.IBucket;
   readonly accessLogsBucket?: s3.IBucket;
   readonly auditBucket?: s3.IBucket;
@@ -179,7 +180,7 @@ export interface WafStackOutputs {
 
 export interface CdnStackProps extends cdk.StackProps {
   readonly frontendBucket: s3.IBucket;
-  readonly restApi: apigateway.RestApi;
+  readonly restApi?: apigateway.RestApi;
   readonly accessLogsBucket?: s3.IBucket;
 }
 

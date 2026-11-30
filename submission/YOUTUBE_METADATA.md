@@ -46,8 +46,8 @@ Instead of stopping at localhost or AWS emulators, we deployed to live AWS Sydne
 🔗 Project Links & Demos
 • GitHub Repo: https://github.com/Sohaam007/medikiosk-aws-well-architected
 • Zero-Cost Static Demo ($0/mo GitHub Pages): https://sohaam007.github.io/medikiosk-aws-well-architected/
-• Live AWS CloudFront App (ap-southeast-2): https://d1v58tddqe8107.cloudfront.net
-  (Note: AWS backend stacks stay live for judging and are paused/torn down afterwards to conserve Free-Tier credits; GitHub Pages stays live at $0/mo with static fallbacks.)
+• Live AWS CloudFront Showcase (<$0.15/mo Static S3+CDN after Backend Teardown): https://d1v58tddqe8107.cloudfront.net
+  (Note: All 9 compute/RDS/NAT/WAF backend stacks were torn down cleanly post-submission to save Free-Tier credits; both CloudFront and GitHub Pages stay live in Static Demo fallback mode with fixed 3D CardioVision & 8-hospital community data.)
 
 📊 Independent AWS Well-Architected Proof (115 / 115 Live BPs · Zero Emulators)
 • Scope: Security (11 caps / 52 BPs) + Reliability (13 caps / 63 BPs) = 115 / 115 live BPs (10/10 spot-checks passed, 0 unreadable, 0 unverified — Run 20261128T182145Z-v3wa).
