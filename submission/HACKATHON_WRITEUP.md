@@ -1,8 +1,10 @@
 # MediKiosk 2.0 — "Let the Agent Review You" Hackathon Submission Writeup
 
-> **Live Application (Full Multi-AZ AWS CloudFront):** https://d1v58tddqe8107.cloudfront.net (`ap-southeast-2`, Sydney)  
+> **Published AWS Builder Center Submission:** https://builder.aws.com/project/3MpTu9nPa6KJKO7lLMYjiTv0saG/medikiosk-20-multilingual-triage-and-verified-hospital-hub-audited-live-on-aws  
+> **Unlisted Showcase Video (`2m 51s`):** https://youtu.be/XDaI1eYgSxg  
+> **Live AWS CloudFront Static Demo (`ap-southeast-2`, Option C `-c staticOnly=true`):** https://d1v58tddqe8107.cloudfront.net  
 > **Public GitHub Repo:** https://github.com/Sohaam007/medikiosk-aws-well-architected · **Zero-Cost Static Demo (`$0/mo`):** https://sohaam007.github.io/medikiosk-aws-well-architected/  
-> **Key Live Routes:** [`/kiosk`](https://d1v58tddqe8107.cloudfront.net/kiosk) · [`/community`](https://d1v58tddqe8107.cloudfront.net/community) · [`/demo`](https://d1v58tddqe8107.cloudfront.net/demo)  
+> **Key Live Routes:** [`/kiosk`](https://d1v58tddqe8107.cloudfront.net/kiosk) · [`/community`](https://d1v58tddqe8107.cloudfront.net/community) · [`/heart-viewer`](https://d1v58tddqe8107.cloudfront.net/heart-viewer) · [`/demo`](https://d1v58tddqe8107.cloudfront.net/demo)  
 > **Status & Architecture Decisions:** [`STATUS_AND_DECISIONS.md`](../STATUS_AND_DECISIONS.md)  
 > **Well-Architected Audit Delta (115 / 115 Live BPs):** **`2.0 / 5 → 3.3 / 5`** (`1 → 0` Critical, `27 → 9` High, `6 → 24` (`+300%`) Implemented on real live AWS `ap-southeast-2`, zero AWS emulators)
 
@@ -70,6 +72,6 @@ Re-running the full 115-BP **AWS Well-Architected Review** (`Run 20261128T182145
 **Transparent Disclosure of All 9 Remaining High Findings:** Under AWS Free Plan constraints in a single account (`368138022407`), we intentionally report all `9` remaining High gaps honestly rather than marking them Implemented: single-account isolation (`SEC01-BP01`, no Organizations/GuardDuty on Free Plan), unlocked Backup Vault Lock (`REL09-BP03`), Free-Tier 1-day RDS backup retention cap (`REL09-BP04`), absence of a formal automated restore drill (`REL09-BP05`, `REL13-BP03`), VPC-internal `TCP:80->8000` hop behind API GW VPC Link (`SEC09-BP02`), lack of IAM Access Analyzer (`SEC04-BP02`), single-region `ap-southeast-2` edge posture (`REL06-BP03`), and single-region failover ceiling (`REL11-BP06`).
 
 ### Engineering & FinOps Verification
-- **Tests & Static Analysis:** `732` Python tests pass (`pytest`), `mypy src/ --strict` (`0` errors across `216` files), `ruff` (`311` files clean), `oxlint` (`0` errors across `168` files), `vite build` (`tsc -b`), and `npx cdk synth --strict --quiet` (`0` `cdk-nag` errors across `11` stacks).
-- **Live Free-Tier FinOps (`$157.99` Credits Remaining):** Running entirely within AWS Free Tier credits under project `368138022407`, guarded by AWS Budget `MediKiosk-Hackathon-20USD-Cap` (`$45.0` USD limit), plus one-click [`scripts/pause-aws.ps1`](../scripts/pause-aws.ps1) and [`scripts/cleanup-aws.ps1`](../scripts/cleanup-aws.ps1) scripts.
+- **Tests & Static Analysis:** `732` Python tests pass (`pytest`), `mypy src/ --strict` (`0` errors across `216` files), `ruff` (`311` files clean), `oxlint` (`0` errors across `170` files), `vite build` (`tsc -b`), and `npx cdk synth --strict --quiet` (`0` `cdk-nag` errors across both full `11` stacks and `-c staticOnly=true`).
+- **Live Free-Tier FinOps (`$147.72` Credits Remaining Post-Teardown):** Audited inside AWS Free Tier credits under project `368138022407` and Budget `MediKiosk-Hackathon-20USD-Cap` (`$45.0` USD limit); Option C executed cleanly post-submission (9 compute/RDS/NAT stacks deleted, keeping CloudFront `https://d1v58tddqe8107.cloudfront.net` + S3 alive under `$0.15/mo`).
 - **Permanent `$0/mo` Mirror & CI/CD Blueprint:** Documented AWS CodePipeline V2 deployment in [`infra/docs/CODEPIPELINE_DEPLOYMENT_GUIDE.md`](../infra/docs/CODEPIPELINE_DEPLOYMENT_GUIDE.md), paired with `VITE_BASE_PATH` GitHub Pages support so the interactive UI and demo theater stay accessible after post-judging teardown.

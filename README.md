@@ -1,8 +1,10 @@
 # MediKiosk 2.0 — AWS Well-Architected Clinical Navigation & Community Hub
 
-> **Live AWS CloudFront App (Full Stack + Multi-AZ DB):** https://d1v58tddqe8107.cloudfront.net (`ap-southeast-2`, 11 CDK stacks + 1 nested DB rotation stack)  
+> **Published AWS Builder Center Project:** https://builder.aws.com/project/3MpTu9nPa6KJKO7lLMYjiTv0saG/medikiosk-20-multilingual-triage-and-verified-hospital-hub-audited-live-on-aws  
+> **Unlisted Showcase Video (`2m 51s`):** https://youtu.be/XDaI1eYgSxg  
+> **Live AWS CloudFront Static Demo (Option C `-c staticOnly=true`, `<$0.15/mo`):** https://d1v58tddqe8107.cloudfront.net *(full 11+1 stack V3 topology audited live first; 9 backend/RDS/NAT stacks torn down cleanly post-submission)*  
 > **Public GitHub Repo:** https://github.com/Sohaam007/medikiosk-aws-well-architected · **Zero-Cost Static Pages Demo (`$0/mo`):** https://sohaam007.github.io/medikiosk-aws-well-architected/  
-> **Patient Kiosk (`/kiosk`) & Community Hub (`/community`):** [`/kiosk`](https://d1v58tddqe8107.cloudfront.net/kiosk) · [`/community`](https://d1v58tddqe8107.cloudfront.net/community) · [`/demo`](https://d1v58tddqe8107.cloudfront.net/demo)  
+> **Patient Kiosk (`/kiosk`), Community Hub (`/community`) & 3D Heart (`/heart-viewer`):** [`/kiosk`](https://d1v58tddqe8107.cloudfront.net/kiosk) · [`/community`](https://d1v58tddqe8107.cloudfront.net/community) · [`/heart-viewer`](https://d1v58tddqe8107.cloudfront.net/heart-viewer) · [`/demo`](https://d1v58tddqe8107.cloudfront.net/demo)  
 > **Project Status & Decisions:** [`STATUS_AND_DECISIONS.md`](STATUS_AND_DECISIONS.md)  
 > **Before → After Well-Architected Score:** **`2.0 / 5 → 3.3 / 5`** (`1 → 0` Critical BPs, `27 → 9` High BPs, `6 → 24` (`+300%`) Implemented across **115 / 115** live Security + Reliability Best Practices on real AWS `ap-southeast-2`, zero AWS emulators)
 
@@ -28,7 +30,7 @@ One day after my **AWS Student Builder Group Leader** onboarding call at **Herit
 | [`evidence/`](evidence/) | Immutable Phase 1 (`before/`) and Phase 3 (`after-v3/`) live AWS receipts (`cfn-stacks`, `iam`, `ecs`, `rds`, `waf`, `security-governance`, live curl smoke checks, 14 desktop UI & AWS Console screenshots, and 115-BP WA review exports) |
 | [`aws-well-architected-review-report.md`](aws-well-architected-review-report.md) | Latest V3 115-BP AWS Well-Architected Review report (`Run 20261128T182145Z-v3wa`, backed by [`aws-well-architected-review-ledger/`](aws-well-architected-review-ledger/index.md)) |
 | [`scripts/`](scripts/) | FinOps lifecycle controls: [`pause-aws.ps1`](scripts/pause-aws.ps1) (safe pause) and [`cleanup-aws.ps1`](scripts/cleanup-aws.ps1) (11-stack teardown with RDS `DeletionProtection` handling) |
-| [`submission/`](submission/) | 1080p showcase MP4 ([`MediKiosk2.0_AWS_WellArchitected_Hackathon.mp4`](submission/MediKiosk2.0_AWS_WellArchitected_Hackathon.mp4)), Remotion V3 studio workspace (`submission/video/`), [`HACKATHON_WRITEUP.md`](submission/HACKATHON_WRITEUP.md), and [`VIDEO_SCRIPT_3MIN.md`](submission/VIDEO_SCRIPT_3MIN.md) |
+| [`submission/`](submission/) | 1080p showcase MP4 ([`MediKiosk2.0_AWS_WellArchitected_Hackathon.mp4`](submission/MediKiosk2.0_AWS_WellArchitected_Hackathon.mp4)), [`cover_medikiosk_v2.jpg`](submission/cover_medikiosk_v2.jpg), [`youtube_thumbnail_v2.jpg`](submission/youtube_thumbnail_v2.jpg), [`YOUTUBE_METADATA.md`](submission/YOUTUBE_METADATA.md), [`HACKATHON_WRITEUP.md`](submission/HACKATHON_WRITEUP.md), and [`VIDEO_SCRIPT_3MIN.md`](submission/VIDEO_SCRIPT_3MIN.md) |
 
 ---
 
@@ -57,7 +59,7 @@ cd frontend; npm run lint; npm run build     # oxlint + vite build clean
 # Infrastructure Synthesis (inside infra/)
 npx cdk synth --strict --quiet               # 0 cdk-nag errors across 11 stacks
 
-# AWS Free-Tier Cost Protection ($157.99 credits remaining; $45.0 USD budget cap)
+# AWS Free-Tier Cost Protection ($147.72 credits remaining; $45.0 USD budget cap; Option C active: only Storage + CDN kept)
 .\scripts\pause-aws.ps1                      # Suspend non-essential compute & stop RDS safely
-.\scripts\cleanup-aws.ps1 -ConfirmDestroy    # Full 11-stack teardown (dry-run safe without flag)
+.\scripts\cleanup-aws.ps1 -ConfirmDestroy    # Full stack teardown (dry-run safe without flag)
 ```
