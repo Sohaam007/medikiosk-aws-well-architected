@@ -1,7 +1,7 @@
 # MediKiosk 2.0 — AWS Well-Architected Clinical Navigation & Community Hub
 
 > **Published AWS Builder Center Project:** https://builder.aws.com/project/3MpTu9nPa6KJKO7lLMYjiTv0saG/medikiosk-20-multilingual-triage-and-verified-hospital-hub-audited-live-on-aws  
-> **Unlisted Showcase Video (`2m 51s`):** https://youtu.be/XDaI1eYgSxg  
+> ** Showcase Video (`2m 51s`):** https://youtu.be/XDaI1eYgSxg  
 > **Live AWS CloudFront Static Demo (Option C `-c staticOnly=true`, `<$0.15/mo`):** https://d1v58tddqe8107.cloudfront.net *(full 11+1 stack V3 topology audited live first; 9 backend/RDS/NAT stacks torn down cleanly post-submission)*  
 > **Public GitHub Repo:** https://github.com/Sohaam007/medikiosk-aws-well-architected · **Zero-Cost Static Pages Demo (`$0/mo`):** https://sohaam007.github.io/medikiosk-aws-well-architected/  
 > **Patient Kiosk (`/kiosk`), Community Hub (`/community`) & 3D Heart (`/heart-viewer`):** [`/kiosk`](https://d1v58tddqe8107.cloudfront.net/kiosk) · [`/community`](https://d1v58tddqe8107.cloudfront.net/community) · [`/heart-viewer`](https://d1v58tddqe8107.cloudfront.net/heart-viewer) · [`/demo`](https://d1v58tddqe8107.cloudfront.net/demo)  
